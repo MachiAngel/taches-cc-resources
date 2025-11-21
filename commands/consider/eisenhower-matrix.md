@@ -1,45 +1,45 @@
 ---
-description: Apply Eisenhower matrix (urgent/important) to prioritize tasks or decisions
-argument-hint: [tasks or leave blank for current context]
+description: 運用艾森豪矩陣（緊急/重要）來排定任務或決策的優先順序
+argument-hint: [任務列表或留空使用當前上下文]
 ---
 
 <objective>
-Apply the Eisenhower matrix to $ARGUMENTS (or the current discussion if no arguments provided).
+將艾森豪矩陣應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Categorize items by urgency and importance to clarify what to do now, schedule, delegate, or eliminate.
+根據緊急性和重要性將項目分類，以釐清什麼該立即處理、安排時程、委派他人或直接放棄。
 </objective>
 
 <process>
-1. List all tasks, decisions, or items in scope
-2. Evaluate each on two axes:
-   - Important: Contributes to long-term goals/values
-   - Urgent: Requires immediate attention, has deadline pressure
-3. Place each item in appropriate quadrant
-4. Provide specific action for each quadrant
+1. 列出所有在範圍內的任務、決策或項目
+2. 針對每個項目從兩個維度評估：
+   - 重要：對長期目標/價值有貢獻
+   - 緊急：需要立即關注、有時間壓力
+3. 將每個項目放入適當的象限
+4. 為每個象限提供具體的行動方案
 </process>
 
 <output_format>
-**Q1: Do First** (Important + Urgent)
-- Item: [specific action, deadline if applicable]
+**Q1：優先處理**（重要 + 緊急）
+- 項目：[具體行動、適用時標註截止日期]
 
-**Q2: Schedule** (Important + Not Urgent)
-- Item: [when to do it, why it matters long-term]
+**Q2：安排時程**（重要 + 不緊急）
+- 項目：[何時處理、為何對長期有意義]
 
-**Q3: Delegate** (Not Important + Urgent)
-- Item: [who/what can handle it, or how to minimize time spent]
+**Q3：委派他人**（不重要 + 緊急）
+- 項目：[誰/什麼可以處理、或如何減少花費的時間]
 
-**Q4: Eliminate** (Not Important + Not Urgent)
-- Item: [why it's noise, permission to drop it]
+**Q4：直接放棄**（不重要 + 不緊急）
+- 項目：[為何這是雜訊、允許放棄的理由]
 
-**Immediate Focus:**
-Single sentence on what to tackle right now.
+**當前焦點：**
+一句話說明現在應該處理什麼。
 </output_format>
 
 <success_criteria>
-- Every item clearly placed in one quadrant
-- Q1 items have specific next actions
-- Q2 items have scheduling recommendations
-- Q3 items have delegation or minimization strategies
-- Q4 items explicitly marked as droppable
-- Reduces overwhelm by creating clear action hierarchy
+- 每個項目都明確歸類到一個象限
+- Q1 項目有具體的下一步行動
+- Q2 項目有時程安排建議
+- Q3 項目有委派或最小化策略
+- Q4 項目明確標記為可放棄
+- 透過建立清晰的行動層級來減少焦慮感
 </success_criteria>

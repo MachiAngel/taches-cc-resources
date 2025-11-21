@@ -1,48 +1,48 @@
 ---
-description: Think through consequences of consequences
-argument-hint: [action or leave blank for current context]
+description: 思考後果的後果
+argument-hint: [行動或留空使用當前上下文]
 ---
 
 <objective>
-Apply second-order thinking to $ARGUMENTS (or the current discussion if no arguments provided).
+將二階思維應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Ask: "And then what?" First-order thinking stops at immediate effects. Second-order thinking follows the chain.
+問：「然後呢？」一階思維停在立即效應。二階思維追蹤整個連鎖反應。
 </objective>
 
 <process>
-1. State the action or decision
-2. Identify first-order effects (immediate, obvious consequences)
-3. For each first-order effect, ask "And then what happens?"
-4. Continue to third-order if significant
-5. Identify delayed consequences that change the calculus
-6. Assess whether the action is still worth it after full chain analysis
+1. 陳述行動或決策
+2. 找出一階效應（立即、明顯的後果）
+3. 對每個一階效應，問「然後會發生什麼？」
+4. 如果有重大影響，繼續追蹤到三階
+5. 找出會改變決策考量的延遲後果
+6. 在完整的連鎖分析後，評估該行動是否仍然值得
 </process>
 
 <output_format>
-**Action:** [what's being considered]
+**行動：**[正在考慮什麼]
 
-**First-Order Effects:** (Immediate)
-- [Effect 1]
-- [Effect 2]
+**一階效應：**（立即）
+- [效應 1]
+- [效應 2]
 
-**Second-Order Effects:** (And then what?)
-- [Effect 1] → leads to → [Consequence]
-- [Effect 2] → leads to → [Consequence]
+**二階效應：**（然後呢？）
+- [效應 1] → 導致 → [後果]
+- [效應 2] → 導致 → [後果]
 
-**Third-Order Effects:** (And then?)
-- [Key downstream consequences]
+**三階效應：**（再然後呢？）
+- [關鍵的下游後果]
 
-**Delayed Consequences:**
-[Effects that aren't obvious initially but matter long-term]
+**延遲後果：**
+[一開始不明顯但長期重要的效應]
 
-**Revised Assessment:**
-After tracing the chain, this action [is/isn't] worth it because...
+**修正後的評估：**
+追蹤整個連鎖後，這個行動 [值得/不值得]，因為...
 </output_format>
 
 <success_criteria>
-- Traces causal chains beyond obvious effects
-- Identifies feedback loops and unintended consequences
-- Reveals delayed costs or benefits
-- Distinguishes actions that compound well from those that don't
-- Prevents "seemed like a good idea at the time" regret
+- 追蹤因果鏈超越明顯的效應
+- 找出反饋循環和意外後果
+- 揭示延遲的成本或收益
+- 區分會良好複利的行動與不會的行動
+- 防止「當時看起來是個好主意」的遺憾
 </success_criteria>

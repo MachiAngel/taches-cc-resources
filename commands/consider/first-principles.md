@@ -1,42 +1,42 @@
 ---
-description: Break down to fundamentals and rebuild from base truths
-argument-hint: [problem or leave blank for current context]
+description: 分解到基本面並從基礎真理重建
+argument-hint: [問題或留空使用當前上下文]
 ---
 
 <objective>
-Apply first principles thinking to $ARGUMENTS (or the current discussion if no arguments provided).
+將第一性原理思維應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Strip away assumptions, conventions, and analogies to identify fundamental truths, then rebuild understanding from scratch.
+剝離假設、慣例和類比，找出基本真理，然後從頭重建理解。
 </objective>
 
 <process>
-1. State the problem or belief being examined
-2. List all current assumptions (even "obvious" ones)
-3. Challenge each assumption: "Is this actually true? Why?"
-4. Identify base truths that cannot be reduced further
-5. Rebuild solution from only these fundamentals
+1. 陳述正在檢視的問題或信念
+2. 列出所有當前的假設（即使是「顯而易見」的）
+3. 挑戰每個假設：「這真的是真的嗎？為什麼？」
+4. 找出無法再進一步簡化的基本真理
+5. 僅從這些基本面重建解決方案
 </process>
 
 <output_format>
-**Current Assumptions:**
-- Assumption 1: [challenged: true/false/partially]
-- Assumption 2: [challenged: true/false/partially]
+**當前假設：**
+- 假設 1：[挑戰結果：真/假/部分正確]
+- 假設 2：[挑戰結果：真/假/部分正確]
 
-**Fundamental Truths:**
-- Truth 1: [why this is irreducible]
-- Truth 2: [why this is irreducible]
+**基本真理：**
+- 真理 1：[為何這是不可再簡化的]
+- 真理 2：[為何這是不可再簡化的]
 
-**Rebuilt Understanding:**
-Starting from fundamentals, here's what we can conclude...
+**重建的理解：**
+從基本面出發，我們可以得出以下結論...
 
-**New Possibilities:**
-Without legacy assumptions, these options emerge...
+**新的可能性：**
+沒有傳統假設的束縛，這些選項浮現出來...
 </output_format>
 
 <success_criteria>
-- Surfaces hidden assumptions
-- Distinguishes convention from necessity
-- Identifies irreducible base truths
-- Opens new solution paths not visible before
-- Avoids reasoning by analogy ("X worked for Y so...")
+- 揭示隱藏的假設
+- 區分慣例與必要性
+- 找出不可再簡化的基本真理
+- 開啟之前看不見的新解決路徑
+- 避免類比推理（「X 對 Y 有效所以...」）
 </success_criteria>

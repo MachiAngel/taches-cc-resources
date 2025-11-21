@@ -1,18 +1,18 @@
-# Input/Output Schemas
+# 輸入/輸出 Schemas
 
-Complete JSON schemas for all hook types.
+所有 hook 類型的完整 JSON schemas。
 
-## Common Input Fields
+## 通用輸入欄位
 
-All hooks receive these fields:
+所有 hooks 都會接收這些欄位：
 
 ```typescript
 {
-  session_id: string           // Unique session identifier
-  transcript_path: string      // Path to session transcript (.jsonl file)
-  cwd: string                  // Current working directory
+  session_id: string           // 唯一會話識別碼
+  transcript_path: string      // 會話對話紀錄路徑（.jsonl 檔案）
+  cwd: string                  // 當前工作目錄
   permission_mode: string      // "default" | "plan" | "acceptEdits" | "bypassPermissions"
-  hook_event_name: string      // Name of the hook event
+  hook_event_name: string      // Hook 事件名稱
 }
 ```
 
@@ -20,7 +20,7 @@ All hooks receive these fields:
 
 ## PreToolUse
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -36,7 +36,7 @@ All hooks receive these fields:
 }
 ```
 
-**Output** (optional, for control):
+**輸出**（可選，用於控制）：
 ```json
 {
   "decision": "approve" | "block",
@@ -52,20 +52,20 @@ All hooks receive these fields:
 }
 ```
 
-**Fields**:
-- `decision`: Whether to allow the tool call
-- `reason`: Explanation (required if blocking)
-- `permissionDecision`: Override permission system
-- `updatedInput`: Modified tool input (partial update)
-- `systemMessage`: Message shown to user
-- `suppressOutput`: Hide hook output from user
-- `continue`: If false, stop execution
+**欄位**：
+- `decision`：是否允許工具呼叫
+- `reason`：說明（阻止時必填）
+- `permissionDecision`：覆寫權限系統
+- `updatedInput`：修改後的工具輸入（部分更新）
+- `systemMessage`：顯示給使用者的訊息
+- `suppressOutput`：隱藏 hook 輸出
+- `continue`：如果為 false，停止執行
 
 ---
 
 ## PostToolUse
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -82,7 +82,7 @@ All hooks receive these fields:
 }
 ```
 
-**Output** (optional):
+**輸出**（可選）：
 ```json
 {
   "systemMessage": "Code formatted successfully",
@@ -90,15 +90,15 @@ All hooks receive these fields:
 }
 ```
 
-**Fields**:
-- `systemMessage`: Additional message to display
-- `suppressOutput`: Hide tool output from user
+**欄位**：
+- `systemMessage`：要顯示的額外訊息
+- `suppressOutput`：隱藏工具輸出
 
 ---
 
 ## UserPromptSubmit
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -110,7 +110,7 @@ All hooks receive these fields:
 }
 ```
 
-**Output**:
+**輸出**：
 ```json
 {
   "decision": "approve" | "block",
@@ -119,16 +119,16 @@ All hooks receive these fields:
 }
 ```
 
-**Fields**:
-- `decision`: Whether to allow the prompt
-- `reason`: Explanation (required if blocking)
-- `systemMessage`: Message shown to user
+**欄位**：
+- `decision`：是否允許提示
+- `reason`：說明（阻止時必填）
+- `systemMessage`：顯示給使用者的訊息
 
 ---
 
 ## Stop
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -140,7 +140,7 @@ All hooks receive these fields:
 }
 ```
 
-**Output**:
+**輸出**：
 ```json
 {
   "decision": "block" | undefined,
@@ -151,19 +151,19 @@ All hooks receive these fields:
 }
 ```
 
-**Fields**:
-- `decision`: `"block"` to prevent stopping, `undefined` to allow
-- `reason`: Why Claude should continue (required if blocking)
-- `continue`: If true and blocking, Claude continues working
-- `stopReason`: Message shown when stopping is blocked
-- `systemMessage`: Additional context for Claude
-- `stop_hook_active`: If true, don't block again (prevents infinite loops)
+**欄位**：
+- `decision`：`"block"` 阻止停止，`undefined` 允許
+- `reason`：Claude 應該繼續的原因（阻止時必填）
+- `continue`：如果為 true 且阻止，Claude 繼續工作
+- `stopReason`：停止被阻止時顯示的訊息
+- `systemMessage`：給 Claude 的額外上下文
+- `stop_hook_active`：如果為 true，不要再次阻止（防止無限迴圈）
 
-**Important**: Always check `stop_hook_active` to avoid infinite loops:
+**重要**：務必檢查 `stop_hook_active` 以避免無限迴圈：
 
 ```javascript
 if (input.stop_hook_active) {
-  return { decision: undefined }; // Don't block again
+  return { decision: undefined }; // 不要再次阻止
 }
 ```
 
@@ -171,17 +171,17 @@ if (input.stop_hook_active) {
 
 ## SubagentStop
 
-**Input**: Same as Stop
+**輸入**：與 Stop 相同
 
-**Output**: Same as Stop
+**輸出**：與 Stop 相同
 
-**Usage**: Same as Stop, but for subagent completion
+**用法**：與 Stop 相同，但用於子代理完成
 
 ---
 
 ## SessionStart
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -193,7 +193,7 @@ if (input.stop_hook_active) {
 }
 ```
 
-**Output**:
+**輸出**：
 ```json
 {
   "hookSpecificOutput": {
@@ -203,15 +203,15 @@ if (input.stop_hook_active) {
 }
 ```
 
-**Fields**:
-- `additionalContext`: Text injected into session context
-- Multiple SessionStart hooks' contexts are concatenated
+**欄位**：
+- `additionalContext`：注入到會話上下文的文字
+- 多個 SessionStart hooks 的上下文會被串接
 
 ---
 
 ## SessionEnd
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -223,15 +223,15 @@ if (input.stop_hook_active) {
 }
 ```
 
-**Output**: None (ignored)
+**輸出**：無（被忽略）
 
-**Usage**: Cleanup tasks only. Cannot prevent session end.
+**用法**：僅限清理任務。無法阻止會話結束。
 
 ---
 
 ## PreCompact
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -244,7 +244,7 @@ if (input.stop_hook_active) {
 }
 ```
 
-**Output**:
+**輸出**：
 ```json
 {
   "decision": "approve" | "block",
@@ -252,17 +252,17 @@ if (input.stop_hook_active) {
 }
 ```
 
-**Fields**:
-- `trigger`: How compaction was initiated
-- `custom_instructions`: User's compaction preferences (if manual)
-- `decision`: Whether to proceed with compaction
-- `reason`: Explanation
+**欄位**：
+- `trigger`：壓縮是如何啟動的
+- `custom_instructions`：使用者的壓縮偏好（如果是手動）
+- `decision`：是否繼續壓縮
+- `reason`：說明
 
 ---
 
 ## Notification
 
-**Input**:
+**輸入**：
 ```json
 {
   "session_id": "abc123",
@@ -273,15 +273,15 @@ if (input.stop_hook_active) {
 }
 ```
 
-**Output**: None (hook just performs notification action)
+**輸出**：無（hook 只執行通知動作）
 
-**Usage**: Trigger external notifications (desktop, sound, status bar)
+**用法**：觸發外部通知（桌面、音效、狀態列）
 
 ---
 
-## Common Output Fields
+## 通用輸出欄位
 
-These fields can be returned by any hook:
+這些欄位可由任何 hook 回傳：
 
 ```json
 {
@@ -292,17 +292,17 @@ These fields can be returned by any hook:
 }
 ```
 
-**Fields**:
-- `continue`: If false, stop Claude's execution immediately
-- `stopReason`: Message displayed when execution stops
-- `suppressOutput`: If true, hide hook's stdout/stderr from user
-- `systemMessage`: Context added to Claude's next message
+**欄位**：
+- `continue`：如果為 false，立即停止 Claude 的執行
+- `stopReason`：執行停止時顯示的訊息
+- `suppressOutput`：如果為 true，隱藏 hook 的 stdout/stderr
+- `systemMessage`：新增到 Claude 下一則訊息的上下文
 
 ---
 
-## LLM Prompt Hook Response
+## LLM Prompt Hook 回應
 
-When using `type: "prompt"`, the LLM must return JSON:
+使用 `type: "prompt"` 時，LLM 必須回傳 JSON：
 
 ```json
 {
@@ -314,7 +314,7 @@ When using `type: "prompt"`, the LLM must return JSON:
 }
 ```
 
-**Example prompt**:
+**範例提示**：
 ```
 Evaluate this command: $ARGUMENTS
 
@@ -327,13 +327,13 @@ Return JSON:
 }
 ```
 
-The `$ARGUMENTS` placeholder is replaced with the hook's input JSON.
+`$ARGUMENTS` 佔位符會被替換為 hook 的輸入 JSON。
 
 ---
 
-## Tool-Specific Input Fields
+## 工具特定輸入欄位
 
-Different tools provide different `tool_input` fields:
+不同工具提供不同的 `tool_input` 欄位：
 
 ### Bash
 ```json
@@ -391,16 +391,16 @@ Different tools provide different `tool_input` fields:
 }
 ```
 
-### MCP tools
+### MCP 工具
 ```json
 {
   "tool_input": {
-    // MCP tool-specific parameters
+    // MCP 工具特定參數
   }
 }
 ```
 
-Access these in hooks:
+在 hooks 中存取這些：
 ```bash
 command=$(echo "$input" | jq -r '.tool_input.command')
 file_path=$(echo "$input" | jq -r '.tool_input.file_path')
@@ -408,11 +408,11 @@ file_path=$(echo "$input" | jq -r '.tool_input.file_path')
 
 ---
 
-## Modifying Tool Input
+## 修改工具輸入
 
-PreToolUse hooks can modify `tool_input` before execution:
+PreToolUse hooks 可以在執行前修改 `tool_input`：
 
-**Original input**:
+**原始輸入**：
 ```json
 {
   "tool_input": {
@@ -421,7 +421,7 @@ PreToolUse hooks can modify `tool_input` before execution:
 }
 ```
 
-**Hook output**:
+**Hook 輸出**：
 ```json
 {
   "decision": "approve",
@@ -432,22 +432,22 @@ PreToolUse hooks can modify `tool_input` before execution:
 }
 ```
 
-**Result**: Tool executes with modified input.
+**結果**：工具以修改後的輸入執行。
 
-**Partial updates**: Only specify fields you want to change:
+**部分更新**：只指定你想變更的欄位：
 ```json
 {
   "updatedInput": {
-    "timeout": 300000  // Only update timeout, keep other fields
+    "timeout": 300000  // 只更新 timeout，保留其他欄位
   }
 }
 ```
 
 ---
 
-## Error Handling
+## 錯誤處理
 
-**Command hooks**: Return non-zero exit code to indicate error
+**Command hooks**：回傳非零結束碼表示錯誤
 ```bash
 if [ error ]; then
   echo '{"decision": "block", "reason": "Error occurred"}' >&2
@@ -455,9 +455,9 @@ if [ error ]; then
 fi
 ```
 
-**Prompt hooks**: LLM should return valid JSON. If malformed, hook fails gracefully.
+**Prompt hooks**：LLM 應該回傳有效的 JSON。如果格式錯誤，hook 會優雅地失敗。
 
-**Timeout**: Set `timeout` (ms) to prevent hanging:
+**逾時**：設定 `timeout`（毫秒）以防止卡住：
 ```json
 {
   "type": "command",
@@ -466,4 +466,4 @@ fi
 }
 ```
 
-Default: 60000ms (60s)
+預設：60000ms（60 秒）

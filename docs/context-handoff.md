@@ -1,29 +1,29 @@
-# Context Handoff for Claude Code
+# Claude Code 上下文交接
 
-Create structured handoff documents to continue work in a fresh context without losing progress.
+建立結構化的交接文件，在全新上下文中繼續工作而不遺失進度。
 
-## The Problem
+## 問題
 
-You're deep in a conversation, made significant progress, but need to start a fresh chat (context getting full, switching tasks, or just want a clean slate). You lose all the context about what was done, what remains, and why decisions were made.
+你深入對話中，取得了重大進展，但需要開啟全新對話（上下文快滿了、切換任務，或只是想要乾淨的開始）。你會遺失所有關於完成了什麼、還剩什麼、以及為什麼做出這些決定的上下文。
 
-## The Solution
+## 解決方案
 
-`/whats-next` analyzes the current conversation and creates a structured handoff document (`whats-next.md`) in your working directory. In your next chat, reference it with `@whats-next.md` to continue seamlessly.
+`/whats-next` 分析當前對話並在你的工作目錄中建立結構化的交接文件（`whats-next.md`）。在你的下一個對話中，用 `@whats-next.md` 引用它以無縫繼續。
 
-## Command
+## 指令
 
 ### `/whats-next`
 
-Analyzes the conversation and creates a comprehensive handoff document with:
+分析對話並建立包含以下內容的完整交接文件：
 
-1. **Original task** - What was initially requested
-2. **Work completed** - Everything accomplished in detail
-3. **Work remaining** - Specific tasks still needed
-4. **Attempted approaches** - What was tried (including failures)
-5. **Critical context** - Decisions, constraints, discoveries
-6. **Current state** - Exact status of deliverables
+1. **原始任務** - 最初被請求的內容
+2. **已完成工作** - 詳細列出所有已完成的內容
+3. **剩餘工作** - 仍需完成的具體任務
+4. **嘗試過的方法** - 嘗試過什麼（包括失敗的）
+5. **關鍵上下文** - 決策、限制條件、發現
+6. **當前狀態** - 交付物的確切狀態
 
-**Output format:**
+**輸出格式：**
 ```xml
 <original_task>
 Implement user authentication with JWT tokens
@@ -67,58 +67,58 @@ Implement user authentication with JWT tokens
 </current_state>
 ```
 
-## Why This Works
+## 為什麼這方法有效
 
-**Preserves progress:**
-- Exact file paths and line numbers for all work
-- Comprehensive work completed with reasoning
-- Clear remaining tasks with precise locations
-- Current state tracking for all deliverables
+**保留進度：**
+- 所有工作的精確檔案路徑和行號
+- 包含推理的完整已完成工作
+- 帶有精確位置的清晰剩餘任務
+- 所有交付物的當前狀態追蹤
 
-**Prevents wasted effort:**
-- Documents attempted approaches and failures
-- Captures dead ends to avoid repeating
-- Records what didn't work and why
+**防止浪費努力：**
+- 記錄嘗試過的方法和失敗
+- 捕捉死路以避免重複
+- 記錄什麼沒有用以及為什麼
 
-**Prevents scope creep:**
-- Focuses only on completing the original request
-- Doesn't add new features or "nice to haves"
-- Maintains task boundaries across context switches
+**防止範圍蔓延：**
+- 只專注於完成原始請求
+- 不添加新功能或「有也不錯」的內容
+- 在上下文切換間維持任務邊界
 
-**Transfers critical knowledge:**
-- Key decisions and trade-offs made
-- Technical constraints and gotchas discovered
-- Environment details and assumptions
-- References to documentation consulted
+**轉移關鍵知識：**
+- 做出的關鍵決策和權衡
+- 發現的技術限制和陷阱
+- 環境細節和假設
+- 參考過的文件
 
-## Installation
+## 安裝
 
-**Install globally** - works in any directory:
+**全域安裝** - 在任何目錄都能使用：
 
 ```bash
 cp whats-next.md ~/.claude/commands/
 ```
 
-The command works everywhere. Each project gets its own `whats-next.md` in the working directory.
+指令在任何地方都可用。每個專案在工作目錄中獲得自己的 `whats-next.md`。
 
-## Usage
+## 使用方式
 
-**End of current conversation:**
+**當前對話結束時：**
 ```
 You: /whats-next
 Claude: [Analyzes conversation, writes whats-next.md]
 ✓ Created whats-next.md - reference with @whats-next.md in a new chat to continue
 ```
 
-**Start of new conversation:**
+**新對話開始時：**
 ```
 You: @whats-next.md continue this work
 Claude: [Reads handoff document, understands context, resumes work]
 ```
 
-## Example Workflow
+## 工作流程範例
 
-**Conversation 1 (getting full):**
+**對話 1（快滿了）：**
 ```
 You: "Build a user dashboard with real-time analytics"
 Claude: [Works on task, creates components, sets up data fetching...]
@@ -127,7 +127,7 @@ You: /whats-next
 ✓ Created whats-next.md
 ```
 
-**Conversation 2 (fresh context):**
+**對話 2（全新上下文）：**
 ```
 You: @whats-next.md finish this
 Claude: [Reads whats-next.md]
@@ -136,15 +136,15 @@ connection. Still need to add the chart components and error handling.
 Continuing from src/components/Dashboard.tsx:67..."
 ```
 
-## File Structure
+## 檔案結構
 
-**Global (install once):**
+**全域（安裝一次）：**
 ```
 ~/.claude/commands/
   whats-next.md         # Command
 ```
 
-**Per-project (created when needed):**
+**按專案（需要時建立）：**
 ```
 /your/project/
   whats-next.md         # Handoff document for this project
@@ -153,24 +153,24 @@ Continuing from src/components/Dashboard.tsx:67..."
   whats-next.md         # Different project's handoff
 ```
 
-## Tips
+## 提示
 
-- Use `/whats-next` when context feels full or cluttered
-- Reference with `@whats-next.md` in new chats for seamless continuation
-- The file is overwritten each time - it's a snapshot, not a log
-- Delete `whats-next.md` when work is complete
-- Works great with `/add-to-todos` for long-term task tracking
+- 當上下文感覺滿了或雜亂時使用 `/whats-next`
+- 在新對話中用 `@whats-next.md` 引用以無縫繼續
+- 檔案每次都會被覆寫 - 它是快照，不是日誌
+- 工作完成後刪除 `whats-next.md`
+- 與 `/add-to-todos` 配合使用效果很好，用於長期任務追蹤
 
-## Integration
+## 整合
 
-**Combine with todo management:**
-- `/whats-next` for immediate continuation (same session/day)
-- `/add-to-todos` for longer-term backlog (weeks/months)
+**與待辦事項管理結合：**
+- `/whats-next` 用於即時繼續（同一工作階段/當天）
+- `/add-to-todos` 用於較長期的待辦清單（數週/數月）
 
-Use whats-next.md for "I'll finish this after lunch" and TO-DOS.md for "I'll get to this eventually."
+使用 whats-next.md 處理「我午餐後會完成這個」，使用 TO-DOS.md 處理「我最終會處理這個」。
 
 ---
 
-**Questions or improvements?** Open an issue or submit a PR.
+**有問題或改進建議？** 開啟 issue 或提交 PR。
 
 —TÂCHES

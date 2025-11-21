@@ -1,276 +1,276 @@
 
 <overview>
-These are systematic approaches to narrowing down bugs. Each technique is a tool in your debugging toolkit. The skill is knowing which tool to use when.
+這些是縮小錯誤範圍的系統性方法。每種技術都是你除錯工具箱中的工具。技巧在於知道何時使用哪個工具。
 </overview>
 
 
 <technique name="binary_search">
-**When to use**: Large codebase, long execution path, or many possible failure points.
+**何時使用**：大型程式碼庫、長執行路徑，或許多可能的失敗點。
 
-**How it works**: Cut the problem space in half repeatedly until you isolate the issue.
+**運作原理**：重複將問題空間切成兩半，直到你隔離出問題。
 
-**In practice**:
+**實際操作**：
 
-1. **Identify the boundaries**: Where does it work? Where does it fail?
-2. **Find the midpoint**: Add logging/testing at the middle of the execution path
-3. **Determine which half**: Does the bug occur before or after the midpoint?
-4. **Repeat**: Cut that half in half, test again
-5. **Converge**: Keep halving until you find the exact line
+1. **識別邊界**：哪裡有效？哪裡失敗？
+2. **找到中點**：在執行路徑的中間加入日誌/測試
+3. **判斷是哪一半**：錯誤發生在中點之前還是之後？
+4. **重複**：把那一半再切成兩半，再測試
+5. **收斂**：持續對半切，直到找到確切的那一行
 
 <example>
-Problem: API request returns wrong data
+問題：API 請求回傳錯誤的資料
 
-1. Test: Does the data leave the database correctly? YES
-2. Test: Does the data reach the frontend correctly? NO
-3. Test: Does the data leave the API route correctly? YES
-4. Test: Does the data survive serialization? NO
-5. **Found it**: Bug is in the serialization layer
+1. 測試：資料離開資料庫時是正確的嗎？是
+2. 測試：資料到達前端時是正確的嗎？否
+3. 測試：資料離開 API 路由時是正確的嗎？是
+4. 測試：資料通過序列化後還正確嗎？否
+5. **找到了**：錯誤在序列化層
 
-You just eliminated 90% of the code in 4 tests.
+你只用 4 次測試就排除了 90% 的程式碼。
 </example>
 </technique>
 
 <technique name="comment_out_bisection">
-**Variant**: Commenting out code to find the breaking change.
+**變體**：註解掉程式碼來找到破壞的變更。
 
-1. Comment out the second half of a function
-2. Does it work now? The bug is in the commented section
-3. Uncomment half of that, repeat
-4. Converge on the problematic lines
+1. 註解掉函式的後半部分
+2. 現在有效嗎？錯誤在被註解的部分
+3. 取消註解那部分的一半，重複
+4. 收斂到有問題的那幾行
 
-**Warning**: Only works for code you can safely comment out. Don't use for initialization code.
+**警告**：只適用於可以安全註解掉的程式碼。不要用於初始化程式碼。
 </technique>
 
 
 <technique name="rubber_duck">
-**When to use**: You're stuck, confused, or your mental model doesn't match reality.
+**何時使用**：你卡住了、困惑了，或你的心智模型與現實不符。
 
-**How it works**: Explain the problem out loud (to a rubber duck, a colleague, or in writing) in complete detail.
+**運作原理**：大聲解釋問題（對一隻橡皮鴨、同事或書面）的完整細節。
 
-**Why it works**: Articulating forces you to:
-- Make assumptions explicit
-- Notice gaps in your understanding
-- Hear how convoluted your explanation sounds
-- Realize what you haven't actually verified
+**為什麼有效**：表達會強迫你：
+- 讓假設變得明確
+- 注意到你理解上的空白
+- 聽到你的解釋聽起來多麼複雜
+- 意識到你還沒實際驗證什麼
 
-**In practice**:
+**實際操作**：
 
-Write or say out loud:
-1. "The system should do X"
-2. "Instead it does Y"
-3. "I think this is because Z"
-4. "The code path is: A → B → C → D"
-5. "I've verified that..." (List what you've actually tested)
-6. "I'm assuming that..." (List assumptions)
+寫下或大聲說出：
+1. 「系統應該做 X」
+2. 「但它做了 Y」
+3. 「我認為這是因為 Z」
+4. 「程式碼路徑是：A → B → C → D」
+5. 「我已經驗證了...」（列出你實際測試過的）
+6. 「我假設...」（列出假設）
 
-Often you'll spot the bug mid-explanation: "Wait, I never actually verified that B returns what I think it does."
+通常你會在解釋中途發現錯誤：「等等，我從來沒有實際驗證 B 回傳我認為的東西。」
 
 <example>
-"So when the user clicks the button, it calls handleClick, which dispatches an action, which... wait, does the reducer actually handle this action type? Let me check... Oh. The reducer is looking for 'UPDATE_USER' but I'm dispatching 'USER_UPDATE'."
+「所以當使用者點擊按鈕時，它呼叫 handleClick，它發送一個 action，它... 等等，reducer 實際上有處理這個 action 類型嗎？讓我檢查... 哦。Reducer 在找 'UPDATE_USER' 但我發送的是 'USER_UPDATE'。」
 </example>
 </technique>
 
 
 <technique name="minimal_reproduction">
-**When to use**: Complex system, many moving parts, unclear which part is failing.
+**何時使用**：複雜系統、許多移動部件、不清楚哪個部分失敗。
 
-**How it works**: Strip away everything until you have the smallest possible code that reproduces the bug.
+**運作原理**：剝離一切，直到你有能重現錯誤的最小可能程式碼。
 
-**Why it works**:
-- Removes distractions
-- Isolates the actual issue
-- Often reveals the bug during the stripping process
-- Makes it easier to reason about
+**為什麼有效**：
+- 移除干擾
+- 隔離實際問題
+- 經常在剝離過程中揭示錯誤
+- 讓推理變得更容易
 
-**Process**:
+**流程**：
 
-1. **Copy the failing code to a new file**
-2. **Remove one piece** (a dependency, a function, a feature)
-3. **Test**: Does it still reproduce?
-   - YES: Keep it removed, continue
-   - NO: Put it back, it's needed
-4. **Repeat** until you have the bare minimum
-5. **The bug is now obvious** in the stripped-down code
+1. **把失敗的程式碼複製到新檔案**
+2. **移除一個部分**（一個相依性、一個函式、一個功能）
+3. **測試**：它還能重現嗎？
+   - 是：保持移除，繼續
+   - 否：放回來，它是需要的
+4. **重複**直到你有最小限度
+5. **錯誤現在在精簡的程式碼中很明顯**
 
 <example>
-Start with: 500-line React component with 15 props, 8 hooks, 3 contexts
+開始時：500 行的 React 元件，有 15 個 props、8 個 hooks、3 個 contexts
 
-End with:
+結束時：
 ```jsx
 function MinimalRepro() {
   const [count, setCount] = useState(0);
 
   useEffect(() => {
-    setCount(count + 1); // Bug: infinite loop, missing dependency array
+    setCount(count + 1); // 錯誤：無限迴圈，缺少 dependency array
   });
 
   return <div>{count}</div>;
 }
 ```
 
-The bug was hidden in complexity. Minimal reproduction made it obvious.
+錯誤隱藏在複雜性中。最小重現讓它變得明顯。
 </example>
 </technique>
 
 
 <technique name="working_backwards">
-**When to use**: You know what the correct output should be, but don't know why you're not getting it.
+**何時使用**：你知道正確的輸出應該是什麼，但不知道為什麼得不到它。
 
-**How it works**: Start from the desired end state and trace backwards through the execution path.
+**運作原理**：從期望的最終狀態開始，通過執行路徑反向追蹤。
 
-**Process**:
+**流程**：
 
-1. **Define the desired output precisely**
-2. **Ask**: What function produces this output?
-3. **Test that function**: Give it the input it should receive. Does it produce correct output?
-   - YES: The bug is earlier (wrong input to this function)
-   - NO: The bug is here
-4. **Repeat backwards** through the call stack
-5. **Find the divergence point**: Where does expected vs actual first differ?
+1. **精確定義期望的輸出**
+2. **問**：什麼函式產生這個輸出？
+3. **測試那個函式**：給它應該收到的輸入。它產生正確的輸出嗎？
+   - 是：錯誤在更早的地方（給這個函式的輸入錯了）
+   - 否：錯誤在這裡
+4. **沿著呼叫堆疊反向重複**
+5. **找到分歧點**：期望 vs 實際首先在哪裡不同？
 
 <example>
-Problem: UI shows "User not found" when user exists
+問題：使用者存在時 UI 顯示「使用者未找到」
 
-Trace backwards:
-1. UI displays: `user.error` → Is this the right value to display? YES
-2. Component receives: `user.error = "User not found"` → Is this correct? NO, should be null
-3. API returns: `{ error: "User not found" }` → Why?
-4. Database query: `SELECT * FROM users WHERE id = 'undefined'` → AH!
-5. **Found it**: The user ID is 'undefined' (string) instead of a number
+反向追蹤：
+1. UI 顯示：`user.error` → 這是要顯示的正確值嗎？是
+2. 元件收到：`user.error = "User not found"` → 這正確嗎？否，應該是 null
+3. API 回傳：`{ error: "User not found" }` → 為什麼？
+4. 資料庫查詢：`SELECT * FROM users WHERE id = 'undefined'` → 啊！
+5. **找到了**：使用者 ID 是 'undefined'（字串）而非數字
 
-Working backwards revealed the bug was in how the ID was passed to the query.
+反向追蹤揭示了錯誤在於 ID 如何被傳遞給查詢。
 </example>
 </technique>
 
 
 <technique name="differential_debugging">
-**When to use**: Something used to work and now doesn't. A feature works in one environment but not another.
+**何時使用**：某些東西曾經有效但現在不行。一個功能在一個環境有效但在另一個不行。
 
-**How it works**: Compare the working vs broken states to find what's different.
+**運作原理**：比較有效 vs 壞掉的狀態來找出有什麼不同。
 
-**Questions to ask**:
+**要問的問題**：
 
-**Time-based** (it worked, now it doesn't):
-- What changed in the code since it worked?
-- What changed in the environment? (Node version, OS, dependencies)
-- What changed in the data? (Database schema, API responses)
-- What changed in the configuration?
+**基於時間**（它有效過，現在不行）：
+- 自從它有效以來，程式碼有什麼變化？
+- 環境有什麼變化？（Node 版本、OS、相依性）
+- 資料有什麼變化？（資料庫 schema、API 回應）
+- 設定有什麼變化？
 
-**Environment-based** (works in dev, fails in prod):
-- What's different between environments?
-- Configuration values
-- Environment variables
-- Network conditions
-- Data volume
-- Third-party service behavior
+**基於環境**（在開發有效，在生產失敗）：
+- 環境之間有什麼不同？
+- 設定值
+- 環境變數
+- 網路條件
+- 資料量
+- 第三方服務行為
 
-**Process**:
+**流程**：
 
-1. **Make a list of differences** between working and broken
-2. **Test each difference** in isolation
-3. **Find the difference that causes the failure**
-4. **That difference reveals the root cause**
+1. **列出有效和壞掉之間的差異**
+2. **單獨測試每個差異**
+3. **找到導致失敗的差異**
+4. **那個差異揭示根本原因**
 
 <example>
-Works locally, fails in CI:
+本地有效，在 CI 失敗：
 
-Differences:
-- Node version: Same ✓
-- Environment variables: Same ✓
-- Timezone: Different! ✗
+差異：
+- Node 版本：相同 ✓
+- 環境變數：相同 ✓
+- 時區：不同！✗
 
-Test: Set local timezone to UTC (like CI)
-Result: Now fails locally too
+測試：設定本地時區為 UTC（像 CI 一樣）
+結果：現在本地也失敗了
 
-**Found it**: Date comparison logic assumes local timezone
+**找到了**：日期比較邏輯假設本地時區
 </example>
 </technique>
 
 
 <technique name="observability_first">
-**When to use**: Always. Before making any fix.
+**何時使用**：總是。在做任何修復之前。
 
-**Why it matters**: You can't fix what you can't see. Add visibility before changing behavior.
+**為什麼重要**：你看不到的就修不了。在改變行為之前先加入可見性。
 
-**Approaches**:
+**方法**：
 
-**1. Strategic logging**
+**1. 策略性日誌**
 ```javascript
-// Not this (useless):
+// 不是這樣（沒用）：
 console.log('in function');
 
-// This (useful):
+// 這樣（有用）：
 console.log('[handleSubmit] Input:', { email, password: '***' });
 console.log('[handleSubmit] Validation result:', validationResult);
 console.log('[handleSubmit] API response:', response);
 ```
 
-**2. Assertion checks**
+**2. 斷言檢查**
 ```javascript
 function processUser(user) {
   console.assert(user !== null, 'User is null!');
   console.assert(user.id !== undefined, 'User ID is undefined!');
-  // ... rest of function
+  // ... 函式其餘部分
 }
 ```
 
-**3. Timing measurements**
+**3. 時間測量**
 ```javascript
 console.time('Database query');
 const result = await db.query(sql);
 console.timeEnd('Database query');
 ```
 
-**4. Stack traces at key points**
+**4. 關鍵點的堆疊追蹤**
 ```javascript
 console.log('[updateUser] Called from:', new Error().stack);
 ```
 
-**The workflow**:
-1. **Add logging/instrumentation** at suspected points
-2. **Run the code**
-3. **Observe the output**
-4. **Form hypothesis** based on what you see
-5. **Only then** make changes
+**工作流程**：
+1. **在可疑點加入日誌/檢測**
+2. **執行程式碼**
+3. **觀察輸出**
+4. **根據你看到的形成假設**
+5. **只有那時候**才做變更
 
-Don't code in the dark. Light up the execution path first.
+不要在黑暗中編碼。先照亮執行路徑。
 </technique>
 
 
 <technique name="comment_out_everything">
-**When to use**: Many possible interactions, unclear which code is causing the issue.
+**何時使用**：許多可能的交互作用，不清楚哪個程式碼導致問題。
 
-**How it works**:
+**運作原理**：
 
-1. **Comment out everything** in a function/file
-2. **Verify the bug is gone**
-3. **Uncomment one piece at a time**
-4. **After each uncomment, test**
-5. **When the bug returns**, you found the culprit
+1. **註解掉函式/檔案中的所有東西**
+2. **驗證錯誤消失了**
+3. **一次取消註解一個部分**
+4. **每次取消註解後，測試**
+5. **當錯誤回來時**，你找到了罪魁禍首
 
-**Variant**: For config files, reset to defaults and add back one setting at a time.
+**變體**：對於設定檔，重設為預設值，然後一次加回一個設定。
 
 <example>
-Problem: Some middleware breaks requests, but you have 8 middleware functions.
+問題：某個中介軟體破壞了請求，但你有 8 個中介軟體函式。
 
 ```javascript
-app.use(helmet()); // Uncomment, test → works
-app.use(cors()); // Uncomment, test → works
-app.use(compression()); // Uncomment, test → works
-app.use(bodyParser.json({ limit: '50mb' })); // Uncomment, test → BREAKS
+app.use(helmet()); // 取消註解，測試 → 有效
+app.use(cors()); // 取消註解，測試 → 有效
+app.use(compression()); // 取消註解，測試 → 有效
+app.use(bodyParser.json({ limit: '50mb' })); // 取消註解，測試 → 壞了
 
-// Found it: Body size limit too high causes memory issues
+// 找到了：Body 大小限制太高導致記憶體問題
 ```
 </example>
 </technique>
 
 
 <technique name="git_bisect">
-**When to use**: Feature worked in the past, broke at some unknown commit.
+**何時使用**：功能過去有效，在某個未知的 commit 壞了。
 
-**How it works**: Binary search through git history to find the breaking commit.
+**運作原理**：二分搜尋 git 歷史來找到破壞的 commit。
 
-**Process**:
+**流程**：
 
 ```bash
 git bisect start
@@ -285,53 +285,53 @@ git bisect good
 
 ```
 
-**Why it's powerful**: Turns "it broke sometime in the last 100 commits" into "it broke in commit abc123" in ~7 tests (log₂ 100 ≈ 7).
+**為什麼強大**：把「它在過去 100 個 commits 中的某處壞了」變成「它在 commit abc123 壞了」，只需約 7 次測試（log₂ 100 ≈ 7）。
 
 <example>
-100 commits between working and broken
-Manual testing: 100 commits to check
-Git bisect: 7 commits to check
+有效和壞掉之間有 100 個 commits
+手動測試：要檢查 100 個 commits
+Git bisect：要檢查 7 個 commits
 
-Time saved: Massive
+節省的時間：巨大
 </example>
 </technique>
 
 
 <decision_tree>
-**Large codebase, many files**:
-→ Binary search / Divide and conquer
+**大型程式碼庫，許多檔案**：
+→ 二分搜尋 / 分而治之
 
-**Confused about what's happening**:
-→ Rubber duck debugging
-→ Observability first (add logging)
+**對發生的事情感到困惑**：
+→ 橡皮鴨除錯法
+→ 先增加可觀測性（加入日誌）
 
-**Complex system with many interactions**:
-→ Minimal reproduction
+**有許多交互作用的複雜系統**：
+→ 最小重現
 
-**Know the desired output**:
-→ Working backwards
+**知道期望的輸出**：
+→ 反向推導
 
-**Used to work, now doesn't**:
-→ Differential debugging
+**曾經有效，現在不行**：
+→ 差異除錯
 → Git bisect
 
-**Many possible causes**:
-→ Comment out everything
-→ Binary search
+**許多可能的原因**：
+→ 註解掉所有東西
+→ 二分搜尋
 
-**Always**:
-→ Observability first before making changes
+**總是**：
+→ 在做變更之前先增加可觀測性
 </decision_tree>
 
 <combining_techniques>
-Often you'll use multiple techniques together:
+通常你會同時使用多種技術：
 
-1. **Differential debugging** to identify what changed
-2. **Binary search** to narrow down where in the code
-3. **Observability first** to add logging at that point
-4. **Rubber duck** to articulate what you're seeing
-5. **Minimal reproduction** to isolate just that behavior
-6. **Working backwards** to find the root cause
+1. **差異除錯**來識別什麼改變了
+2. **二分搜尋**來縮小程式碼中的位置
+3. **先增加可觀測性**在那個點加入日誌
+4. **橡皮鴨法**來表達你看到的
+5. **最小重現**來隔離那個行為
+6. **反向推導**來找到根本原因
 
-Techniques compose. Use as many as needed.
+技術可以組合。按需要使用多種。
 </combining_techniques>

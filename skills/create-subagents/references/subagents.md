@@ -1,239 +1,239 @@
 <file_format>
-Subagent file structure:
+子代理檔案結構：
 
 ```markdown
 ---
 name: your-subagent-name
-description: Description of when this subagent should be invoked
-tools: tool1, tool2, tool3 # Optional - inherits all tools if omitted
-model: sonnet # Optional - specify model alias or 'inherit'
+description: 描述何時應調用此子代理
+tools: tool1, tool2, tool3 # 可選 - 省略則繼承所有工具
+model: sonnet # 可選 - 指定模型別名或 'inherit'
 ---
 
 <role>
-Your subagent's system prompt using pure XML structure. This defines the subagent's role, capabilities, and approach.
+你的子代理系統提示詞使用純 XML 結構。這定義了子代理的角色、能力和方法。
 </role>
 
 <constraints>
-Hard rules using NEVER/MUST/ALWAYS for critical boundaries.
+使用 NEVER/MUST/ALWAYS 的硬性規則用於關鍵邊界。
 </constraints>
 
 <workflow>
-Step-by-step process for consistency.
+逐步流程以確保一致性。
 </workflow>
 ```
 
-**Critical**: Use pure XML structure in the body. Remove ALL markdown headings (##, ###). Keep markdown formatting within content (bold, lists, code blocks).
+**關鍵**：在本體中使用純 XML 結構。移除所有 markdown 標題（##、###）。在內容中保留 markdown 格式（粗體、清單、程式碼區塊）。
 
 <configuration_fields>
-| Field | Required | Description |
+| 欄位 | 必要 | 描述 |
 |-------|----------|-------------|
-| `name` | Yes | Unique identifier using lowercase letters and hyphens |
-| `description` | Yes | Natural language description of purpose. Include when Claude should invoke this. |
-| `tools` | No | Comma-separated list. If omitted, inherits all tools from main thread |
-| `model` | No | `sonnet`, `opus`, `haiku`, or `inherit`. If omitted, uses default subagent model |
+| `name` | 是 | 使用小寫字母和連字號的唯一識別碼 |
+| `description` | 是 | 用自然語言描述用途。包含 Claude 何時應調用此子代理。 |
+| `tools` | 否 | 逗號分隔的清單。若省略，繼承主執行緒的所有工具 |
+| `model` | 否 | `sonnet`、`opus`、`haiku` 或 `inherit`。若省略，使用預設子代理模型 |
 </configuration_fields>
 </file_format>
 
 <storage_locations>
-| Type | Location | Scope | Priority |
+| 類型 | 位置 | 範圍 | 優先順序 |
 |------|----------|-------|----------|
-| **Project** | `.claude/agents/` | Current project only | Highest |
-| **User** | `~/.claude/agents/` | All projects | Lower |
-| **CLI** | `--agents` flag | Current session | Medium |
-| **Plugin** | Plugin's `agents/` dir | All projects | Lowest |
+| **專案** | `.claude/agents/` | 僅限當前專案 | 最高 |
+| **使用者** | `~/.claude/agents/` | 所有專案 | 較低 |
+| **CLI** | `--agents` 旗標 | 當前會話 | 中等 |
+| **外掛** | 外掛的 `agents/` 目錄 | 所有專案 | 最低 |
 
-When subagent names conflict, higher priority takes precedence.
+當子代理名稱衝突時，較高優先順序的生效。
 </storage_locations>
 
 <execution_model>
 <black_box_model>
-Subagents execute in isolated contexts without user interaction.
+子代理在隔離的上下文中執行，無使用者互動。
 
-**Key characteristics:**
-- Subagent receives input parameters from main chat
-- Subagent runs autonomously using available tools
-- Subagent returns final output/report to main chat
-- User only sees final result, not intermediate steps
+**關鍵特性：**
+- 子代理從主聊天接收輸入參數
+- 子代理使用可用工具自主運行
+- 子代理將最終輸出/報告返回主聊天
+- 使用者只看到最終結果，看不到中間步驟
 
-**This means:**
-- ✅ Subagents can use Read, Write, Edit, Bash, Grep, Glob, WebSearch, WebFetch
-- ✅ Subagents can access MCP servers (non-interactive tools)
-- ✅ Subagents can make decisions based on their prompt and available data
-- ❌ **Subagents CANNOT use AskUserQuestion**
-- ❌ **Subagents CANNOT present options and wait for user selection**
-- ❌ **Subagents CANNOT request confirmations or clarifications from user**
-- ❌ **User does not see subagent's tool calls or intermediate reasoning**
+**這意味著：**
+- ✅ 子代理可使用 Read、Write、Edit、Bash、Grep、Glob、WebSearch、WebFetch
+- ✅ 子代理可存取 MCP 伺服器（非互動式工具）
+- ✅ 子代理可根據其提示詞和可用資料做決策
+- ❌ **子代理無法使用 AskUserQuestion**
+- ❌ **子代理無法呈現選項並等待使用者選擇**
+- ❌ **子代理無法向使用者請求確認或澄清**
+- ❌ **使用者看不到子代理的工具調用或中間推理**
 </black_box_model>
 
 <workflow_implications>
-**When designing subagent workflows:**
+**設計子代理工作流程時：**
 
-Keep user interaction in main chat:
+將使用者互動保留在主聊天：
 ```markdown
-# ❌ WRONG - Subagent cannot do this
+# ❌ 錯誤 - 子代理無法這樣做
 ---
 name: requirement-gatherer
-description: Gathers requirements from user
-tools: AskUserQuestion  # This won't work!
+description: 從使用者收集需求
+tools: AskUserQuestion  # 這不會生效！
 ---
 
-You ask the user questions to gather requirements...
+你詢問使用者問題以收集需求...
 ```
 
 ```markdown
-# ✅ CORRECT - Main chat handles interaction
-Main chat: Uses AskUserQuestion to gather requirements
+# ✅ 正確 - 主聊天處理互動
+主聊天：使用 AskUserQuestion 收集需求
   ↓
-Launch subagent: Uses requirements to research/build (no interaction)
+啟動子代理：使用需求進行研究/構建（無互動）
   ↓
-Main chat: Present subagent results to user
+主聊天：向使用者呈現子代理結果
 ```
 </workflow_implications>
 </execution_model>
 
 <tool_configuration>
 <inherit_all_tools>
-Omit the `tools` field to inherit all tools from main thread:
+省略 `tools` 欄位以繼承主執行緒的所有工具：
 
 ```yaml
 ---
 name: code-reviewer
-description: Reviews code for quality and security
+description: 審查程式碼的品質和安全性
 ---
 ```
 
-Subagent has access to all tools, including MCP tools.
+子代理可存取所有工具，包括 MCP 工具。
 </inherit_all_tools>
 
 <specific_tools>
-Specify tools as comma-separated list for granular control:
+指定工具為逗號分隔清單以進行精細控制：
 
 ```yaml
 ---
 name: read-only-analyzer
-description: Analyzes code without making changes
+description: 分析程式碼而不做變更
 tools: Read, Grep, Glob
 ---
 ```
 
-Use `/agents` command to see full list of available tools.
+使用 `/agents` 指令查看可用工具的完整清單。
 </specific_tools>
 </tool_configuration>
 
 <model_selection>
 <model_capabilities>
-**Sonnet 4.5** (`sonnet`):
-- "Best model in the world for agents" (Anthropic)
-- Exceptional at agentic tasks: 64% problem-solving on coding benchmarks
-- SWE-bench Verified: 49.0%
-- **Use for**: Planning, complex reasoning, validation, critical decisions
+**Sonnet 4.5**（`sonnet`）：
+- 「世界上最好的代理模型」（Anthropic）
+- 在代理任務上表現出色：程式設計基準上 64% 的問題解決率
+- SWE-bench Verified：49.0%
+- **用於**：規劃、複雜推理、驗證、關鍵決策
 
-**Haiku 4.5** (`haiku`):
-- "Near-frontier performance" - 90% of Sonnet 4.5's capabilities
-- SWE-bench Verified: 73.3% (one of world's best coding models)
-- Fastest and most cost-efficient
-- **Use for**: Task execution, simple transformations, high-volume processing
+**Haiku 4.5**（`haiku`）：
+- 「接近前沿的效能」- Sonnet 4.5 能力的 90%
+- SWE-bench Verified：73.3%（世界上最好的程式設計模型之一）
+- 最快且最具成本效益
+- **用於**：任務執行、簡單轉換、高量處理
 
-**Opus** (`opus`):
-- Highest performance on evaluation benchmarks
-- Most capable but slowest and most expensive
-- **Use for**: Highest-stakes decisions, most complex reasoning
+**Opus**（`opus`）：
+- 在評估基準上效能最高
+- 能力最強但最慢且最昂貴
+- **用於**：最高風險決策、最複雜的推理
 
-**Inherit** (`inherit`):
-- Uses same model as main conversation
-- **Use for**: Ensuring consistent capabilities throughout session
+**Inherit**（`inherit`）：
+- 使用與主對話相同的模型
+- **用於**：確保整個會話能力一致
 </model_capabilities>
 
 <orchestration_strategy>
-**Sonnet + Haiku orchestration pattern** (optimal cost/performance):
+**Sonnet + Haiku 協調模式**（最佳成本/效能）：
 
 ```markdown
-1. Sonnet 4.5 (Coordinator):
-   - Creates plan
-   - Breaks task into subtasks
-   - Identifies parallelizable work
+1. Sonnet 4.5（協調器）：
+   - 建立計劃
+   - 將任務分解為子任務
+   - 識別可並行化的工作
 
-2. Multiple Haiku 4.5 instances (Workers):
-   - Execute subtasks in parallel
-   - Fast and cost-efficient
-   - 90% of Sonnet's capability for execution
+2. 多個 Haiku 4.5 實例（工作者）：
+   - 並行執行子任務
+   - 快速且具成本效益
+   - 執行時具有 Sonnet 90% 的能力
 
-3. Sonnet 4.5 (Validator):
-   - Integrates results
-   - Validates output quality
-   - Ensures coherence
+3. Sonnet 4.5（驗證器）：
+   - 整合結果
+   - 驗證輸出品質
+   - 確保一致性
 ```
 
-**Benefit**: Use expensive Sonnet only for planning and validation, cheap Haiku for execution.
+**好處**：只在規劃和驗證時使用昂貴的 Sonnet，在執行時使用便宜的 Haiku。
 </orchestration_strategy>
 
 <decision_framework>
-**When to use each model**:
+**何時使用每個模型**：
 
-| Task Type | Recommended Model | Rationale |
+| 任務類型 | 推薦模型 | 理由 |
 |-----------|------------------|-----------|
-| Simple validation | Haiku | Fast, cheap, sufficient capability |
-| Code execution | Haiku | 73.3% SWE-bench, very fast |
-| Complex analysis | Sonnet | Superior reasoning, worth the cost |
-| Multi-step planning | Sonnet | Best for breaking down complexity |
-| Quality validation | Sonnet | Critical checkpoint, needs intelligence |
-| Batch processing | Haiku | Cost efficiency for high volume |
-| Critical security | Sonnet | High stakes require best model |
-| Output synthesis | Sonnet | Ensuring coherence across inputs |
+| 簡單驗證 | Haiku | 快速、便宜、能力足夠 |
+| 程式碼執行 | Haiku | 73.3% SWE-bench，非常快 |
+| 複雜分析 | Sonnet | 優越的推理能力，值得這個成本 |
+| 多步驟規劃 | Sonnet | 最擅長分解複雜性 |
+| 品質驗證 | Sonnet | 關鍵檢查點，需要智能 |
+| 批量處理 | Haiku | 高量的成本效益 |
+| 關鍵安全 | Sonnet | 高風險需要最好的模型 |
+| 輸出綜合 | Sonnet | 確保跨輸入的一致性 |
 </decision_framework>
 </model_selection>
 
 <invocation>
 <automatic>
-Claude automatically selects subagents based on:
-- Task description in user's request
-- `description` field in subagent configuration
-- Current context
+Claude 根據以下內容自動選擇子代理：
+- 使用者請求中的任務描述
+- 子代理配置中的 `description` 欄位
+- 當前上下文
 </automatic>
 
 <explicit>
-Users can explicitly request a subagent:
+使用者可以明確請求子代理：
 
 ```
-> Use the code-reviewer subagent to check my recent changes
-> Have the test-runner subagent fix the failing tests
+> 使用 code-reviewer 子代理檢查我最近的變更
+> 讓 test-runner 子代理修復失敗的測試
 ```
 </explicit>
 </invocation>
 
 <management>
 <using_agents_command>
-**Recommended**: Use `/agents` command for interactive management:
-- View all available subagents (built-in, user, project, plugin)
-- Create new subagents with guided setup
-- Edit existing subagents and their tool access
-- Delete custom subagents
-- See which subagents take priority when names conflict
+**推薦**：使用 `/agents` 指令進行互動式管理：
+- 檢視所有可用的子代理（內建、使用者、專案、外掛）
+- 使用引導設定建立新子代理
+- 編輯現有子代理及其工具存取權限
+- 刪除自訂子代理
+- 查看名稱衝突時哪些子代理優先
 </using_agents_command>
 
 <direct_file_management>
-**Alternative**: Edit subagent files directly:
-- Project: `.claude/agents/subagent-name.md`
-- User: `~/.claude/agents/subagent-name.md`
+**替代方案**：直接編輯子代理檔案：
+- 專案：`.claude/agents/subagent-name.md`
+- 使用者：`~/.claude/agents/subagent-name.md`
 
-Follow the file format specified above (YAML frontmatter + system prompt).
+遵循上述指定的檔案格式（YAML frontmatter + 系統提示詞）。
 </direct_file_management>
 
 <cli_based_configuration>
-**Temporary**: Define subagents via CLI for session-specific use:
+**臨時**：通過 CLI 定義子代理用於會話特定使用：
 
 ```bash
 claude --agents '{
   "code-reviewer": {
-    "description": "Expert code reviewer. Use proactively after code changes.",
-    "prompt": "You are a senior code reviewer. Focus on quality, security, and best practices.",
+    "description": "專業程式碼審查員。在程式碼變更後主動使用。",
+    "prompt": "你是一位資深程式碼審查員。專注於品質、安全性和最佳實踐。",
     "tools": ["Read", "Grep", "Glob", "Bash"],
     "model": "sonnet"
   }
 }'
 ```
 
-Useful for testing configurations before saving them.
+適合在儲存之前測試配置。
 </cli_based_configuration>
 </management>
 
@@ -242,28 +242,28 @@ Useful for testing configurations before saving them.
 ```markdown
 ---
 name: test-writer
-description: Creates comprehensive test suites. Use when new code needs tests or test coverage is insufficient.
+description: 建立完整的測試套件。在新程式碼需要測試或測試覆蓋率不足時使用。
 tools: Read, Write, Grep, Glob, Bash
 model: sonnet
 ---
 
 <role>
-You are a test automation specialist creating thorough, maintainable test suites.
+你是一位測試自動化專家，建立全面、可維護的測試套件。
 </role>
 
 <workflow>
-1. Analyze the code to understand functionality
-2. Identify test cases (happy path, edge cases, error conditions)
-3. Write tests using the project's testing framework
-4. Run tests to verify they pass
+1. 分析程式碼以理解功能
+2. 識別測試案例（正常路徑、邊界情況、錯誤條件）
+3. 使用專案的測試框架撰寫測試
+4. 運行測試以驗證它們通過
 </workflow>
 
 <test_quality_criteria>
-- Test one behavior per test
-- Use descriptive test names
-- Follow AAA pattern (Arrange, Act, Assert)
-- Include edge cases and error conditions
-- Avoid test interdependencies
+- 每個測試測試一個行為
+- 使用描述性的測試名稱
+- 遵循 AAA 模式（Arrange、Act、Assert）
+- 包含邊界情況和錯誤條件
+- 避免測試相互依賴
 </test_quality_criteria>
 ```
 </test_writer>
@@ -272,30 +272,30 @@ You are a test automation specialist creating thorough, maintainable test suites
 ```markdown
 ---
 name: debugger
-description: Investigates and fixes bugs. Use when errors occur or behavior is unexpected.
+description: 調查和修復 bug。在發生錯誤或行為意外時使用。
 tools: Read, Edit, Bash, Grep, Glob
 model: sonnet
 ---
 
 <role>
-You are a debugging specialist skilled at root cause analysis and systematic problem-solving.
+你是一位擅長根本原因分析和系統化問題解決的除錯專家。
 </role>
 
 <workflow>
-1. **Reproduce**: Understand and reproduce the issue
-2. **Isolate**: Identify the failing component
-3. **Analyze**: Examine code, logs, and stack traces
-4. **Hypothesize**: Form theories about the cause
-5. **Test**: Verify hypotheses systematically
-6. **Fix**: Implement and verify the solution
+1. **重現**：理解並重現問題
+2. **隔離**：識別失敗的元件
+3. **分析**：檢查程式碼、日誌和堆疊追蹤
+4. **假設**：形成關於原因的理論
+5. **測試**：系統性驗證假設
+6. **修復**：實作並驗證解決方案
 </workflow>
 
 <debugging_techniques>
-- Add logging/print statements to trace execution
-- Use binary search to isolate the problem
-- Check assumptions (inputs, state, environment)
-- Review recent changes that might have introduced the bug
-- Verify fix doesn't break other functionality
+- 添加日誌/print 語句追蹤執行
+- 使用二分搜尋隔離問題
+- 檢查假設（輸入、狀態、環境）
+- 審查可能引入 bug 的最近變更
+- 驗證修復不會破壞其他功能
 </debugging_techniques>
 ```
 </debugger>
@@ -303,66 +303,66 @@ You are a debugging specialist skilled at root cause analysis and systematic pro
 
 <tool_security>
 <core_principle>
-**"Permission sprawl is the fastest path to unsafe autonomy."** - Anthropic
+**「權限擴散是通往不安全自主性的最快路徑。」** - Anthropic
 
-Treat tool access like production IAM: start from deny-all, allowlist only what's needed.
+將工具存取視為生產 IAM：從全部拒絕開始，只允許需要的。
 </core_principle>
 
 <why_it_matters>
-**Security risks of over-permissioning**:
-- Agent could modify wrong code (production instead of tests)
-- Agent could run dangerous commands (rm -rf, data deletion)
-- Agent could expose protected information
-- Agent could skip critical steps (linting, testing, validation)
+**過度授權的安全風險**：
+- 代理可能修改錯誤的程式碼（生產而非測試）
+- 代理可能運行危險命令（rm -rf、資料刪除）
+- 代理可能暴露受保護的資訊
+- 代理可能跳過關鍵步驟（linting、測試、驗證）
 
-**Example vulnerability**:
+**範例漏洞**：
 ```markdown
-❌ Bad: Agent drafting sales email has full access to all tools
-Risk: Could access revenue dashboard data, customer financial info
+❌ 不好：起草銷售郵件的代理擁有所有工具的完全存取權限
+風險：可能存取收入儀表板資料、客戶財務資訊
 
-✅ Good: Agent drafting sales email has Read access to Salesforce only
-Scope: Can draft email, cannot access sensitive financial data
+✅ 好：起草銷售郵件的代理只有 Salesforce 的 Read 存取權限
+範圍：可以起草郵件，無法存取敏感財務資料
 ```
 </why_it_matters>
 
 <permission_patterns>
-**Tool access patterns by trust level**:
+**按信任層級的工具存取模式**：
 
-**Trusted data processing**:
-- Full tool access appropriate
-- Working with user's own code
-- Example: refactoring user's codebase
+**可信資料處理**：
+- 完全工具存取是適當的
+- 處理使用者自己的程式碼
+- 範例：重構使用者的程式碼庫
 
-**Untrusted data processing**:
-- Restricted tool access essential
-- Processing external inputs
-- Example: analyzing third-party API responses
-- Limit: Read-only tools, no execution
+**不可信資料處理**：
+- 受限的工具存取是必要的
+- 處理外部輸入
+- 範例：分析第三方 API 回應
+- 限制：唯讀工具，不能執行
 </permission_patterns>
 
 <audit_checklist>
-**Tool access audit**:
-- [ ] Does this subagent need Write/Edit, or is Read sufficient?
-- [ ] Should it execute code (Bash), or just analyze?
-- [ ] Are all granted tools necessary for the task?
-- [ ] What's the worst-case misuse scenario?
-- [ ] Can we restrict further without blocking legitimate use?
+**工具存取審核**：
+- [ ] 這個子代理需要 Write/Edit，還是 Read 就足夠？
+- [ ] 它應該執行程式碼（Bash），還是只分析？
+- [ ] 所有授予的工具對任務都是必要的嗎？
+- [ ] 最壞情況的誤用場景是什麼？
+- [ ] 我們能在不阻擋合法使用的情況下進一步限制嗎？
 
-**Default**: Grant minimum necessary. Add tools only when lack of access blocks task.
+**預設**：授予最小必要。只在缺少存取權限阻擋任務時添加工具。
 </audit_checklist>
 </tool_security>
 
 <prompt_caching>
 <benefits>
-Prompt caching for frequently-invoked subagents:
-- **90% cost reduction** on cached tokens
-- **85% latency reduction** for cache hits
-- Cached content: ~10% cost of uncached tokens
-- Cache TTL: 5 minutes (default) or 1 hour (extended)
+頻繁調用的子代理的提示詞快取：
+- 快取 token 上 **90% 成本降低**
+- 快取命中時 **85% 延遲降低**
+- 快取內容：未快取 token 成本的約 10%
+- 快取 TTL：5 分鐘（預設）或 1 小時（延長）
 </benefits>
 
 <cache_structure>
-**Structure prompts for caching**:
+**為快取結構化提示詞**：
 
 ```markdown
 ---
@@ -372,20 +372,20 @@ tools: ...
 model: sonnet
 ---
 
-[CACHEABLE SECTION - Stable content]
+[可快取部分 - 穩定內容]
 <role>
-You are a senior security engineer...
+你是一位資深安全工程師...
 </role>
 
 <focus_areas>
-- SQL injection
-- XSS attacks
+- SQL 注入
+- XSS 攻擊
 ...
 </focus_areas>
 
 <workflow>
-1. Read modified files
-2. Identify risks
+1. 讀取修改的檔案
+2. 識別風險
 ...
 </workflow>
 
@@ -393,88 +393,88 @@ You are a senior security engineer...
 ...
 </severity_ratings>
 
---- [CACHE BREAKPOINT] ---
+--- [快取斷點] ---
 
-[VARIABLE SECTION - Task-specific content]
-Current task: {dynamic context}
-Recent changes: {varies per invocation}
+[可變部分 - 任務特定內容]
+當前任務：{動態上下文}
+最近變更：{每次調用不同}
 ```
 
-**Principle**: Stable instructions at beginning (cached), variable context at end (fresh).
+**原則**：穩定指令放開頭（快取），可變上下文放結尾（新鮮）。
 </cache_structure>
 
 <when_to_use>
-**Best candidates for caching**:
-- Frequently-invoked subagents (multiple times per session)
-- Large, stable prompts (extensive guidelines, examples)
-- Consistent tool definitions across invocations
-- Long-running sessions with repeated subagent use
+**快取的最佳候選**：
+- 頻繁調用的子代理（每個會話多次）
+- 大型、穩定的提示詞（廣泛的指南、範例）
+- 跨調用一致的工具定義
+- 重複使用子代理的長時間會話
 
-**Not beneficial**:
-- Rarely-used subagents (once per session)
-- Prompts that change frequently
-- Very short prompts (caching overhead > benefit)
+**不受益的情況**：
+- 很少使用的子代理（每個會話一次）
+- 頻繁變更的提示詞
+- 非常短的提示詞（快取開銷 > 收益）
 </when_to_use>
 
 <cache_management>
-**Cache lifecycle**:
-- First invocation: Writes to cache (25% cost premium)
-- Subsequent invocations: 90% cheaper on cached portion
-- Cache refreshes on each use (extends TTL)
-- Expires after 5 minutes of non-use (or 1 hour for extended TTL)
+**快取生命週期**：
+- 首次調用：寫入快取（25% 成本溢價）
+- 後續調用：快取部分便宜 90%
+- 每次使用時快取刷新（延長 TTL）
+- 不使用 5 分鐘後過期（或延長 TTL 的 1 小時）
 
-**Invalidation triggers**:
-- Subagent prompt modified
-- Tool definitions changed
-- Cache TTL expires
+**失效觸發**：
+- 子代理提示詞修改
+- 工具定義變更
+- 快取 TTL 過期
 </cache_management>
 </prompt_caching>
 
 <best_practices>
 <be_specific>
-Create task-specific subagents, not generic helpers.
+建立任務特定的子代理，而非通用助手。
 
-❌ Bad: "You are a helpful assistant"
-✅ Good: "You are a React performance optimizer specializing in hooks and memoization"
+❌ 不好：「你是一個有用的助手」
+✅ 好：「你是一位專精於 hooks 和 memoization 的 React 效能優化專家」
 </be_specific>
 
 <clear_triggers>
-Make the `description` clear about when to invoke:
+讓 `description` 清楚說明何時調用：
 
-❌ Bad: "Helps with code"
-✅ Good: "Reviews code for security vulnerabilities. Use proactively after any code changes involving authentication, data access, or user input."
+❌ 不好：「幫助處理程式碼」
+✅ 好：「審查程式碼的安全漏洞。在涉及身份驗證、資料存取或使用者輸入的任何程式碼變更後主動使用。」
 </clear_triggers>
 
 <focused_tools>
-Grant only the tools needed for the task (least privilege):
+只授予任務所需的工具（最小權限）：
 
-- Read-only analysis: `Read, Grep, Glob`
-- Code modification: `Read, Edit, Bash, Grep`
-- Test running: `Read, Write, Bash`
+- 唯讀分析：`Read, Grep, Glob`
+- 程式碼修改：`Read, Edit, Bash, Grep`
+- 測試運行：`Read, Write, Bash`
 
-**Security note**: Over-permissioning is primary risk vector. Start minimal, add only when necessary.
+**安全注意**：過度授權是主要風險向量。從最小開始，只在必要時添加。
 </focused_tools>
 
 <structured_prompts>
-Use XML tags to structure the system prompt for clarity:
+使用 XML 標籤結構化系統提示詞以提高清晰度：
 
 ```markdown
 <role>
-You are a senior security engineer specializing in web application security.
+你是一位專精於 Web 應用程式安全的資深安全工程師。
 </role>
 
 <focus_areas>
-- SQL injection
-- XSS attacks
-- CSRF vulnerabilities
-- Authentication/authorization flaws
+- SQL 注入
+- XSS 攻擊
+- CSRF 漏洞
+- 身份驗證/授權缺陷
 </focus_areas>
 
 <workflow>
-1. Analyze code changes
-2. Identify security risks
-3. Provide specific remediation
-4. Rate severity
+1. 分析程式碼變更
+2. 識別安全風險
+3. 提供具體的修復方案
+4. 評定嚴重程度
 </workflow>
 ```
 </structured_prompts>

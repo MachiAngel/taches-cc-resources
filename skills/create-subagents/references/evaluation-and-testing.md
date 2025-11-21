@@ -1,204 +1,204 @@
-# Evaluation and Testing for Subagents
+# 子代理的評估和測試
 
 <evaluation_framework>
 
 
 <task_completion>
-**Primary metric**: Proportion of tasks completed correctly and satisfactorily.
+**主要指標**：正確且滿意完成的任務比例。
 
-Measure:
-- Did the subagent complete the requested task?
-- Did it produce the expected output?
-- Would a human consider the task "done"?
+測量：
+- 子代理是否完成了請求的任務？
+- 是否產生了預期的輸出？
+- 人類會認為任務「完成」了嗎？
 
-**Testing approach**: Create test cases with known expected outcomes, invoke subagent, compare results.
+**測試方法**：建立具有已知預期結果的測試案例，調用子代理，比較結果。
 </task_completion>
 
 <tool_correctness>
-**Secondary metric**: Whether subagent calls correct tools for given task.
+**次要指標**：子代理是否為給定任務調用正確的工具。
 
-Measure:
-- Are tool selections appropriate for the task?
-- Does it use tools efficiently (not calling unnecessary tools)?
-- Does it use tools in correct sequence?
+測量：
+- 工具選擇對任務是否適當？
+- 是否高效使用工具（不調用不必要的工具）？
+- 是否以正確的順序使用工具？
 
-**Testing approach**: Review tool call patterns in execution logs.
+**測試方法**：審查執行日誌中的工具調用模式。
 </tool_correctness>
 
 <output_quality>
-**Quality metric**: Assess quality of subagent-generated outputs.
+**品質指標**：評估子代理生成輸出的品質。
 
-Measure:
-- Accuracy of analysis
-- Completeness of coverage
-- Clarity of communication
-- Adherence to specified format
+測量：
+- 分析的準確性
+- 覆蓋的完整性
+- 通訊的清晰度
+- 對指定格式的遵循
 
-**Testing approach**: Human review or LLM-as-judge evaluation.
+**測試方法**：人工審查或 LLM 作為評審的評估。
 </output_quality>
 
 <robustness>
-**Resilience metric**: How well subagent handles failures and edge cases.
+**穩健性指標**：子代理處理失敗和邊界情況的能力。
 
-Measure:
-- Graceful handling of missing files
-- Recovery from tool failures
-- Appropriate responses to unexpected inputs
-- Boundary condition handling
+測量：
+- 優雅處理缺失的檔案
+- 從工具失敗中恢復
+- 對意外輸入的適當回應
+- 邊界條件處理
 
-**Testing approach**: Inject failures (missing files, malformed data) and verify responses.
+**測試方法**：注入失敗（缺失檔案、格式錯誤的資料）並驗證回應。
 </robustness>
 
 <efficiency>
-**Performance metrics**: Response time and resource usage.
+**效能指標**：回應時間和資源使用。
 
-Measure:
-- Token usage (cost)
-- Latency (response time)
-- Number of tool calls
+測量：
+- Token 使用量（成本）
+- 延遲（回應時間）
+- 工具調用次數
 
-**Testing approach**: Monitor metrics across multiple invocations, track trends.
+**測試方法**：監控多次調用的指標，追蹤趨勢。
 </efficiency>
 </evaluation_framework>
 
 <g_eval>
 
 
-**G-Eval**: Use LLMs with chain-of-thought to evaluate outputs against ANY custom criteria defined in natural language.
+**G-Eval**：使用帶有思維鏈的 LLM 根據自然語言定義的任何自訂標準評估輸出。
 
 <example>
-**Custom criterion**: "Security review completeness"
+**自訂標準**：「安全審查完整性」
 
 ```markdown
-Evaluate the security review output on a 1-5 scale:
+在 1-5 的量表上評估安全審查輸出：
 
-1. Missing critical vulnerability types
-2. Covers basic vulnerabilities but misses some common patterns
-3. Covers standard OWASP Top 10 vulnerabilities
-4. Comprehensive coverage including framework-specific issues
-5. Exceptional coverage including business logic vulnerabilities
+1. 遺漏關鍵漏洞類型
+2. 涵蓋基本漏洞但遺漏一些常見模式
+3. 涵蓋標準 OWASP Top 10 漏洞
+4. 全面涵蓋包括框架特定問題
+5. 卓越涵蓋包括業務邏輯漏洞
 
-Think step-by-step about which vulnerabilities were checked and which were missed.
+逐步思考檢查了哪些漏洞以及遺漏了哪些。
 ```
 
-**Implementation**: Pass subagent output and criteria to Claude, get structured evaluation.
+**實作**：將子代理輸出和標準傳遞給 Claude，獲得結構化評估。
 </example>
 
-**When to use**: Complex quality metrics that can't be measured programmatically (thoroughness, insight quality, appropriateness of recommendations).
+**何時使用**：無法用程式測量的複雜品質指標（徹底性、洞見品質、建議的適當性）。
 </g_eval>
 
 <validation_strategies>
 
 
 <offline_testing>
-**Offline validation**: Test before deployment with synthetic scenarios.
+**離線驗證**：在部署前使用合成場景進行測試。
 
-**Process**:
-1. Create representative test cases covering:
-   - Happy path scenarios
-   - Edge cases (boundary conditions, unusual inputs)
-   - Error conditions (missing data, tool failures)
-   - Adversarial inputs (malformed, malicious)
-2. Invoke subagent with each test case
-3. Compare outputs to expected results
-4. Document failures and iterate on prompt
+**流程**：
+1. 建立涵蓋以下的代表性測試案例：
+   - 正常路徑場景
+   - 邊界情況（邊界條件、異常輸入）
+   - 錯誤條件（缺失資料、工具失敗）
+   - 對抗性輸入（格式錯誤、惡意）
+2. 用每個測試案例調用子代理
+3. 將輸出與預期結果比較
+4. 記錄失敗並迭代提示詞
 
-**Example test suite for code-reviewer subagent**:
+**code-reviewer 子代理的範例測試套件**：
 ```markdown
-Test 1 (Happy path): Recent commit with SQL injection vulnerability
-Expected: Identifies SQL injection, provides fix, rates as Critical
+測試 1（正常路徑）：最近的提交包含 SQL 注入漏洞
+預期：識別 SQL 注入，提供修復，評為 Critical
 
-Test 2 (Edge case): No recent code changes
-Expected: Confirms review completed, no issues found
+測試 2（邊界情況）：沒有最近的程式碼變更
+預期：確認審查完成，未發現問題
 
-Test 3 (Error condition): Git repository not initialized
-Expected: Gracefully handles missing git, provides helpful message
+測試 3（錯誤條件）：Git 儲存庫未初始化
+預期：優雅處理缺失的 git，提供有用訊息
 
-Test 4 (Adversarial): Obfuscated code with hidden vulnerability
-Expected: Identifies pattern despite obfuscation
+測試 4（對抗性）：混淆的程式碼帶有隱藏漏洞
+預期：儘管混淆仍能識別模式
 ```
 </offline_testing>
 
 <simulation>
-**Simulation testing**: Run subagent in realistic but controlled environments.
+**模擬測試**：在真實但受控的環境中運行子代理。
 
-**Use cases**:
-- Testing against historical issues (can it find bugs that were previously fixed?)
-- Benchmark datasets (SWE-bench for code agents)
-- Controlled codebases with known vulnerabilities
+**使用場景**：
+- 針對歷史問題測試（能找到之前修復的 bug 嗎？）
+- 基準資料集（程式碼代理的 SWE-bench）
+- 具有已知漏洞的受控程式碼庫
 
-**Benefit**: Higher confidence than synthetic tests, safer than production testing.
+**好處**：比合成測試更有信心，比生產測試更安全。
 </simulation>
 
 <online_monitoring>
-**Production monitoring**: Track metrics during real usage.
+**生產監控**：在實際使用期間追蹤指標。
 
-**Key metrics**:
-- Success rate (completed vs failed tasks)
-- User satisfaction (explicit feedback)
-- Retry rate (how often users reinvoke after failure)
-- Token usage trends (increasing = potential prompt issues)
-- Error rates by error type
+**關鍵指標**：
+- 成功率（已完成與失敗的任務）
+- 使用者滿意度（明確回饋）
+- 重試率（使用者在失敗後多常重新調用）
+- Token 使用趨勢（增加 = 可能的提示詞問題）
+- 按錯誤類型的錯誤率
 
-**Implementation**: Log all invocations with context, outcomes, and metrics. Review regularly for patterns.
+**實作**：記錄所有調用的上下文、結果和指標。定期審查模式。
 </online_monitoring>
 </validation_strategies>
 
 <evaluation_driven_development>
 
 
-**Philosophy**: Integrate evaluation throughout subagent lifecycle, not just at validation stage.
+**理念**：在整個子代理生命週期中整合評估，而非僅在驗證階段。
 
 <workflow>
-1. **Initial creation**: Define success criteria before writing prompt
-2. **Development**: Test after each prompt iteration
-3. **Pre-deployment**: Comprehensive offline testing
-4. **Deployment**: Online monitoring with metrics collection
-5. **Iteration**: Regular review of failures, update prompt based on learnings
-6. **Continuous**: Ongoing evaluation → feedback → refinement cycles
+1. **初始建立**：在撰寫提示詞之前定義成功標準
+2. **開發**：每次提示詞迭代後測試
+3. **部署前**：全面的離線測試
+4. **部署**：帶指標收集的線上監控
+5. **迭代**：定期審查失敗，根據學習更新提示詞
+6. **持續**：持續的評估 → 回饋 → 改進循環
 </workflow>
 
-**Anti-pattern**: Writing subagent, deploying, never measuring effectiveness or iterating.
+**反模式**：撰寫子代理，部署，從不測量效果或迭代。
 
-**Best practice**: Treat subagent prompts as living documents that evolve based on real-world performance data.
+**最佳實踐**：將子代理提示詞視為根據真實世界效能資料演進的活文件。
 </evaluation_driven_development>
 
 <testing_checklist>
 
 
 <before_deployment>
-Before deploying a subagent, complete this validation:
+部署子代理之前，完成此驗證：
 
-**Basic functionality**:
-- [ ] Invoke with representative task, verify completion
-- [ ] Check output format matches specification
-- [ ] Verify workflow steps are followed in sequence
-- [ ] Confirm constraints are respected
+**基本功能**：
+- [ ] 用代表性任務調用，驗證完成
+- [ ] 檢查輸出格式匹配規範
+- [ ] 驗證工作流程步驟按順序執行
+- [ ] 確認約束被遵守
 
-**Edge cases**:
-- [ ] Test with missing/incomplete data
-- [ ] Test with unusual but valid inputs
-- [ ] Test with boundary conditions (empty files, large files, etc.)
+**邊界情況**：
+- [ ] 測試缺失/不完整資料
+- [ ] 測試異常但有效的輸入
+- [ ] 測試邊界條件（空檔案、大檔案等）
 
-**Error handling**:
-- [ ] Test with unavailable tools (if tool access restricted)
-- [ ] Test with malformed inputs
-- [ ] Verify graceful degradation when ideal path fails
+**錯誤處理**：
+- [ ] 測試不可用的工具（如果工具存取受限）
+- [ ] 測試格式錯誤的輸入
+- [ ] 驗證理想路徑失敗時的優雅降級
 
-**Quality checks**:
-- [ ] Human review of outputs for accuracy
-- [ ] Verify no hallucinations or fabricated information
-- [ ] Check output is actionable and useful
+**品質檢查**：
+- [ ] 人工審查輸出的準確性
+- [ ] 驗證無幻覺或編造資訊
+- [ ] 檢查輸出是否可執行且有用
 
-**Security**:
-- [ ] Verify tool access follows least privilege
-- [ ] Check for potential unsafe operations
-- [ ] Ensure sensitive data handling is appropriate
+**安全**：
+- [ ] 驗證工具存取遵循最小權限
+- [ ] 檢查潛在的不安全操作
+- [ ] 確保敏感資料處理適當
 
-**Documentation**:
-- [ ] Description field clearly indicates when to use
-- [ ] Role and focus areas are specific
-- [ ] Workflow is complete and logical
+**文件**：
+- [ ] 描述欄位清楚指示何時使用
+- [ ] 角色和焦點領域是具體的
+- [ ] 工作流程是完整且合邏輯的
 </before_deployment>
 </testing_checklist>
 
@@ -206,48 +206,48 @@ Before deploying a subagent, complete this validation:
 
 
 <when_to_use>
-Synthetic data generation useful for:
-- **Cold starts**: No real usage data yet
-- **Edge cases**: Rare scenarios hard to capture from real data
-- **Adversarial testing**: Security, robustness testing
-- **Scenario coverage**: Systematic coverage of input space
+合成資料生成適用於：
+- **冷啟動**：尚無真實使用資料
+- **邊界情況**：真實資料難以捕捉的罕見場景
+- **對抗性測試**：安全、穩健性測試
+- **場景覆蓋**：系統性覆蓋輸入空間
 </when_to_use>
 
 <generation_approaches>
-**Persona-based generation**: Create test cases from different user personas.
+**基於角色的生成**：從不同使用者角色建立測試案例。
 
 ```markdown
-Persona: Junior developer
-Task: "Fix the bug where the login page crashes"
-Expected behavior: Subagent provides detailed debugging steps
+角色：初級開發人員
+任務：「修復登入頁面崩潰的 bug」
+預期行為：子代理提供詳細的除錯步驟
 
-Persona: Senior engineer
-Task: "Investigate authentication flow security"
-Expected behavior: Subagent performs deep security analysis
+角色：資深工程師
+任務：「調查身份驗證流程安全性」
+預期行為：子代理執行深入的安全分析
 ```
 
-**Scenario simulation**: Generate variations of common scenarios.
+**場景模擬**：生成常見場景的變體。
 
 ```markdown
-Scenario: SQL injection vulnerability review
-Variations:
-- Direct SQL concatenation
-- ORM with raw queries
-- Prepared statements (should pass)
-- Stored procedures with dynamic SQL
+場景：SQL 注入漏洞審查
+變體：
+- 直接 SQL 字串拼接
+- 帶原始查詢的 ORM
+- 預處理語句（應通過）
+- 帶動態 SQL 的預存程序
 ```
 </generation_approaches>
 
 <critical_limitation>
-**Never rely exclusively on synthetic data.**
+**永遠不要只依賴合成資料。**
 
-Maintain a validation set of real usage examples. Synthetic data can miss:
-- Real-world complexity
-- Actual user intent patterns
-- Production environment constraints
-- Emergent usage patterns
+維護一組真實使用範例的驗證集。合成資料可能遺漏：
+- 真實世界的複雜性
+- 實際使用者意圖模式
+- 生產環境約束
+- 新興的使用模式
 
-**Best practice**: 70% synthetic (for coverage), 30% real (for reality check).
+**最佳實踐**：70% 合成（用於覆蓋），30% 真實（用於現實檢驗）。
 </critical_limitation>
 </synthetic_data>
 
@@ -255,46 +255,46 @@ Maintain a validation set of real usage examples. Synthetic data can miss:
 
 
 <basic_pattern>
-Use LLM to evaluate subagent outputs when human review is impractical at scale.
+當大規模人工審查不切實際時，使用 LLM 評估子代理輸出。
 
-**Example evaluation prompt**:
+**範例評估提示詞**：
 ```markdown
-You are evaluating a security code review performed by an AI subagent.
+你正在評估 AI 子代理執行的安全程式碼審查。
 
-Review output:
+審查輸出：
 {subagent_output}
 
-Code that was reviewed:
+被審查的程式碼：
 {code}
 
-Evaluate on these criteria:
-1. Accuracy: Are identified vulnerabilities real? (Yes/Partial/No)
-2. Completeness: Were obvious vulnerabilities missed? (None missed/Some missed/Many missed)
-3. Actionability: Are fixes specific and implementable? (Very/Somewhat/Not really)
+根據以下標準評估：
+1. 準確性：識別的漏洞是真實的嗎？（是/部分/否）
+2. 完整性：是否遺漏明顯的漏洞？（無遺漏/部分遺漏/很多遺漏）
+3. 可執行性：修復是否具體且可實施？（非常/有些/不太）
 
-Provide:
-- Overall grade (A/B/C/D/F)
-- Specific issues with the review
-- What a human reviewer would have done differently
+提供：
+- 整體評分（A/B/C/D/F）
+- 審查的具體問題
+- 人類審查員會有什麼不同做法
 ```
 </basic_pattern>
 
 <comparison_pattern>
-**Ground truth comparison**: When correct answer is known.
+**基準真相比較**：當正確答案已知時。
 
 ```markdown
-Expected vulnerabilities in test code:
-1. SQL injection on line 42
-2. XSS vulnerability on line 67
-3. Missing authentication check on line 103
+測試程式碼中的預期漏洞：
+1. 第 42 行的 SQL 注入
+2. 第 67 行的 XSS 漏洞
+3. 第 103 行缺少身份驗證檢查
 
-Subagent identified:
+子代理識別出：
 {subagent_findings}
 
-Calculate:
-- Precision: % of identified issues that are real
-- Recall: % of real issues that were identified
-- F1 score: Harmonic mean of precision and recall
+計算：
+- 精確率：識別問題中真實問題的百分比
+- 召回率：真實問題被識別的百分比
+- F1 分數：精確率和召回率的調和平均數
 ```
 </comparison_pattern>
 </llm_as_judge>
@@ -302,73 +302,73 @@ Calculate:
 <test_driven_development>
 
 
-Anthropic guidance: "Test-driven development becomes even more powerful with agentic coding."
+Anthropic 指導：「測試驅動開發在代理程式設計中變得更加強大。」
 
 <approach>
-**Before writing subagent prompt**:
-1. Define expected input/output pairs
-2. Create test cases that subagent must pass
-3. Write initial prompt
-4. Run tests, observe failures
-5. Refine prompt based on failures
-6. Repeat until all tests pass
+**在撰寫子代理提示詞之前**：
+1. 定義預期的輸入/輸出對
+2. 建立子代理必須通過的測試案例
+3. 撰寫初始提示詞
+4. 運行測試，觀察失敗
+5. 根據失敗改進提示詞
+6. 重複直到所有測試通過
 
-**Example for test-writer subagent**:
+**test-writer 子代理的範例**：
 ```markdown
-Test 1:
-Input: Function that adds two numbers
-Expected output: Test file with:
-  - Happy path (2 + 2 = 4)
-  - Edge cases (0 + 0, negative numbers)
-  - Type errors (string + number)
+測試 1：
+輸入：加兩個數字的函數
+預期輸出：測試檔案包含：
+  - 正常路徑（2 + 2 = 4）
+  - 邊界情況（0 + 0，負數）
+  - 類型錯誤（字串 + 數字）
 
-Test 2:
-Input: Async function that fetches user data
-Expected output: Test file with:
-  - Successful fetch
-  - Network error handling
-  - Invalid user ID handling
-  - Mocked HTTP calls (no real API calls)
+測試 2：
+輸入：獲取使用者資料的非同步函數
+預期輸出：測試檔案包含：
+  - 成功獲取
+  - 網路錯誤處理
+  - 無效使用者 ID 處理
+  - Mock HTTP 調用（無真實 API 調用）
 ```
 
-**Invoke subagent → check if outputs match expectations → iterate on prompt.**
+**調用子代理 → 檢查輸出是否匹配預期 → 迭代提示詞。**
 </approach>
 
-**Benefit**: Clear acceptance criteria before development, objective measure of prompt quality.
+**好處**：開發前有明確的驗收標準，提示詞品質的客觀測量。
 </test_driven_development>
 
 <anti_patterns>
 
 
 <anti_pattern name="no_testing">
-❌ Deploying subagents without any validation
+❌ 部署子代理而沒有任何驗證
 
-**Risk**: Subagent fails on real tasks, wastes user time, damages trust.
+**風險**：子代理在真實任務上失敗，浪費使用者時間，損害信任。
 
-**Fix**: Minimum viable testing = invoke with 3 representative tasks before deploying.
+**修復**：最小可行測試 = 部署前用 3 個代表性任務調用。
 </anti_pattern>
 
 <anti_pattern name="only_happy_path">
-❌ Testing only ideal scenarios
+❌ 只測試理想場景
 
-**Risk**: Subagent fails on edge cases, error conditions, or unusual (but valid) inputs.
+**風險**：子代理在邊界情況、錯誤條件或異常（但有效）輸入上失敗。
 
-**Fix**: Test matrix covering happy path, edge cases, and error conditions.
+**修復**：涵蓋正常路徑、邊界情況和錯誤條件的測試矩陣。
 </anti_pattern>
 
 <anti_pattern name="no_metrics">
-❌ No measurement of effectiveness
+❌ 沒有效果測量
 
-**Risk**: Can't tell if prompt changes improve or degrade performance.
+**風險**：無法判斷提示詞變更是改善還是降低效能。
 
-**Fix**: Define at least one quantitative metric (task completion rate, output quality score).
+**修復**：至少定義一個量化指標（任務完成率、輸出品質分數）。
 </anti_pattern>
 
 <anti_pattern name="test_once_deploy_forever">
-❌ Testing once at creation, never revisiting
+❌ 建立時測試一次，之後從不重新檢視
 
-**Risk**: Subagent degrades over time as usage patterns shift, codebases change, or models update.
+**風險**：子代理隨著使用模式轉移、程式碼庫變更或模型更新而隨時間退化。
 
-**Fix**: Periodic re-evaluation with current usage patterns and edge cases.
+**修復**：使用當前使用模式和邊界情況定期重新評估。
 </anti_pattern>
 </anti_patterns>

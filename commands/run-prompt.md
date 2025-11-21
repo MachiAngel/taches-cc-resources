@@ -1,147 +1,147 @@
 ---
 name: run-prompt
-description: Delegate one or more prompts to fresh sub-task contexts with parallel or sequential execution
+description: 將一個或多個提示委派給新的子任務上下文，支援平行或循序執行
 argument-hint: <prompt-number(s)-or-name> [--parallel|--sequential]
 ---
 
 <objective>
-Execute one or more prompts from `./prompts/` as delegated sub-tasks with fresh context. Supports single prompt execution, parallel execution of multiple independent prompts, and sequential execution of dependent prompts.
+從 `./prompts/` 執行一個或多個提示作為委派的子任務，使用新的上下文。支援單一提示執行、多個獨立提示的平行執行，以及相依提示的循序執行。
 </objective>
 
 <input>
-The user will specify which prompt(s) to run via $ARGUMENTS, which can be:
+使用者將透過 $ARGUMENTS 指定要執行哪些提示，可以是：
 
-**Single prompt:**
+**單一提示：**
 
-- Empty (no arguments): Run the most recently created prompt (default behavior)
-- A prompt number (e.g., "001", "5", "42")
-- A partial filename (e.g., "user-auth", "dashboard")
+- 空（無參數）：執行最近建立的提示（預設行為）
+- 提示編號（例如：「001」、「5」、「42」）
+- 部分檔案名稱（例如：「user-auth」、「dashboard」）
 
-**Multiple prompts:**
+**多個提示：**
 
-- Multiple numbers (e.g., "005 006 007")
-- With execution flag: "005 006 007 --parallel" or "005 006 007 --sequential"
-- If no flag specified with multiple prompts, default to --sequential for safety
+- 多個編號（例如：「005 006 007」）
+- 帶執行旗標：「005 006 007 --parallel」或「005 006 007 --sequential」
+- 如果多個提示沒有指定旗標，為安全起見預設為 --sequential
   </input>
 
 <process>
 <step1_parse_arguments>
-Parse $ARGUMENTS to extract:
-- Prompt numbers/names (all arguments that are not flags)
-- Execution strategy flag (--parallel or --sequential)
+解析 $ARGUMENTS 以提取：
+- 提示編號/名稱（所有非旗標的參數）
+- 執行策略旗標（--parallel 或 --sequential）
 
 <examples>
-- "005" → Single prompt: 005
-- "005 006 007" → Multiple prompts: [005, 006, 007], strategy: sequential (default)
-- "005 006 007 --parallel" → Multiple prompts: [005, 006, 007], strategy: parallel
-- "005 006 007 --sequential" → Multiple prompts: [005, 006, 007], strategy: sequential
+- "005" → 單一提示：005
+- "005 006 007" → 多個提示：[005, 006, 007]，策略：循序（預設）
+- "005 006 007 --parallel" → 多個提示：[005, 006, 007]，策略：平行
+- "005 006 007 --sequential" → 多個提示：[005, 006, 007]，策略：循序
 </examples>
 </step1_parse_arguments>
 
 <step2_resolve_files>
-For each prompt number/name:
+對於每個提示編號/名稱：
 
-- If empty or "last": Find with `!ls -t ./prompts/*.md | head -1`
-- If a number: Find file matching that zero-padded number (e.g., "5" matches "005-_.md", "42" matches "042-_.md")
-- If text: Find files containing that string in the filename
+- 如果空或「last」：使用 `!ls -t ./prompts/*.md | head -1` 尋找
+- 如果是編號：尋找匹配該零填充編號的檔案（例如：「5」匹配「005-_.md」、「42」匹配「042-_.md」）
+- 如果是文字：尋找檔名中包含該字串的檔案
 
 <matching_rules>
 
-- If exactly one match found: Use that file
-- If multiple matches found: List them and ask user to choose
-- If no matches found: Report error and list available prompts
+- 如果正好找到一個匹配：使用該檔案
+- 如果找到多個匹配：列出它們並要求使用者選擇
+- 如果找不到匹配：報告錯誤並列出可用的提示
   </matching_rules>
   </step2_resolve_files>
 
 <step3_execute>
 <single_prompt>
 
-1. Read the complete contents of the prompt file
-2. Delegate as sub-task using Task tool with subagent_type="general-purpose"
-3. Wait for completion
-4. Archive prompt to `./prompts/completed/` with metadata
-5. Return results
+1. 讀取提示檔案的完整內容
+2. 使用 Task 工具以 subagent_type="general-purpose" 委派為子任務
+3. 等待完成
+4. 將提示封存至 `./prompts/completed/` 並附帶元資料
+5. 返回結果
    </single_prompt>
 
 <parallel_execution>
 
-1. Read all prompt files
-2. **Spawn all Task tools in a SINGLE MESSAGE** (this is critical for parallel execution):
+1. 讀取所有提示檔案
+2. **在單一訊息中產生所有 Task 工具**（這對平行執行至關重要）：
    <example>
-   Use Task tool for prompt 005
-   Use Task tool for prompt 006
-   Use Task tool for prompt 007
-   (All in one message with multiple tool calls)
+   為提示 005 使用 Task 工具
+   為提示 006 使用 Task 工具
+   為提示 007 使用 Task 工具
+   （全部在一個訊息中包含多個工具呼叫）
    </example>
-3. Wait for ALL to complete
-4. Archive all prompts with metadata
-5. Return consolidated results
+3. 等待全部完成
+4. 封存所有提示並附帶元資料
+5. 返回整合結果
    </parallel_execution>
 
 <sequential_execution>
 
-1. Read first prompt file
-2. Spawn Task tool for first prompt
-3. Wait for completion
-4. Archive first prompt
-5. Read second prompt file
-6. Spawn Task tool for second prompt
-7. Wait for completion
-8. Archive second prompt
-9. Repeat for remaining prompts
-10. Return consolidated results
+1. 讀取第一個提示檔案
+2. 為第一個提示產生 Task 工具
+3. 等待完成
+4. 封存第一個提示
+5. 讀取第二個提示檔案
+6. 為第二個提示產生 Task 工具
+7. 等待完成
+8. 封存第二個提示
+9. 對剩餘提示重複
+10. 返回整合結果
     </sequential_execution>
     </step3_execute>
     </process>
 
 <context_strategy>
-By delegating to a sub-task, the actual implementation work happens in fresh context while the main conversation stays lean for orchestration and iteration.
+透過委派給子任務，實際的實作工作在新的上下文中進行，而主對話保持精簡以便協調和迭代。
 </context_strategy>
 
 <output>
 <single_prompt_output>
-✓ Executed: ./prompts/005-implement-feature.md
-✓ Archived to: ./prompts/completed/005-implement-feature.md
+✓ 已執行：./prompts/005-implement-feature.md
+✓ 已封存至：./prompts/completed/005-implement-feature.md
 
 <results>
-[Summary of what the sub-task accomplished]
+[子任務完成內容的摘要]
 </results>
 </single_prompt_output>
 
 <parallel_output>
-✓ Executed in PARALLEL:
+✓ 已平行執行：
 
 - ./prompts/005-implement-auth.md
 - ./prompts/006-implement-api.md
 - ./prompts/007-implement-ui.md
 
-✓ All archived to ./prompts/completed/
+✓ 全部已封存至 ./prompts/completed/
 
 <results>
-[Consolidated summary of all sub-task results]
+[所有子任務結果的整合摘要]
 </results>
 </parallel_output>
 
 <sequential_output>
-✓ Executed SEQUENTIALLY:
+✓ 已循序執行：
 
-1. ./prompts/005-setup-database.md → Success
-2. ./prompts/006-create-migrations.md → Success
-3. ./prompts/007-seed-data.md → Success
+1. ./prompts/005-setup-database.md → 成功
+2. ./prompts/006-create-migrations.md → 成功
+3. ./prompts/007-seed-data.md → 成功
 
-✓ All archived to ./prompts/completed/
+✓ 全部已封存至 ./prompts/completed/
 
 <results>
-[Consolidated summary showing progression through each step]
+[顯示每個步驟進展的整合摘要]
 </results>
 </sequential_output>
 </output>
 
 <critical_notes>
 
-- For parallel execution: ALL Task tool calls MUST be in a single message
-- For sequential execution: Wait for each Task to complete before starting next
-- Archive prompts only after successful completion
-- If any prompt fails, stop sequential execution and report error
-- Provide clear, consolidated results for multiple prompt execution
+- 對於平行執行：所有 Task 工具呼叫必須在單一訊息中
+- 對於循序執行：等待每個 Task 完成後再開始下一個
+- 只在成功完成後封存提示
+- 如果任何提示失敗，停止循序執行並報告錯誤
+- 為多個提示執行提供清晰、整合的結果
   </critical_notes>

@@ -1,188 +1,188 @@
-# Tool Restrictions Reference
+# 工具限制參考
 
-Official documentation on restricting tool access in slash commands.
+斜線指令中限制工具存取的官方文件。
 
-## Why Restrict Tools
+## 為什麼要限制工具
 
-Tool restrictions provide:
-- **Security**: Prevent accidental destructive operations
-- **Focus**: Limit scope for specialized commands
-- **Safety**: Ensure commands only perform intended operations
+工具限制提供：
+- **安全性**: 防止意外的破壞性操作
+- **專注**: 限制專門指令的範圍
+- **安全**: 確保指令只執行預期的操作
 
-## allowed-tools Field
+## allowed-tools 欄位
 
-**Location**: YAML frontmatter
+**位置**: YAML frontmatter
 
-**Format**: Array of tool names or patterns
+**格式**: 工具名稱或模式的陣列
 
-**Default**: If omitted, all tools available
+**預設**: 如省略，所有工具皆可用
 
-## Basic Patterns
+## 基本模式
 
-### Array Format
+### 陣列格式
 
 ```yaml
 ---
-description: My command
+description: 我的指令
 allowed-tools: [Read, Edit, Write]
 ---
 ```
 
-### Single Tool
+### 單一工具
 
 ```yaml
 ---
-description: Thinking command
+description: 思考指令
 allowed-tools: SequentialThinking
 ---
 ```
 
-## Bash Command Restrictions
+## Bash 指令限制
 
-**Source**: Official Claude Code documentation
+**來源**: Claude Code 官方文件
 
-Restrict bash commands to specific patterns using wildcards.
+使用萬用字元限制 bash 指令為特定模式。
 
-### Git-Only Commands
+### 僅 Git 指令
 
 ```yaml
 ---
-description: Create a git commit
+description: 建立 git commit
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ---
 ```
 
-**Allows**:
+**允許**:
 - `git add <anything>`
 - `git status <anything>`
 - `git commit <anything>`
 
-**Prevents**:
+**防止**:
 - `rm -rf`
 - `curl <url>`
-- Any non-git bash commands
+- 任何非 git bash 指令
 
-### NPM Script Restrictions
+### NPM 腳本限制
 
 ```yaml
 ---
-description: Run tests and lint
+description: 執行測試和 lint
 allowed-tools: Bash(npm test:*), Bash(npm run lint:*)
 ---
 ```
 
-**Allows**:
+**允許**:
 - `npm test`
 - `npm test -- --watch`
 - `npm run lint`
 - `npm run lint:fix`
 
-**Prevents**:
+**防止**:
 - `npm install malicious-package`
 - `npm run deploy`
-- Other npm commands
+- 其他 npm 指令
 
-### Multiple Bash Patterns
+### 多個 Bash 模式
 
 ```yaml
 ---
-description: Development workflow
+description: 開發工作流程
 allowed-tools: Bash(git status:*), Bash(npm test:*), Bash(npm run build:*)
 ---
 ```
 
-Combines multiple bash command patterns.
+結合多個 bash 指令模式。
 
-## Common Tool Restriction Patterns
+## 常見工具限制模式
 
-### Pattern 1: Git Workflows
+### 模式 1：Git 工作流程
 
-**Use case**: Commands that create commits, check status, etc.
+**使用案例**: 建立提交、檢查狀態等的指令。
 
 ```yaml
 ---
-description: Create a git commit
+description: 建立 git commit
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git diff:*), Bash(git commit:*)
 ---
 
-Current status: ! `git status`
-Changes: ! `git diff HEAD`
+當前狀態: ! `git status`
+變更: ! `git diff HEAD`
 
-Create a commit for these changes.
+為這些變更建立提交。
 ```
 
-**Security benefit**: Cannot accidentally run destructive commands like `rm -rf` or `curl malicious-site.com`
+**安全效益**: 無法意外執行 `rm -rf` 或 `curl malicious-site.com` 等破壞性指令
 
-### Pattern 2: Read-Only Analysis
+### 模式 2：唯讀分析
 
-**Use case**: Commands that analyze code without modifying it
+**使用案例**: 分析程式碼而不修改的指令
 
 ```yaml
 ---
-description: Analyze codebase for pattern
+description: 分析程式碼庫的模式
 allowed-tools: [Read, Grep, Glob]
 ---
 
-Search codebase for: $ARGUMENTS
+在程式碼庫中搜尋: $ARGUMENTS
 ```
 
-**Security benefit**: Cannot write files or execute code
+**安全效益**: 無法寫入檔案或執行程式碼
 
-### Pattern 3: Thinking-Only Commands
+### 模式 3：僅思考指令
 
-**Use case**: Deep analysis or planning without file operations
+**使用案例**: 無檔案操作的深度分析或規劃
 
 ```yaml
 ---
-description: Analyze problem from first principles
+description: 從第一原理分析問題
 allowed-tools: SequentialThinking
 ---
 
-Analyze the current problem from first principles.
+從第一原理分析當前問題。
 ```
 
-**Focus benefit**: Claude focuses purely on reasoning, no file operations
+**專注效益**: Claude 純粹專注於推理，無檔案操作
 
-### Pattern 4: Controlled File Operations
+### 模式 4：受控檔案操作
 
-**Use case**: Commands that should only read/edit specific types
+**使用案例**: 應只讀取/編輯特定類型的指令
 
 ```yaml
 ---
-description: Update documentation
+description: 更新文件
 allowed-tools: [Read, Edit(*.md)]
 ---
 
-Update documentation in @ $ARGUMENTS
+更新 @ $ARGUMENTS 中的文件
 ```
 
-**Note**: File pattern restrictions may not be supported in all versions.
+**注意**: 檔案模式限制可能不是所有版本都支援。
 
-## Real Examples from Official Docs
+## 官方文件的真實範例
 
-### Example 1: Git Commit Command
+### 範例 1：Git 提交指令
 
-**Source**: Official Claude Code documentation
+**來源**: Claude Code 官方文件
 
 ```markdown
 ---
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
-description: Create a git commit
+description: 建立 git commit
 ---
 
-## Context
+## 上下文
 
-- Current git status: ! `git status`
-- Current git diff (staged and unstaged changes): ! `git diff HEAD`
-- Current branch: ! `git branch --show-current`
-- Recent commits: ! `git log --oneline -10`
+- 當前 git 狀態: ! `git status`
+- 當前 git diff（已暫存和未暫存的變更）: ! `git diff HEAD`
+- 當前分支: ! `git branch --show-current`
+- 最近提交: ! `git log --oneline -10`
 
-## Your task
+## 你的任務
 
-Based on the above changes, create a single git commit.
+根據上述變更，建立單一 git commit。
 ```
 
-**Allowed bash commands**:
+**允許的 bash 指令**:
 - `git add .`
 - `git add file.js`
 - `git status`
@@ -190,187 +190,187 @@ Based on the above changes, create a single git commit.
 - `git commit -m "message"`
 - `git commit --amend`
 
-**Blocked commands**:
+**封鎖的指令**:
 - `rm file.js`
 - `curl https://malicious.com`
 - `npm install`
-- Any non-git commands
+- 任何非 git 指令
 
-### Example 2: Code Review (No Restrictions)
+### 範例 2：程式碼審查（無限制）
 
 ```markdown
 ---
-description: Review this code for security vulnerabilities
+description: 審查此程式碼的安全漏洞
 ---
 
-Review this code for security vulnerabilities:
+審查此程式碼的安全漏洞:
 ```
 
-**No allowed-tools field** = All tools available
+**無 allowed-tools 欄位** = 所有工具皆可用
 
-Claude can:
-- Read files
-- Write files
-- Execute bash commands
-- Use any tool
+Claude 可以：
+- 讀取檔案
+- 寫入檔案
+- 執行 bash 指令
+- 使用任何工具
 
-**Use when**: Command needs full flexibility
+**適用於**: 指令需要完全彈性時
 
-## When to Restrict Tools
+## 何時限制工具
 
-### ✅ Restrict when:
+### ✅ 限制於：
 
-1. **Security-sensitive operations**
+1. **安全敏感操作**
    ```yaml
-   # Git operations only
+   # 僅 Git 操作
    allowed-tools: Bash(git add:*), Bash(git status:*)
    ```
 
-2. **Focused tasks**
+2. **專注任務**
    ```yaml
-   # Deep thinking only
+   # 僅深度思考
    allowed-tools: SequentialThinking
    ```
 
-3. **Read-only analysis**
+3. **唯讀分析**
    ```yaml
-   # No modifications
+   # 無修改
    allowed-tools: [Read, Grep, Glob]
    ```
 
-4. **Specific bash commands**
+4. **特定 bash 指令**
    ```yaml
-   # Only npm scripts
+   # 僅 npm 腳本
    allowed-tools: Bash(npm run test:*), Bash(npm run build:*)
    ```
 
-### ❌ Don't restrict when:
+### ❌ 不限制於：
 
-1. **Command needs flexibility**
-   - Complex workflows
-   - Exploratory tasks
-   - Multi-step operations
+1. **指令需要彈性時**
+   - 複雜工作流程
+   - 探索性任務
+   - 多步驟操作
 
-2. **Tool needs are unpredictable**
-   - General problem-solving
-   - Debugging unknown issues
+2. **工具需求不可預測時**
+   - 一般問題解決
+   - 除錯未知問題
 
-3. **Already in safe environment**
-   - Sandboxed execution
-   - Non-production systems
+3. **已在安全環境中**
+   - 沙盒執行
+   - 非生產系統
 
-## Best Practices
+## 最佳實踐
 
-### 1. Use Wildcards for Command Families
+### 1. 對指令族使用萬用字元
 
 ```yaml
-# Good - allows all git commands
+# 好 - 允許所有 git 指令
 allowed-tools: Bash(git *)
 
-# Better - specific git operations
+# 更好 - 特定 git 操作
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 
-# Best - minimal necessary permissions
+# 最佳 - 最小必要權限
 allowed-tools: Bash(git status:*), Bash(git diff:*)
 ```
 
-### 2. Combine Tool Types Appropriately
+### 2. 適當結合工具類型
 
 ```yaml
-# Analysis with optional git context
+# 分析加選用 git 上下文
 allowed-tools: [Read, Grep, Bash(git status:*)]
 ```
 
-### 3. Test Restrictions
+### 3. 測試限制
 
-Create command and verify:
-- Allowed operations work
-- Blocked operations are prevented
-- Error messages are clear
+建立指令並驗證：
+- 允許的操作可運作
+- 封鎖的操作被阻止
+- 錯誤訊息清晰
 
-### 4. Document Why
+### 4. 文件說明原因
 
 ```yaml
 ---
-description: Create git commit (restricted to git commands only for security)
+description: 建立 git commit（為安全起見限制為僅 git 指令）
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ---
 ```
 
-## Tool Types
+## 工具類型
 
-### File Operations
-- `Read` - Read files
-- `Write` - Write new files
-- `Edit` - Modify existing files
-- `Grep` - Search file contents
-- `Glob` - Find files by pattern
+### 檔案操作
+- `Read` - 讀取檔案
+- `Write` - 寫入新檔案
+- `Edit` - 修改現有檔案
+- `Grep` - 搜尋檔案內容
+- `Glob` - 按模式尋找檔案
 
-### Execution
-- `Bash(pattern:*)` - Execute bash commands matching pattern
-- `SequentialThinking` - Reasoning tool
+### 執行
+- `Bash(pattern:*)` - 執行符合模式的 bash 指令
+- `SequentialThinking` - 推理工具
 
-### Other
-- `Task` - Invoke subagents
-- `WebSearch` - Search the web
-- `WebFetch` - Fetch web pages
+### 其他
+- `Task` - 呼叫子代理
+- `WebSearch` - 搜尋網路
+- `WebFetch` - 取得網頁
 
-## Security Patterns
+## 安全模式
 
-### Pattern: Prevent Data Exfiltration
+### 模式：防止資料外洩
 
 ```yaml
 ---
-description: Analyze code locally
+description: 本地分析程式碼
 allowed-tools: [Read, Grep, Glob, SequentialThinking]
-# No Bash, WebFetch - cannot send data externally
+# 無 Bash、WebFetch - 無法向外發送資料
 ---
 ```
 
-### Pattern: Prevent Destructive Operations
+### 模式：防止破壞性操作
 
 ```yaml
 ---
-description: Review changes
+description: 審查變更
 allowed-tools: [Read, Bash(git diff:*), Bash(git log:*)]
-# No Write, Edit, git reset, git push --force
+# 無 Write、Edit、git reset、git push --force
 ---
 ```
 
-### Pattern: Controlled Deployment
+### 模式：受控部署
 
 ```yaml
 ---
-description: Deploy to staging
+description: 部署到 staging
 allowed-tools: Bash(npm run deploy:staging), Bash(git push origin:staging)
-# Cannot deploy to production accidentally
+# 無法意外部署到生產環境
 ---
 ```
 
-## Limitations
+## 限制
 
-1. **Wildcard patterns** may vary by version
-2. **File-specific restrictions** (like `Edit(*.md)`) may not be supported
-3. **Cannot blacklist** - only whitelist
-4. **All or nothing** for tool types - can't partially restrict
+1. **萬用字元模式**可能因版本而異
+2. **檔案特定限制**（如 `Edit(*.md)`）可能不被支援
+3. **無法黑名單** - 只能白名單
+4. **工具類型全有或全無** - 無法部分限制
 
-## Testing Tool Restrictions
+## 測試工具限制
 
-### Verify Restrictions Work
+### 驗證限制有效
 
-1. Create command with restrictions
-2. Try to use restricted tool
-3. Confirm operation is blocked
-4. Check error message
+1. 建立帶限制的指令
+2. 嘗試使用受限工具
+3. 確認操作被封鎖
+4. 檢查錯誤訊息
 
-Example test:
+測試範例：
 ```markdown
 ---
-description: Test restrictions
+description: 測試限制
 allowed-tools: [Read]
 ---
 
-Try to write a file - this should fail.
+嘗試寫入檔案 - 這應該會失敗。
 ```
 
-Expected: Write operations blocked with error message.
+預期：寫入操作被封鎖並顯示錯誤訊息。

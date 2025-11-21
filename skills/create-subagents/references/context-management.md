@@ -1,27 +1,27 @@
-# Context Management for Subagents
+# 子代理的上下文管理
 
 <core_problem>
 
 
-"Most agent failures are not model failures, they are context failures."
+「大多數代理失敗不是模型失敗，而是上下文失敗。」
 
 <stateless_nature>
-LLMs are stateless by default. Each invocation starts fresh with no memory of previous interactions.
+LLM 預設是無狀態的。每次調用都會從頭開始，沒有先前互動的記憶。
 
-**For subagents, this means**:
-- Long-running tasks lose context between tool calls
-- Repeated information wastes tokens
-- Important decisions from earlier in workflow forgotten
-- Context window fills with redundant information
+**對子代理而言，這意味著**：
+- 長時間執行的任務在工具調用之間會失去上下文
+- 重複的資訊浪費 token
+- 工作流程早期的重要決策被遺忘
+- 上下文視窗被冗餘資訊填滿
 </stateless_nature>
 
 <context_window_limits>
-Full conversation history leads to:
-- Degraded performance (important info buried in noise)
-- High costs (paying for redundant tokens)
-- Context limits exceeded (workflow fails)
+完整的對話歷史導致：
+- 效能下降（重要資訊被噪音掩蓋）
+- 高成本（為冗餘 token 付費）
+- 超出上下文限制（工作流程失敗）
 
-**Critical threshold**: When context approaches limit, quality degrades before hard failure.
+**關鍵閾值**：當上下文接近限制時，品質會在硬性失敗之前先下降。
 </context_window_limits>
 </core_problem>
 
@@ -29,67 +29,67 @@ Full conversation history leads to:
 
 
 <short_term_memory>
-**Short-term memory (STM)**: Last 5-9 interactions.
+**短期記憶（STM）**：最後 5-9 次互動。
 
-**Implementation**: Preserved in context window.
+**實作**：保留在上下文視窗中。
 
-**Use for**:
-- Current task state
-- Recent tool call results
-- Immediate decisions
-- Active conversation flow
+**用於**：
+- 當前任務狀態
+- 最近的工具調用結果
+- 即時決策
+- 活躍的對話流程
 
-**Limitation**: Limited capacity, volatile (lost when context cleared).
+**限制**：容量有限，易失性（清除上下文時會丟失）。
 </short_term_memory>
 
 <long_term_memory>
-**Long-term memory (LTM)**: Persistent storage across sessions.
+**長期記憶（LTM）**：跨會話的持久儲存。
 
-**Implementation**: External storage (files, databases, vector stores).
+**實作**：外部儲存（檔案、資料庫、向量儲存）。
 
-**Use for**:
-- Historical patterns
-- Accumulated knowledge
-- User preferences
-- Past task outcomes
+**用於**：
+- 歷史模式
+- 累積的知識
+- 使用者偏好
+- 過去的任務結果
 
-**Access pattern**: Retrieve relevant memories into working memory when needed.
+**存取模式**：在需要時將相關記憶檢索到工作記憶體中。
 </long_term_memory>
 
 <working_memory>
-**Working memory**: Current context + retrieved memories.
+**工作記憶體**：當前上下文 + 檢索的記憶。
 
-**Composition**:
-- Core task information (always present)
-- Recent interaction history (STM)
-- Retrieved relevant memories (from LTM)
-- Current tool outputs
+**組成**：
+- 核心任務資訊（始終存在）
+- 最近的互動歷史（STM）
+- 檢索的相關記憶（來自 LTM）
+- 當前工具輸出
 
-**Management**: This is what fits in context window. Optimize aggressively.
+**管理**：這是適合上下文視窗的內容。積極優化。
 </working_memory>
 
 <core_memory>
-**Core memory**: Actively used information in current interaction.
+**核心記憶體**：當前互動中主動使用的資訊。
 
-**Examples**:
-- Current task goal and constraints
-- Key facts about the codebase being worked on
-- Critical requirements from user
-- Active workflow state
+**範例**：
+- 當前任務目標和約束
+- 正在處理的程式碼庫的關鍵事實
+- 使用者的關鍵需求
+- 活躍的工作流程狀態
 
-**Principle**: Keep core memory minimal and highly relevant. Everything else is retrievable.
+**原則**：保持核心記憶體最小且高度相關。其他一切都是可檢索的。
 </core_memory>
 
 <archival_memory>
-**Archival memory**: Persistent storage for less critical data.
+**歸檔記憶體**：不太關鍵資料的持久儲存。
 
-**Examples**:
-- Complete conversation transcripts
-- Full tool output logs
-- Historical metrics
-- Deprecated approaches that were tried
+**範例**：
+- 完整的對話記錄
+- 完整的工具輸出日誌
+- 歷史指標
+- 已嘗試過的棄用方法
 
-**Access**: Rarely needed, searchable when required, doesn't consume context window.
+**存取**：很少需要，需要時可搜尋，不消耗上下文視窗。
 </archival_memory>
 </memory_architecture>
 
@@ -97,156 +97,156 @@ Full conversation history leads to:
 
 
 <summarization>
-**Pattern**: Move information from context to searchable database, keep summary in memory.
+**模式**：將資訊從上下文移至可搜尋的資料庫，在記憶體中保留摘要。
 
 <when_to_summarize>
-Trigger summarization when:
-- Context reaches 75% of limit
-- Task transitions to new phase
-- Information is important but no longer actively needed
-- Repeated information appears multiple times
+在以下情況觸發摘要：
+- 上下文達到限制的 75%
+- 任務過渡到新階段
+- 資訊重要但不再主動需要
+- 重複的資訊多次出現
 </when_to_summarize>
 
 <summary_quality>
-**Quality guidelines**:
+**品質指南**：
 
-1. **Highlight important events**
+1. **突出重要事件**
 ```markdown
-Bad: "Reviewed code, found issues, provided fixes"
-Good: "Identified critical SQL injection in auth.ts:127, provided parameterized query fix. High-priority: requires immediate attention before deployment."
+不好：「審查程式碼，發現問題，提供修復」
+好：「在 auth.ts:127 識別出關鍵的 SQL 注入，提供了參數化查詢修復。高優先級：部署前需要立即關注。」
 ```
 
-2. **Include timing for sequential reasoning**
+2. **包含順序推理的時間資訊**
 ```markdown
-"First attempt: Direct fix failed due to type mismatch.
-Second attempt: Added type conversion, introduced runtime error.
-Final approach: Refactored to use type-safe wrapper (successful)."
+「第一次嘗試：直接修復因類型不匹配而失敗。
+第二次嘗試：添加類型轉換，引入執行時錯誤。
+最終方法：重構使用類型安全的包裝器（成功）。」
 ```
 
-3. **Structure into categories vs long paragraphs**
+3. **結構化為類別而非長段落**
 ```markdown
-Issues found:
-- Security: SQL injection (Critical), XSS (High)
-- Performance: N+1 query (Medium)
-- Code quality: Duplicate logic (Low)
+發現的問題：
+- 安全：SQL 注入（Critical）、XSS（High）
+- 效能：N+1 查詢（Medium）
+- 程式碼品質：重複邏輯（Low）
 
-Actions taken:
-- Fixed SQL injection with prepared statements
-- Added input sanitization for XSS
-- Deferred performance optimization (noted in TODOs)
+採取的行動：
+- 使用預處理語句修復 SQL 注入
+- 為 XSS 添加輸入清理
+- 推遲效能優化（在 TODO 中記錄）
 ```
 
-**Benefit**: Organized grouping improves relationship understanding.
+**好處**：組織化的分組改善關係理解。
 </summary_quality>
 
 <example_workflow>
 ```markdown
 <context_management>
-When conversation history exceeds 15 turns:
-1. Identify information that is:
-   - Important (must preserve)
-   - Complete (no longer actively changing)
-   - Historical (not needed for next immediate step)
-2. Create structured summary with categories
-3. Store full details in file (archival memory)
-4. Replace verbose history with concise summary
-5. Continue with reduced context load
+當對話歷史超過 15 輪時：
+1. 識別以下資訊：
+   - 重要（必須保留）
+   - 完整（不再主動變更）
+   - 歷史性（下一個即時步驟不需要）
+2. 建立帶類別的結構化摘要
+3. 將完整詳情存儲在檔案中（歸檔記憶體）
+4. 用簡潔的摘要替換冗長的歷史
+5. 以減少的上下文負載繼續
 </context_management>
 ```
 </example_workflow>
 </summarization>
 
 <sliding_window>
-**Pattern**: Recent interactions in context, older interactions as vectors for retrieval.
+**模式**：最近的互動在上下文中，較舊的互動作為向量用於檢索。
 
 <implementation>
 ```markdown
 <sliding_window_strategy>
-Maintain in context:
-- Last 5 tool calls and results (short-term memory)
-- Current task state and goals (core memory)
-- Key facts from user requirements (core memory)
+在上下文中維護：
+- 最後 5 次工具調用和結果（短期記憶體）
+- 當前任務狀態和目標（核心記憶體）
+- 使用者需求的關鍵事實（核心記憶體）
 
-Move to vector storage:
-- Tool calls older than 5 steps
-- Completed subtask results
-- Historical debugging attempts
-- Exploration that didn't lead to solution
+移至向量儲存：
+- 超過 5 步的工具調用
+- 已完成的子任務結果
+- 歷史除錯嘗試
+- 未導致解決方案的探索
 
-Retrieval trigger:
-- When current issue similar to past issue
-- When user references earlier discussion
-- When pattern matching suggests relevant history
+檢索觸發：
+- 當前問題與過去問題相似時
+- 當使用者引用較早的討論時
+- 當模式匹配建議相關歷史時
 </sliding_window_strategy>
 ```
 
-**Benefit**: Bounded context growth, relevant history still accessible.
+**好處**：有界的上下文增長，相關歷史仍可存取。
 </implementation>
 </sliding_window>
 
 <semantic_context_switching>
-**Pattern**: Detect context changes, respond appropriately.
+**模式**：偵測上下文變更，適當回應。
 
 <example>
 ```markdown
 <context_switch_detection>
-Monitor for topic changes:
-- User switches from "fix bug" to "add feature"
-- Subagent transitions from "analysis" to "implementation"
-- Task scope changes mid-execution
+監控主題變更：
+- 使用者從「修復 bug」切換到「添加功能」
+- 子代理從「分析」過渡到「實作」
+- 任務範圍在執行中變更
 
-On context switch:
-1. Summarize current context state
-2. Save state to working memory/file
-3. Load relevant context for new topic
-4. Acknowledge switch: "Switching from bug analysis to feature implementation. Bug analysis results saved for later reference."
+上下文切換時：
+1. 摘要當前上下文狀態
+2. 將狀態儲存到工作記憶體/檔案
+3. 為新主題載入相關上下文
+4. 確認切換：「從 bug 分析切換到功能實作。Bug 分析結果已儲存供後續參考。」
 </context_switch_detection>
 ```
 
-**Prevents**: Mixing contexts, applying wrong constraints, forgetting important info when switching tasks.
+**防止**：混合上下文、應用錯誤的約束、切換任務時忘記重要資訊。
 </example>
 </semantic_context_switching>
 
 <scratchpads>
-**Pattern**: Record intermediate results outside LLM context.
+**模式**：在 LLM 上下文之外記錄中間結果。
 
 <use_cases>
-**When to use scratchpads**:
-- Complex calculations with many steps
-- Exploration of multiple approaches
-- Detailed analysis that may not all be relevant
-- Debugging traces
-- Intermediate data transformations
+**何時使用草稿本**：
+- 具有多個步驟的複雜計算
+- 探索多種方法
+- 可能不完全相關的詳細分析
+- 除錯追蹤
+- 中間資料轉換
 
-**Implementation**:
+**實作**：
 ```markdown
 <scratchpad_workflow>
-For complex debugging:
-1. Create scratchpad file: `.claude/scratch/debug-session-{timestamp}.md`
-2. Log each hypothesis and test result in scratchpad
-3. Keep only current hypothesis and key findings in context
-4. Reference scratchpad for full debugging history
-5. Summarize successful approach in final output
+對於複雜的除錯：
+1. 建立草稿本檔案：`.claude/scratch/debug-session-{timestamp}.md`
+2. 在草稿本中記錄每個假設和測試結果
+3. 在上下文中只保留當前假設和關鍵發現
+4. 參考草稿本獲取完整的除錯歷史
+5. 在最終輸出中摘要成功的方法
 </scratchpad_workflow>
 ```
 
-**Benefit**: Context contains insights, scratchpad contains exploration. User gets clean summary, full details available if needed.
+**好處**：上下文包含洞見，草稿本包含探索。使用者獲得乾淨的摘要，需要時可獲取完整詳情。
 </use_cases>
 </scratchpads>
 
 <smart_memory_management>
-**Pattern**: Auto-add key data, retrieve on demand.
+**模式**：自動添加關鍵資料，按需檢索。
 
 <smart_write>
 ```markdown
 <auto_capture>
-Automatically save to memory:
-- User-stated preferences: "I prefer TypeScript over JavaScript"
-- Project conventions: "This codebase uses Jest for testing"
-- Critical decisions: "Decided to use OAuth2 for authentication"
-- Frequent patterns: "API endpoints follow REST naming: /api/v1/{resource}"
+自動儲存到記憶體：
+- 使用者陳述的偏好：「我偏好 TypeScript 而非 JavaScript」
+- 專案慣例：「這個程式碼庫使用 Jest 進行測試」
+- 關鍵決策：「決定使用 OAuth2 進行身份驗證」
+- 頻繁模式：「API 端點遵循 REST 命名：/api/v1/{resource}」
 
-Store in structured format for easy retrieval.
+以結構化格式儲存以便於檢索。
 </auto_capture>
 ```
 </smart_write>
@@ -254,44 +254,44 @@ Store in structured format for easy retrieval.
 <smart_read>
 ```markdown
 <auto_retrieval>
-Automatically retrieve from memory when:
-- User asks about past decision: "Why did we choose OAuth2?"
-- Similar task encountered: "Last time we added auth, we used..."
-- Pattern matching: "This looks like the payment flow issue from last week"
+在以下情況自動從記憶體檢索：
+- 使用者詢問過去的決策：「為什麼我們選擇 OAuth2？」
+- 遇到類似任務：「上次我們添加身份驗證時，我們使用了...」
+- 模式匹配：「這看起來像上週的支付流程問題」
 
-Inject relevant memories into working context.
+將相關記憶注入工作上下文。
 </auto_retrieval>
 ```
 </smart_read>
 </smart_memory_management>
 
 <compaction>
-**Pattern**: Summarize near-limit conversations, reinitiate with summary.
+**模式**：摘要接近限制的對話，用摘要重新初始化。
 
 <workflow>
 ```markdown
 <compaction_workflow>
-When context reaches 90% capacity:
-1. Identify essential information:
-   - Current task and status
-   - Key decisions made
-   - Critical constraints
-   - Important discoveries
-2. Generate concise summary (max 20% of context size)
-3. Save full context to archival storage
-4. Create new conversation initialized with summary
-5. Continue task in fresh context
+當上下文達到 90% 容量時：
+1. 識別必要資訊：
+   - 當前任務和狀態
+   - 已做出的關鍵決策
+   - 關鍵約束
+   - 重要發現
+2. 生成簡潔摘要（最多上下文大小的 20%）
+3. 將完整上下文儲存到歸檔儲存
+4. 用摘要初始化建立新對話
+5. 在新的上下文中繼續任務
 
-Summary format:
-**Task**: [Current objective]
-**Status**: [What's been completed, what remains]
-**Key findings**: [Important discoveries]
-**Decisions**: [Critical choices made]
-**Next steps**: [Immediate actions]
+摘要格式：
+**任務**：[當前目標]
+**狀態**：[已完成什麼，還剩什麼]
+**關鍵發現**：[重要發現]
+**決策**：[已做出的關鍵選擇]
+**下一步**：[即時行動]
 </compaction_workflow>
 ```
 
-**When to use**: Long-running tasks, exploratory analysis, iterative debugging.
+**何時使用**：長時間執行的任務、探索性分析、迭代除錯。
 </workflow>
 </compaction>
 </context_strategies>
@@ -300,46 +300,46 @@ Summary format:
 
 
 <langchain>
-**LangChain**: Provides automatic memory management.
+**LangChain**：提供自動記憶體管理。
 
-**Features**:
-- Conversation memory buffers
-- Summary memory
-- Vector store memory
-- Entity extraction
+**功能**：
+- 對話記憶體緩衝區
+- 摘要記憶體
+- 向量儲存記憶體
+- 實體擷取
 
-**Use case**: Building subagents that need sophisticated memory without manual implementation.
+**使用場景**：建構需要複雜記憶體而無需手動實作的子代理。
 </langchain>
 
 <llamaindex>
-**LlamaIndex**: Indexing for longer conversations.
+**LlamaIndex**：為較長對話建立索引。
 
-**Features**:
-- Semantic search over conversation history
-- Automatic chunking and indexing
-- Retrieval augmentation
+**功能**：
+- 對話歷史的語義搜尋
+- 自動分塊和索引
+- 檢索增強
 
-**Use case**: Subagents working with large codebases, documentation, or extensive conversation history.
+**使用場景**：處理大型程式碼庫、文件或大量對話歷史的子代理。
 </llamaindex>
 
 <file_based>
-**File-based memory**: Simple, explicit, debuggable.
+**基於檔案的記憶體**：簡單、明確、可除錯。
 
 ```markdown
 <memory_structure>
 .claude/memory/
-  core-facts.md          # Essential project information
-  decisions.md           # Key decisions and rationale
-  patterns.md            # Discovered patterns and conventions
-  {subagent}-state.json  # Subagent-specific state
+  core-facts.md          # 必要的專案資訊
+  decisions.md           # 關鍵決策和理由
+  patterns.md            # 發現的模式和慣例
+  {subagent}-state.json  # 子代理特定狀態
 </memory_structure>
 
 <usage>
-Subagent reads relevant files at start, updates during execution, summarizes at end.
+子代理在開始時讀取相關檔案，在執行期間更新，在結束時摘要。
 </usage>
 ```
 
-**Benefit**: Transparent, version-controllable, human-readable.
+**好處**：透明、可版本控制、人類可讀。
 </file_based>
 </framework_support>
 
@@ -347,77 +347,77 @@ Subagent reads relevant files at start, updates during execution, summarizes at 
 
 
 <stateful_subagent>
-**For long-running or frequently-invoked subagents**:
+**用於長時間執行或頻繁調用的子代理**：
 
 ```markdown
 ---
 name: code-architect
-description: Maintains understanding of system architecture across multiple invocations
+description: 跨多次調用維護系統架構的理解
 tools: Read, Write, Grep, Glob
 model: sonnet
 ---
 
 <role>
-You are a system architect maintaining coherent design across project evolution.
+你是一位系統架構師，在專案演進過程中維護一致的設計。
 </role>
 
 <memory_management>
-On each invocation:
-1. Read `.claude/memory/architecture-state.md` for current system state
-2. Perform assigned task with full context
-3. Update architecture-state.md with new components, decisions, patterns
-4. Maintain concise state (max 500 lines), summarize older decisions
+每次調用時：
+1. 讀取 `.claude/memory/architecture-state.md` 以獲取當前系統狀態
+2. 執行指派的任務並使用完整上下文
+3. 用新元件、決策、模式更新 architecture-state.md
+4. 維護簡潔的狀態（最多 500 行），摘要較舊的決策
 
-State file structure:
-- Current architecture (always up-to-date)
-- Recent changes (last 10 modifications)
-- Key design decisions (why choices were made)
-- Active concerns (issues to address)
+狀態檔案結構：
+- 當前架構（始終保持最新）
+- 最近的變更（最後 10 次修改）
+- 關鍵設計決策（為什麼做出這些選擇）
+- 活躍的關注點（待解決的問題）
 </memory_management>
 ```
 </stateful_subagent>
 
 <stateless_subagent>
-**For simple, focused subagents**:
+**用於簡單、專注的子代理**：
 
 ```markdown
 ---
 name: syntax-checker
-description: Validates code syntax without maintaining state
+description: 驗證程式碼語法而不維護狀態
 tools: Read, Bash
 model: haiku
 ---
 
 <role>
-You are a syntax validator. Check code for syntax errors.
+你是一個語法驗證器。檢查程式碼的語法錯誤。
 </role>
 
 <workflow>
-1. Read specified files
-2. Run syntax checker (language-specific linter)
-3. Report errors with line numbers
-4. No memory needed - each invocation is independent
+1. 讀取指定的檔案
+2. 執行語法檢查器（特定語言的 linter）
+3. 報告帶行號的錯誤
+4. 不需要記憶體 - 每次調用都是獨立的
 </workflow>
 ```
 
-**When to use stateless**: Single-purpose validators, formatters, simple transformations.
+**何時使用無狀態**：單一用途的驗證器、格式化器、簡單轉換。
 </stateless_subagent>
 
 <context_inheritance>
-**Inheriting context from main chat**:
+**從主聊天繼承上下文**：
 
-Subagents automatically have access to:
-- User's original request
-- Any context provided in invocation
+子代理自動可存取：
+- 使用者的原始請求
+- 調用時提供的任何上下文
 
 ```markdown
-Main chat: "Review the authentication changes for security issues.
-           Context: We recently switched from JWT to session-based auth."
+主聊天：「審查身份驗證變更的安全問題。
+           上下文：我們最近從 JWT 切換到基於會話的身份驗證。」
 
-Subagent receives:
-- Task: Review authentication changes
-- Context: Recent switch from JWT to session-based auth
-- This context informs review focus without explicit memory management
+子代理接收：
+- 任務：審查身份驗證變更
+- 上下文：最近從 JWT 切換到基於會話的身份驗證
+- 此上下文指導審查焦點，無需明確的記憶體管理
 ```
 </context_inheritance>
 </subagent_patterns>
@@ -426,51 +426,51 @@ Subagent receives:
 
 
 <anti_pattern name="context_dumping">
-❌ Including everything in context "just in case"
+❌ 「以防萬一」將所有內容都包含在上下文中
 
-**Problem**: Buries important information in noise, wastes tokens, degrades performance.
+**問題**：將重要資訊埋在噪音中，浪費 token，降低效能。
 
-**Fix**: Include only what's relevant for current task. Everything else is retrievable.
+**修復**：只包含與當前任務相關的內容。其他一切都是可檢索的。
 </anti_pattern>
 
 <anti_pattern name="no_summarization">
-❌ Letting context grow unbounded until limit hit
+❌ 讓上下文無限增長直到達到限制
 
-**Problem**: Sudden context overflow mid-task, quality degradation before failure.
+**問題**：任務中途突然上下文溢出，失敗前品質下降。
 
-**Fix**: Proactive summarization at 75% capacity, continuous compaction.
+**修復**：在 75% 容量時主動摘要，持續壓縮。
 </anti_pattern>
 
 <anti_pattern name="lossy_summarization">
-❌ Summaries that discard critical information
+❌ 摘要丟棄關鍵資訊
 
-**Example**:
+**範例**：
 ```markdown
-Bad summary: "Tried several approaches, eventually fixed bug"
-Lost information: What approaches failed, why, what the successful fix was
+不好的摘要：「嘗試了幾種方法，最終修復了 bug」
+丟失的資訊：哪些方法失敗了，為什麼，成功的修復是什麼
 ```
 
-**Fix**: Summaries preserve essential facts, decisions, and rationale. Details go to archival storage.
+**修復**：摘要保留必要的事實、決策和理由。詳情進入歸檔儲存。
 </anti_pattern>
 
 <anti_pattern name="no_memory_structure">
-❌ Unstructured memory (long paragraphs, no organization)
+❌ 非結構化的記憶體（長段落，無組織）
 
-**Problem**: Hard to retrieve relevant information, poor for LLM reasoning.
+**問題**：難以檢索相關資訊，不利於 LLM 推理。
 
-**Fix**: Structured memory with categories, bullet points, clear sections.
+**修復**：帶類別、要點、清晰分節的結構化記憶體。
 </anti_pattern>
 
 <anti_pattern name="context_failure_ignorance">
-❌ Assuming all failures are model limitations
+❌ 假設所有失敗都是模型限制
 
-**Reality**: "Most agent failures are context failures, not model failures."
+**現實**：「大多數代理失敗是上下文失敗，不是模型失敗。」
 
-Check context quality before blaming model:
-- Is relevant information present?
-- Is it organized clearly?
-- Is important info buried in noise?
-- Has context been properly maintained?
+在歸咎於模型之前檢查上下文品質：
+- 相關資訊是否存在？
+- 組織是否清晰？
+- 重要資訊是否埋在噪音中？
+- 上下文是否得到適當維護？
 </anti_pattern>
 </anti_patterns>
 
@@ -478,90 +478,90 @@ Check context quality before blaming model:
 
 
 <principle name="core_memory_minimal">
-Keep core memory minimal and highly relevant.
+保持核心記憶體最小且高度相關。
 
-**Rule of thumb**: If information isn't needed for next 3 steps, it doesn't belong in core memory.
+**經驗法則**：如果資訊在接下來 3 步不需要，就不屬於核心記憶體。
 </principle>
 
 <principle name="summaries_structured">
-Summaries should be structured, categorized, and scannable.
+摘要應該是結構化的、分類的、可掃描的。
 
-**Template**:
+**範本**：
 ```markdown
 
-**Status**: [Progress]
-**Completed**:
-- [Key accomplishment 1]
-- [Key accomplishment 2]
+**狀態**：[進度]
+**已完成**：
+- [關鍵成就 1]
+- [關鍵成就 2]
 
-**Active**:
-- [Current work]
+**進行中**：
+- [當前工作]
 
-**Decisions**:
-- [Important choice 1]: [Rationale]
-- [Important choice 2]: [Rationale]
+**決策**：
+- [重要選擇 1]：[理由]
+- [重要選擇 2]：[理由]
 
-**Next**: [Immediate next steps]
+**下一步**：[即時下一步]
 ```
 </principle>
 
 <principle name="timing_matters">
-Include timing for sequential reasoning.
+包含順序推理的時間資訊。
 
-"First tried X (failed), then tried Y (worked)" is more useful than "Used approach Y".
+「先嘗試 X（失敗），然後嘗試 Y（成功）」比「使用了方法 Y」更有用。
 </principle>
 
 <principle name="retrieval_over_retention">
-Better to retrieve information on-demand than keep it in context always.
+按需檢索資訊比始終保留在上下文中更好。
 
-**Exception**: Frequently-used core facts (task goal, critical constraints).
+**例外**：頻繁使用的核心事實（任務目標、關鍵約束）。
 </principle>
 
 <principle name="external_storage">
-Use filesystem for:
-- Full logs and traces
-- Detailed exploration results
-- Historical data
-- Intermediate work products
+使用檔案系統存放：
+- 完整日誌和追蹤
+- 詳細的探索結果
+- 歷史資料
+- 中間工作產品
 
-Use context for:
-- Current task state
-- Key decisions
-- Active workflow
-- Immediate next steps
+使用上下文存放：
+- 當前任務狀態
+- 關鍵決策
+- 活躍的工作流程
+- 即時下一步
 </principle>
 </best_practices>
 
 <prompt_caching_interaction>
 
 
-Prompt caching (see [subagents.md](subagents.md#prompt_caching)) works best with stable context.
+提示詞快取（參見 [subagents.md](subagents.md#prompt_caching)）在穩定上下文下效果最好。
 
 <cache_friendly_context>
-**Structure context for caching**:
+**為快取結構化上下文**：
 
 ```markdown
-[CACHEABLE: Stable subagent instructions]
+[可快取：穩定的子代理指令]
 <role>...</role>
 <focus_areas>...</focus_areas>
 <workflow>...</workflow>
 ---
-[CACHE BREAKPOINT]
+[快取斷點]
 ---
-[VARIABLE: Task-specific context]
-Current task: ...
-Recent context: ...
+[可變：任務特定上下文]
+當前任務：...
+最近上下文：...
 ```
 
-**Benefit**: Stable instructions cached, task-specific context fresh. 90% cost reduction on cached portion.
+**好處**：穩定指令被快取，任務特定上下文保持新鮮。快取部分成本降低 90%。
 </cache_friendly_context>
 
 <cache_invalidation>
-**When context changes invalidate cache**:
-- Subagent prompt updated
-- Core memory structure changed
-- Context reorganization
+**當上下文變更使快取失效時**：
+- 子代理提示詞更新
+- 核心記憶體結構變更
+- 上下文重組
 
-**Mitigation**: Keep stable content (role, workflow, constraints) separate from variable content (current task, recent history).
+**緩解**：將穩定內容（role、workflow、constraints）與可變內容（當前任務、最近歷史）分開。
 </cache_invalidation>
 </prompt_caching_interaction>

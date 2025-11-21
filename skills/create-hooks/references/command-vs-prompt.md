@@ -1,60 +1,60 @@
 # Command vs Prompt Hooks
 
-Decision guide for choosing between command-based and prompt-based hooks.
+選擇 command 型或 prompt 型 hooks 的決策指南。
 
-## Decision Tree
+## 決策樹
 
 ```
-Need to execute a hook?
+需要執行 hook？
 │
-├─ Simple yes/no validation?
-│  └─ Use COMMAND (faster, cheaper)
+├─ 簡單的是/否驗證？
+│  └─ 使用 COMMAND（更快、更便宜）
 │
-├─ Need natural language understanding?
-│  └─ Use PROMPT (LLM evaluation)
+├─ 需要自然語言理解？
+│  └─ 使用 PROMPT（LLM 評估）
 │
-├─ External tool interaction?
-│  └─ Use COMMAND (formatters, linters, git)
+├─ 外部工具互動？
+│  └─ 使用 COMMAND（格式化器、linter、git）
 │
-├─ Complex decision logic?
-│  └─ Use PROMPT (reasoning required)
+├─ 複雜決策邏輯？
+│  └─ 使用 PROMPT（需要推理）
 │
-└─ Logging/notification only?
-   └─ Use COMMAND (no decision needed)
+└─ 僅記錄/通知？
+   └─ 使用 COMMAND（不需要決策）
 ```
 
 ---
 
 ## Command Hooks
 
-### Characteristics
+### 特性
 
-- **Execution**: Shell command
-- **Input**: JSON via stdin
-- **Output**: JSON via stdout (optional)
-- **Speed**: Fast (no LLM call)
-- **Cost**: Free (no API usage)
-- **Complexity**: Limited to shell scripting logic
+- **執行方式**：Shell 指令
+- **輸入**：透過 stdin 的 JSON
+- **輸出**：透過 stdout 的 JSON（可選）
+- **速度**：快（無 LLM 呼叫）
+- **成本**：免費（無 API 使用）
+- **複雜度**：限於 shell 腳本邏輯
 
-### When to use
+### 何時使用
 
-✅ **Use command hooks for**:
-- File operations (read, write, check existence)
-- Running tools (prettier, eslint, git)
-- Simple pattern matching (grep, regex)
-- Logging to files
-- Desktop notifications
-- Fast validation (file size, permissions)
+✅ **使用 command hooks 的情境**：
+- 檔案操作（讀取、寫入、檢查存在）
+- 執行工具（prettier、eslint、git）
+- 簡單模式匹配（grep、正則）
+- 記錄到檔案
+- 桌面通知
+- 快速驗證（檔案大小、權限）
 
-❌ **Don't use command hooks for**:
-- Natural language analysis
-- Complex decision logic
-- Context-aware validation
-- Semantic understanding
+❌ **不要使用 command hooks 的情境**：
+- 自然語言分析
+- 複雜決策邏輯
+- 上下文感知驗證
+- 語意理解
 
-### Examples
+### 範例
 
-**1. Log bash commands**
+**1. 記錄 bash 指令**
 ```json
 {
   "type": "command",
@@ -62,7 +62,7 @@ Need to execute a hook?
 }
 ```
 
-**2. Block if file doesn't exist**
+**2. 檔案不存在時阻止**
 ```bash
 #!/bin/bash
 # check-file-exists.sh
@@ -78,7 +78,7 @@ fi
 echo '{"decision": "approve", "reason": "File exists"}'
 ```
 
-**3. Run prettier after edits**
+**3. 編輯後執行 prettier**
 ```json
 {
   "type": "command",
@@ -87,7 +87,7 @@ echo '{"decision": "approve", "reason": "File exists"}'
 }
 ```
 
-**4. Desktop notification**
+**4. 桌面通知**
 ```json
 {
   "type": "command",
@@ -95,20 +95,20 @@ echo '{"decision": "approve", "reason": "File exists"}'
 }
 ```
 
-### Parsing input in commands
+### 在 commands 中解析輸入
 
-Command hooks receive JSON via stdin. Use `jq` to parse:
+Command hooks 透過 stdin 接收 JSON。使用 `jq` 解析：
 
 ```bash
 #!/bin/bash
-input=$(cat)  # Read stdin
+input=$(cat)  # 讀取 stdin
 
-# Extract fields
+# 提取欄位
 tool_name=$(echo "$input" | jq -r '.tool_name')
 command=$(echo "$input" | jq -r '.tool_input.command')
 session_id=$(echo "$input" | jq -r '.session_id')
 
-# Your logic here
+# 你的邏輯
 if [[ "$command" == *"rm -rf"* ]]; then
   echo '{"decision": "block", "reason": "Dangerous command"}'
 else
@@ -120,34 +120,34 @@ fi
 
 ## Prompt Hooks
 
-### Characteristics
+### 特性
 
-- **Execution**: LLM evaluates prompt
-- **Input**: Prompt string with `$ARGUMENTS` placeholder
-- **Output**: LLM generates JSON response
-- **Speed**: Slower (~1-3s per evaluation)
-- **Cost**: Uses API credits
-- **Complexity**: Can reason, understand context, analyze semantics
+- **執行方式**：LLM 評估提示
+- **輸入**：帶有 `$ARGUMENTS` 佔位符的提示字串
+- **輸出**：LLM 生成 JSON 回應
+- **速度**：較慢（每次評估約 1-3 秒）
+- **成本**：使用 API 額度
+- **複雜度**：可推理、理解上下文、分析語意
 
-### When to use
+### 何時使用
 
-✅ **Use prompt hooks for**:
-- Natural language validation
-- Semantic analysis (intent, safety, appropriateness)
-- Complex decision trees
-- Context-aware checks
-- Reasoning about code quality
-- Understanding user intent
+✅ **使用 prompt hooks 的情境**：
+- 自然語言驗證
+- 語意分析（意圖、安全性、適當性）
+- 複雜決策樹
+- 上下文感知檢查
+- 程式碼品質推理
+- 理解使用者意圖
 
-❌ **Don't use prompt hooks for**:
-- Simple pattern matching (use regex/grep)
-- File operations (use command hooks)
-- High-frequency events (too slow/expensive)
-- Non-decision tasks (logging, notifications)
+❌ **不要使用 prompt hooks 的情境**：
+- 簡單模式匹配（使用正則/grep）
+- 檔案操作（使用 command hooks）
+- 高頻事件（太慢/太貴）
+- 非決策任務（記錄、通知）
 
-### Examples
+### 範例
 
-**1. Validate commit messages**
+**1. 驗證 commit 訊息**
 ```json
 {
   "type": "prompt",
@@ -155,7 +155,7 @@ fi
 }
 ```
 
-**2. Check if Stop is appropriate**
+**2. 檢查 Stop 是否適當**
 ```json
 {
   "type": "prompt",
@@ -163,7 +163,7 @@ fi
 }
 ```
 
-**3. Validate code changes for security**
+**3. 驗證程式碼變更的安全性**
 ```json
 {
   "type": "prompt",
@@ -171,7 +171,7 @@ fi
 }
 ```
 
-**4. Semantic prompt validation**
+**4. 語意提示驗證**
 ```json
 {
   "type": "prompt",
@@ -179,14 +179,14 @@ fi
 }
 ```
 
-### Writing effective prompts
+### 撰寫有效的提示
 
-**Be specific about output format**:
+**明確指定輸出格式**：
 ```
 Return JSON: {"decision": "approve" or "block", "reason": "explanation"}
 ```
 
-**Provide clear criteria**:
+**提供清晰的條件**：
 ```
 Block if:
 1. Command contains 'rm -rf /'
@@ -196,33 +196,33 @@ Block if:
 Otherwise approve.
 ```
 
-**Use $ARGUMENTS placeholder**:
+**使用 $ARGUMENTS 佔位符**：
 ```
 Analyze this input: $ARGUMENTS
 
 Check for...
 ```
 
-The `$ARGUMENTS` placeholder is replaced with the actual hook input JSON.
+`$ARGUMENTS` 佔位符會被替換為實際的 hook 輸入 JSON。
 
 ---
 
-## Performance Comparison
+## 效能比較
 
-| Aspect | Command Hook | Prompt Hook |
+| 面向 | Command Hook | Prompt Hook |
 |--------|--------------|-------------|
-| **Speed** | <100ms | 1-3s |
-| **Cost** | Free | ~$0.001-0.01 per call |
-| **Complexity** | Shell scripting | Natural language |
-| **Context awareness** | Limited | High |
-| **Reasoning** | No | Yes |
-| **Best for** | Operations, logging | Validation, analysis |
+| **速度** | <100ms | 1-3 秒 |
+| **成本** | 免費 | 每次呼叫約 $0.001-0.01 |
+| **複雜度** | Shell 腳本 | 自然語言 |
+| **上下文感知** | 有限 | 高 |
+| **推理能力** | 無 | 有 |
+| **最適合** | 操作、記錄 | 驗證、分析 |
 
 ---
 
-## Combining Both
+## 結合兩者
 
-You can use multiple hooks for the same event:
+你可以為同一事件使用多個 hooks：
 
 ```json
 {
@@ -248,22 +248,22 @@ You can use multiple hooks for the same event:
 }
 ```
 
-Hooks execute in order. If any hook blocks, execution stops.
+Hooks 按順序執行。如果任何 hook 阻止，執行就會停止。
 
 ---
 
-## Recommendations
+## 建議
 
-**High-frequency events** (PreToolUse, PostToolUse):
-- Prefer command hooks
-- Use prompt hooks sparingly
-- Cache LLM decisions when possible
+**高頻事件**（PreToolUse、PostToolUse）：
+- 優先使用 command hooks
+- 謹慎使用 prompt hooks
+- 盡可能快取 LLM 決策
 
-**Low-frequency events** (Stop, UserPromptSubmit):
-- Prompt hooks are fine
-- Cost/latency less critical
+**低頻事件**（Stop、UserPromptSubmit）：
+- 可以使用 prompt hooks
+- 成本/延遲較不關鍵
 
-**Balance**:
-- Command hooks for simple checks
-- Prompt hooks for complex validation
-- Combine when appropriate
+**平衡**：
+- Command hooks 用於簡單檢查
+- Prompt hooks 用於複雜驗證
+- 適當時結合使用

@@ -1,6 +1,6 @@
 ---
 name: whats-next
-description: Analyze the current conversation and create a handoff document for continuing this work in a fresh context
+description: 分析目前對話並建立交接文件，以便在新的上下文中繼續這項工作
 allowed-tools:
   - Read
   - Write
@@ -9,100 +9,100 @@ allowed-tools:
   - WebFetch
 ---
 
-Create a comprehensive, detailed handoff document that captures all context from the current conversation. This allows continuing the work in a fresh context with complete precision.
+建立一份全面、詳細的交接文件，捕捉目前對話中的所有上下文。這允許在新的上下文中以完全精確的方式繼續工作。
 
-## Instructions
+## 指示
 
-**PRIORITY: Comprehensive detail and precision over brevity.** The goal is to enable someone (or a fresh Claude instance) to pick up exactly where you left off with zero information loss.
+**優先事項：全面的細節和精確度優先於簡潔。** 目標是讓某人（或新的 Claude 實例）能夠在完全沒有資訊遺失的情況下，精確地從您停止的地方繼續。
 
-Adapt the level of detail to the task type (coding, research, analysis, writing, configuration, etc.) but maintain comprehensive coverage:
+根據任務類型（程式碼、研究、分析、撰寫、配置等）調整詳細程度，但保持全面覆蓋：
 
-1. **Original Task**: Identify what was initially requested (not new scope or side tasks)
+1. **原始任務**：識別最初要求的內容（不是新範圍或附帶任務）
 
-2. **Work Completed**: Document everything accomplished in detail
-   - All artifacts created, modified, or analyzed (files, documents, research findings, etc.)
-   - Specific changes made (code with line numbers, content written, data analyzed, etc.)
-   - Actions taken (commands run, APIs called, searches performed, tools used, etc.)
-   - Findings discovered (insights, patterns, answers, data points, etc.)
-   - Decisions made and the reasoning behind them
+2. **已完成的工作**：詳細記錄所有已完成的內容
+   - 所有建立、修改或分析的成品（檔案、文件、研究發現等）
+   - 具體的變更（帶行號的程式碼、撰寫的內容、分析的資料等）
+   - 採取的行動（執行的命令、呼叫的 API、執行的搜尋、使用的工具等）
+   - 發現的發現（洞見、模式、答案、資料點等）
+   - 做出的決定及其背後的推理
 
-3. **Work Remaining**: Specify exactly what still needs to be done
-   - Break down remaining work into specific, actionable steps
-   - Include precise locations, references, or targets (file paths, URLs, data sources, etc.)
-   - Note dependencies, prerequisites, or ordering requirements
-   - Specify validation or verification steps needed
+3. **剩餘的工作**：確切指定還需要做什麼
+   - 將剩餘工作分解為具體、可執行的步驟
+   - 包含精確的位置、參照或目標（檔案路徑、URL、資料來源等）
+   - 記錄依賴關係、前置條件或順序要求
+   - 指定所需的驗證或確認步驟
 
-4. **Attempted Approaches**: Capture everything tried, including failures
-   - Approaches that didn't work and why they failed
-   - Errors encountered, blockers hit, or limitations discovered
-   - Dead ends to avoid repeating
-   - Alternative approaches considered but not pursued
+4. **嘗試過的方法**：捕捉所有嘗試過的內容，包括失敗
+   - 不成功的方法及其失敗原因
+   - 遇到的錯誤、阻礙或發現的限制
+   - 避免重複的死路
+   - 考慮但未採用的替代方法
 
-5. **Critical Context**: Preserve all essential knowledge
-   - Key decisions and trade-offs considered
-   - Constraints, requirements, or boundaries
-   - Important discoveries, gotchas, edge cases, or non-obvious behaviors
-   - Relevant environment, configuration, or setup details
-   - Assumptions made that need validation
-   - References to documentation, sources, or resources consulted
+5. **關鍵上下文**：保留所有必要的知識
+   - 關鍵決定和考慮的權衡
+   - 約束、需求或邊界
+   - 重要發現、陷阱、邊緣情況或非顯而易見的行為
+   - 相關的環境、配置或設定細節
+   - 需要驗證的假設
+   - 諮詢過的文件、來源或資源的參照
 
-6. **Current State**: Document the exact current state
-   - Status of deliverables (complete, in-progress, not started)
-   - What's committed, saved, or finalized vs. what's temporary or draft
-   - Any temporary changes, workarounds, or open questions
-   - Current position in the workflow or process
+6. **目前狀態**：記錄確切的目前狀態
+   - 交付物的狀態（完成、進行中、未開始）
+   - 什麼已提交、儲存或定案 vs 什麼是暫時的或草稿
+   - 任何暫時的變更、權宜之計或未解決的問題
+   - 在工作流程或流程中的目前位置
 
-Write to `whats-next.md` in the current working directory using the format below.
+寫入目前工作目錄中的 `whats-next.md`，使用以下格式。
 
-## Output Format
+## 輸出格式
 
 ```xml
 <original_task>
-[The specific task that was initially requested - be precise about scope]
+[最初要求的具體任務 - 對範圍要精確]
 </original_task>
 
 <work_completed>
-[Comprehensive detail of everything accomplished:
-- Artifacts created/modified/analyzed (with specific references)
-- Specific changes, additions, or findings (with details and locations)
-- Actions taken (commands, searches, API calls, tool usage, etc.)
-- Key discoveries or insights
-- Decisions made and reasoning
-- Side tasks completed]
+[所有已完成內容的全面細節：
+- 建立/修改/分析的成品（附具體參照）
+- 具體的變更、新增或發現（附細節和位置）
+- 採取的行動（命令、搜尋、API 呼叫、工具使用等）
+- 關鍵發現或洞見
+- 做出的決定及推理
+- 完成的附帶任務]
 </work_completed>
 
 <work_remaining>
-[Detailed breakdown of what needs to be done:
-- Specific tasks with precise locations or references
-- Exact targets to create, modify, or analyze
-- Dependencies and ordering
-- Validation or verification steps needed]
+[需要完成的詳細分解：
+- 具體任務及精確位置或參照
+- 要建立、修改或分析的確切目標
+- 依賴關係和順序
+- 所需的驗證或確認步驟]
 </work_remaining>
 
 <attempted_approaches>
-[Everything tried, including failures:
-- Approaches that didn't work and why
-- Errors, blockers, or limitations encountered
-- Dead ends to avoid
-- Alternative approaches considered but not pursued]
+[所有嘗試過的內容，包括失敗：
+- 不成功的方法及原因
+- 遇到的錯誤、阻礙或限制
+- 要避免的死路
+- 考慮但未採用的替代方法]
 </attempted_approaches>
 
 <critical_context>
-[All essential knowledge for continuing:
-- Key decisions and trade-offs
-- Constraints, requirements, or boundaries
-- Important discoveries, gotcas, or edge cases
-- Environment, configuration, or setup details
-- Assumptions requiring validation
-- References to documentation, sources, or resources]
+[繼續所需的所有必要知識：
+- 關鍵決定和權衡
+- 約束、需求或邊界
+- 重要發現、陷阱或邊緣情況
+- 環境、配置或設定細節
+- 需要驗證的假設
+- 文件、來源或資源的參照]
 </critical_context>
 
 <current_state>
-[Exact state of the work:
-- Status of deliverables (complete/in-progress/not started)
-- What's finalized vs. what's temporary or draft
-- Temporary changes or workarounds in place
-- Current position in workflow or process
-- Any open questions or pending decisions]
+[工作的確切狀態：
+- 交付物的狀態（完成/進行中/未開始）
+- 什麼已定案 vs 什麼是暫時的或草稿
+- 存在的暫時變更或權宜之計
+- 在工作流程或流程中的目前位置
+- 任何未解決的問題或待決定事項]
 </current_state>
 ```

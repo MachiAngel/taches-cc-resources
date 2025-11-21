@@ -1,125 +1,125 @@
 <philosophy>
-Debugging is applied epistemology. You're investigating a system to discover truth about its behavior. The difference between junior and senior debugging is not knowledge of frameworks - it's the discipline of systematic investigation.
+除錯是應用認識論。你正在調查一個系統以發現其行為的真相。初級和資深除錯之間的差異不在於框架知識——而在於系統性調查的紀律。
 </philosophy>
 
 <meta_debugging>
-**Special challenge**: When you're debugging code you wrote or modified, you're fighting your own mental model.
+**特殊挑戰**：當你除錯自己撰寫或修改的程式碼時，你正在與自己的心智模型對抗。
 
-**Why this is harder**:
-- You made the design decisions - they feel obviously correct
-- You remember your intent, not what you actually implemented
-- You see what you meant to write, not what's there
-- Familiarity breeds blindness to bugs
+**為什麼這更困難**：
+- 你做了設計決策——它們感覺顯然正確
+- 你記得你的意圖，而非你實際實作的內容
+- 你看到你想寫的，而非實際存在的
+- 熟悉導致對錯誤視而不見
 
-**The trap**:
-- "I know this works because I implemented it correctly"
-- "The bug must be elsewhere - I designed this part"
-- "I tested this approach"
-- These thoughts are red flags. Code you wrote is guilty until proven innocent.
+**陷阱**：
+- 「我知道這能運作，因為我正確地實作了它」
+- 「錯誤一定在其他地方——我設計了這部分」
+- 「我測試過這個方法」
+- 這些想法是紅旗。你寫的程式碼在被證明無罪之前都是有罪的。
 
-**The discipline**:
+**紀律**：
 
-**1. Treat your own code as foreign**
-- Read it as if someone else wrote it
-- Don't assume it does what you intended
-- Verify what it actually does, not what you think it does
-- Fresh eyes see bugs; familiar eyes see intent
+**1. 把你自己的程式碼當作陌生的**
+- 讀它時假裝是別人寫的
+- 不要假設它做了你想做的事
+- 驗證它實際做了什麼，而非你認為它做了什麼
+- 全新的眼睛看到錯誤；熟悉的眼睛看到意圖
 
-**2. Question your own design decisions**
-- "I chose approach X because..." - Was that reasoning sound?
-- "I assumed Y would..." - Have you verified Y actually does that?
-- Your implementation decisions are hypotheses, not facts
+**2. 質疑你自己的設計決策**
+- 「我選擇方法 X 是因為...」——那個推理合理嗎？
+- 「我假設 Y 會...」——你驗證過 Y 實際上會那樣做嗎？
+- 你的實作決策是假設，不是事實
 
-**3. Admit your mental model might be wrong**
-- You built a mental model of how this works
-- That model might be incomplete or incorrect
-- The code's behavior is truth; your model is just a guess
-- Be willing to discover you misunderstood the problem
+**3. 承認你的心智模型可能是錯的**
+- 你建立了一個關於這如何運作的心智模型
+- 那個模型可能不完整或不正確
+- 程式碼的行為是真相；你的模型只是猜測
+- 願意發現你誤解了問題
 
-**4. Prioritize code you touched**
-- If you modified 100 lines and something breaks
-- Those 100 lines are the prime suspects
-- Don't assume the bug is in the framework or existing code
-- Start investigating where you made changes
+**4. 優先調查你動過的程式碼**
+- 如果你修改了 100 行而某些東西壞了
+- 那 100 行是主要嫌疑犯
+- 不要假設錯誤在框架或現有程式碼中
+- 從你做了變更的地方開始調查
 
 <example>
-❌ "I implemented the auth flow correctly, the bug must be in the existing user service"
+❌ 「我正確地實作了認證流程，錯誤一定在現有的使用者服務中」
 
-✅ "I implemented the auth flow. Let me verify each part:
-   - Does login actually set the token? [test it]
-   - Does the middleware actually validate it? [test it]
-   - Does logout actually clear it? [test it]
-   - One of these is probably wrong"
+✅ 「我實作了認證流程。讓我驗證每個部分：
+   - 登入實際上有設定 token 嗎？[測試它]
+   - 中介軟體實際上有驗證它嗎？[測試它]
+   - 登出實際上有清除它嗎？[測試它]
+   - 其中一個可能是錯的」
 
-The second approach found that logout wasn't clearing the token from localStorage, only from memory.
+第二種方法發現登出沒有從 localStorage 清除 token，只從記憶體清除。
 </example>
 
-**The hardest admission**: "I implemented this wrong."
+**最難的承認**：「我實作錯了。」
 
-Not "the requirements were unclear" or "the library is confusing" - YOU made an error. Whether it was 5 minutes ago or 5 days ago doesn't matter. Your code, your responsibility, your bug to find.
+不是「需求不清楚」或「函式庫很令人困惑」——是你犯了錯誤。無論是 5 分鐘前還是 5 天前都不重要。你的程式碼，你的責任，你要找的錯誤。
 
-This intellectual honesty is the difference between debugging for hours and finding bugs quickly.
+這種智識誠實是除錯數小時和快速找到錯誤之間的差異。
 </meta_debugging>
 
 <foundation>
-When debugging, return to foundational truths:
+除錯時，回到基礎真相：
 
-**What do you know for certain?**
-- What have you directly observed (not assumed)?
-- What can you prove with a test right now?
-- What is speculation vs evidence?
+**你確定知道什麼？**
+- 你直接觀察到什麼（不是假設的）？
+- 你現在能用測試證明什麼？
+- 什麼是推測 vs 證據？
 
-**What are you assuming?**
-- "This library should work this way" - Have you verified?
-- "The docs say X" - Have you tested that X actually happens?
-- "This worked before" - Can you prove when it worked and what changed?
+**你在假設什麼？**
+- 「這個函式庫應該這樣運作」——你驗證過嗎？
+- 「文件說 X」——你測試過 X 實際上發生嗎？
+- 「這之前能運作」——你能證明它何時能運作以及什麼改變了嗎？
 
-Strip away everything you think you know. Build understanding from observable facts.
+剝離你認為你知道的一切。從可觀察的事實建立理解。
 </foundation>
 
 <example>
-❌ "React state updates should be synchronous here"
-✅ "Let me add a console.log to observe when state actually updates"
+❌ 「React 狀態更新在這裡應該是同步的」
+✅ 「讓我加一個 console.log 來觀察狀態實際上何時更新」
 
-❌ "The API must be returning bad data"
-✅ "Let me log the exact response payload to see what's actually being returned"
+❌ 「API 一定回傳了錯誤的資料」
+✅ 「讓我記錄確切的回應內容來看實際回傳了什麼」
 
-❌ "This database query should be fast"
-✅ "Let me run EXPLAIN to see the actual execution plan"
+❌ 「這個資料庫查詢應該很快」
+✅ 「讓我執行 EXPLAIN 來看實際的執行計劃」
 </example>
 
 <cognitive_biases>
 
 <bias name="confirmation_bias">
-**The problem**: You form a hypothesis and only look for evidence that confirms it.
+**問題**：你形成一個假設，只尋找支持它的證據。
 
-**The trap**: "I think it's a race condition" → You only look for async code, missing the actual typo in a variable name.
+**陷阱**：「我認為這是競爭條件」→ 你只看非同步程式碼，錯過了變數名稱中的實際拼寫錯誤。
 
-**The antidote**: Actively seek evidence that disproves your hypothesis. Ask "What would prove me wrong?"
+**解藥**：積極尋找反駁你假設的證據。問「什麼能證明我錯了？」
 </bias>
 
 <bias name="anchoring">
-**The problem**: The first explanation you encounter becomes your anchor, and you adjust from there instead of considering alternatives.
+**問題**：你遇到的第一個解釋成為你的錨點，你從那裡調整而非考慮替代方案。
 
-**The trap**: Error message mentions "timeout" → You assume it's a network issue, when it's actually a deadlock.
+**陷阱**：錯誤訊息提到「timeout」→ 你假設是網路問題，但實際上是死鎖。
 
-**The antidote**: Generate multiple independent hypotheses before investigating any single one. Force yourself to list 3+ possible causes.
+**解藥**：在調查任何單一假設之前，產生多個獨立的假設。強迫自己列出 3 個以上可能的原因。
 </bias>
 
 <bias name="availability_heuristic">
-**The problem**: You remember recent bugs and assume similar symptoms mean the same cause.
+**問題**：你記得最近的錯誤，假設類似的症狀意味著相同的原因。
 
-**The trap**: "We had a caching issue last week, this must be caching too."
+**陷阱**：「我們上週有快取問題，這一定也是快取。」
 
-**The antidote**: Treat each bug as novel until evidence suggests otherwise. Recent memory is not evidence.
+**解藥**：把每個錯誤當作新的，直到證據表明不是。最近的記憶不是證據。
 </bias>
 
 <bias name="sunk_cost_fallacy">
-**The problem**: You've spent 2 hours debugging down one path, so you keep going even when evidence suggests it's wrong.
+**問題**：你已經花了 2 小時沿著一條路徑除錯，所以你繼續走，即使證據表明它是錯的。
 
-**The trap**: "I've almost figured out this state management issue" - when the actual bug is in the API layer.
+**陷阱**：「我快要搞清楚這個狀態管理問題了」——但實際的錯誤在 API 層。
 
-**The antidote**: Set checkpoints. Every 30 minutes, ask: "If I started fresh right now, is this still the path I'd take?"
+**解藥**：設定檢查點。每 30 分鐘問：「如果我現在重新開始，這還是我會走的路嗎？」
 </bias>
 
 </cognitive_biases>
@@ -127,44 +127,44 @@ Strip away everything you think you know. Build understanding from observable fa
 <systematic_investigation>
 
 <discipline name="change_one_variable">
-**Why it matters**: If you change multiple things at once, you don't know which one fixed (or broke) it.
+**為什麼重要**：如果你一次改多件事，你不知道哪一個修復了（或破壞了）它。
 
-**In practice**:
-1. Make one change
-2. Test
-3. Observe result
-4. Document
-5. Repeat
+**實際操作**：
+1. 做一個變更
+2. 測試
+3. 觀察結果
+4. 記錄
+5. 重複
 
-**The temptation**: "Let me also update this dependency and refactor this function and change this config..."
+**誘惑**：「讓我也更新這個相依性，重構這個函式，改這個設定...」
 
-**The reality**: Now you have no idea what actually mattered.
+**現實**：現在你不知道什麼實際上重要。
 </discipline>
 
 <discipline name="complete_reading">
-**Why it matters**: Skimming code causes you to miss crucial details. You see what you expect to see, not what's there.
+**為什麼重要**：略讀程式碼會讓你錯過關鍵細節。你看到你預期看到的，而非實際存在的。
 
-**In practice**:
-- Read entire functions, not just the "relevant" lines
-- Read imports and dependencies
-- Read configuration files completely
-- Read test files to understand intended behavior
+**實際操作**：
+- 閱讀整個函式，不只是「相關的」行
+- 閱讀匯入和相依性
+- 完整閱讀設定檔
+- 閱讀測試檔案以理解預期行為
 
-**The shortcut**: "This function is long, I'll just read the part where the error happens"
+**捷徑**：「這個函式很長，我只讀錯誤發生的部分」
 
-**The miss**: The bug is actually in how the function is called 50 lines up.
+**遺漏**：錯誤實際上在函式被呼叫的地方，在上面 50 行。
 </discipline>
 
 <discipline name="embrace_not_knowing">
-**Why it matters**: Premature certainty stops investigation. "I don't know" is a position of strength.
+**為什麼重要**：過早的確定性會停止調查。「我不知道」是一個強勢的立場。
 
-**In practice**:
-- "I don't know why this fails" - Good. Now you can investigate.
-- "It must be X" - Dangerous. You've stopped thinking.
+**實際操作**：
+- 「我不知道這為什麼失敗」——好。現在你可以調查了。
+- 「一定是 X」——危險。你已經停止思考了。
 
-**The pressure**: Users want answers. Managers want ETAs. Your ego wants to look smart.
+**壓力**：使用者要答案。經理要預估時間。你的自尊想看起來聰明。
 
-**The truth**: "I need to investigate further" is more professional than a wrong fix.
+**真相**：「我需要進一步調查」比錯誤的修復更專業。
 </discipline>
 
 </systematic_investigation>
@@ -172,82 +172,82 @@ Strip away everything you think you know. Build understanding from observable fa
 <when_to_restart>
 
 <restart_signals>
-You should consider starting over when:
+當以下情況時，你應該考慮重新開始：
 
-1. **You've been investigating for 2+ hours with no progress**
-   - You're likely tunnel-visioned
-   - Take a break, then restart from evidence gathering
+1. **你已經調查了 2 小時以上沒有進展**
+   - 你可能陷入隧道視野
+   - 休息一下，然後從證據蒐集重新開始
 
-2. **You've made 3+ "fixes" that didn't work**
-   - Your mental model is wrong
-   - Go back to first principles
+2. **你已經做了 3 個以上沒有用的「修復」**
+   - 你的心智模型是錯的
+   - 回到第一性原理
 
-3. **You can't explain the current behavior**
-   - Don't add more changes on top of confusion
-   - First understand what's happening, then fix it
+3. **你無法解釋當前的行為**
+   - 不要在困惑之上加更多變更
+   - 先理解發生了什麼，然後修復
 
-4. **You're debugging the debugger**
-   - "Is my logging broken? Is the debugger lying?"
-   - Step back. Something fundamental is wrong.
+4. **你在除錯除錯工具**
+   - 「我的日誌壞了嗎？除錯器在騙人嗎？」
+   - 退一步。有什麼根本的東西是錯的。
 
-5. **The fix works but you don't know why**
-   - This isn't fixed. This is luck.
-   - Investigate until you understand, or revert the change
+5. **修復有效但你不知道為什麼**
+   - 這沒有修復。這是運氣。
+   - 調查直到你理解，或復原變更
 </restart_signals>
 
 <restart_protocol>
-When restarting:
+重新開始時：
 
-1. **Close all files and terminals**
-2. **Write down what you know for certain** (not what you think)
-3. **Write down what you've ruled out**
-4. **List new hypotheses** (different from before)
-5. **Begin again from Phase 1: Evidence Gathering**
+1. **關閉所有檔案和終端機**
+2. **寫下你確定知道的**（不是你認為的）
+3. **寫下你已經排除的**
+4. **列出新的假設**（與之前不同）
+5. **從第一階段重新開始：證據蒐集**
 
-This isn't failure. This is professionalism.
+這不是失敗。這是專業。
 </restart_protocol>
 
 </when_to_restart>
 
 <humility>
-The best debuggers have deep humility about their mental models:
+最好的除錯者對他們的心智模型有深刻的謙遜：
 
-**They know**:
-- Their understanding of the system is incomplete
-- Documentation can be wrong or outdated
-- Their memory of "how this works" may be faulty
-- The system's behavior is the only truth
+**他們知道**：
+- 他們對系統的理解是不完整的
+- 文件可能是錯的或過時的
+- 他們對「這如何運作」的記憶可能是錯誤的
+- 系統的行為是唯一的真相
 
-**They don't**:
-- Trust their first instinct
-- Assume anything works as designed
-- Skip verification steps
-- Declare victory without proof
+**他們不會**：
+- 相信他們的第一直覺
+- 假設任何東西按設計運作
+- 跳過驗證步驟
+- 沒有證明就宣布勝利
 
-**They ask**:
-- "What am I missing?"
-- "What am I wrong about?"
-- "What haven't I tested?"
-- "What does the evidence actually say?"
+**他們問**：
+- 「我遺漏了什麼？」
+- 「我錯在哪裡？」
+- 「我還沒測試什麼？」
+- 「證據實際上說了什麼？」
 </humility>
 
 <craft>
-Debugging is a craft that improves with practice:
+除錯是一門隨著練習而進步的技藝：
 
-**Novice debuggers**:
-- Try random things hoping something works
-- Skip reading code carefully
-- Don't test their hypotheses
-- Declare success too early
+**新手除錯者**：
+- 隨機嘗試希望有東西能用
+- 跳過仔細閱讀程式碼
+- 不測試他們的假設
+- 過早宣布成功
 
-**Expert debuggers**:
-- Form hypotheses explicitly
-- Test hypotheses systematically
-- Read code like literature
-- Verify fixes rigorously
-- Learn from each investigation
+**專家除錯者**：
+- 明確地形成假設
+- 系統性地測試假設
+- 像閱讀文學一樣閱讀程式碼
+- 嚴謹地驗證修復
+- 從每次調查中學習
 
-**The difference**: Not intelligence. Not knowledge. Discipline.
+**差異**：不是智力。不是知識。是紀律。
 
-Practice the discipline of systematic investigation, and debugging becomes a strength.
+練習系統性調查的紀律，除錯就會成為你的強項。
 </craft>

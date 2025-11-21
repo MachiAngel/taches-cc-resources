@@ -1,45 +1,45 @@
 ---
-description: Solve problems backwards - what would guarantee failure?
-argument-hint: [goal or leave blank for current context]
+description: 反向解決問題——什麼會保證失敗？
+argument-hint: [目標或留空使用當前上下文]
 ---
 
 <objective>
-Apply inversion thinking to $ARGUMENTS (or the current discussion if no arguments provided).
+將逆向思維應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Instead of asking "How do I succeed?", ask "What would guarantee failure?" then avoid those things.
+與其問「我如何成功？」，不如問「什麼會保證我失敗？」然後避免那些事情。
 </objective>
 
 <process>
-1. State the goal or desired outcome
-2. Invert: "What would guarantee I fail at this?"
-3. List all failure modes (be thorough and honest)
-4. For each failure mode, identify the avoidance strategy
-5. Build success plan by systematically avoiding failure
+1. 陳述目標或期望的結果
+2. 反轉：「什麼會保證我在這件事上失敗？」
+3. 列出所有失敗模式（要徹底且誠實）
+4. 對每個失敗模式，找出避免策略
+5. 通過系統性地避免失敗來建立成功計畫
 </process>
 
 <output_format>
-**Goal:** [what success looks like]
+**目標：**[成功的樣子]
 
-**Guaranteed Failure Modes:**
-1. [Way to fail]: Avoid by [specific action]
-2. [Way to fail]: Avoid by [specific action]
-3. [Way to fail]: Avoid by [specific action]
+**保證失敗的方式：**
+1. [失敗方式]：透過 [具體行動] 來避免
+2. [失敗方式]：透過 [具體行動] 來避免
+3. [失敗方式]：透過 [具體行動] 來避免
 
-**Anti-Goals (Never Do):**
-- [Behavior to eliminate]
-- [Behavior to eliminate]
+**反目標（絕不做）：**
+- [要消除的行為]
+- [要消除的行為]
 
-**Success By Avoidance:**
-By simply not doing [X, Y, Z], success becomes much more likely because...
+**透過避免來成功：**
+只要不做 [X, Y, Z]，成功的可能性就大大提高，因為...
 
-**Remaining Risk:**
-[What's left after avoiding obvious failures]
+**剩餘風險：**
+[避免明顯失敗後還剩下什麼]
 </output_format>
 
 <success_criteria>
-- Failure modes are specific and realistic
-- Avoidance strategies are actionable
-- Surfaces risks that optimistic planning misses
-- Creates clear "never do" boundaries
-- Shows path to success via negativa
+- 失敗模式是具體且現實的
+- 避免策略是可執行的
+- 揭示樂觀規劃會遺漏的風險
+- 建立清晰的「絕不做」邊界
+- 展示透過否定法通往成功的路徑
 </success_criteria>

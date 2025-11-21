@@ -1,115 +1,115 @@
 
 <overview>
-Debugging is applied scientific method. You observe a phenomenon (the bug), form hypotheses about its cause, design experiments to test those hypotheses, and revise based on evidence. This isn't metaphorical - it's literal experimental science.
+除錯是應用科學方法。你觀察一個現象（錯誤），形成關於其原因的假設，設計實驗來測試這些假設，並根據證據修正。這不是隱喻——而是字面上的實驗科學。
 </overview>
 
 
 <principle name="falsifiability">
-A good hypothesis can be proven wrong. If you can't design an experiment that could disprove it, it's not a useful hypothesis.
+一個好的假設可以被證明是錯的。如果你不能設計一個可以反駁它的實驗，它就不是一個有用的假設。
 
-**Bad hypotheses** (unfalsifiable):
-- "Something is wrong with the state"
-- "The timing is off"
-- "There's a race condition somewhere"
-- "The library is buggy"
+**壞假設**（不可證偽）：
+- 「狀態有問題」
+- 「時序不對」
+- 「某處有競爭條件」
+- 「函式庫有錯誤」
 
-**Good hypotheses** (falsifiable):
-- "The user state is being reset because the component remounts when the route changes"
-- "The API call completes after the component unmounts, causing the state update on unmounted component warning"
-- "Two async operations are modifying the same array without locking, causing data loss"
-- "The library's caching mechanism is returning stale data because our cache key doesn't include the timestamp"
+**好假設**（可證偽）：
+- 「使用者狀態被重設是因為當路由改變時元件重新掛載」
+- 「API 呼叫在元件卸載後完成，導致對已卸載元件更新狀態的警告」
+- 「兩個非同步操作在沒有鎖定的情況下修改同一個陣列，導致資料丟失」
+- 「函式庫的快取機制回傳過時的資料，因為我們的快取鍵不包含時間戳記」
 
-**The difference**: Specificity. Good hypotheses make specific, testable claims.
+**差異**：具體性。好假設做出具體、可測試的主張。
 </principle>
 
 <how_to_form>
-**Process for forming hypotheses**:
+**形成假設的流程**：
 
-1. **Observe the behavior precisely**
-   - Not "it's broken"
-   - But "the counter shows 3 when clicking once, should show 1"
+1. **精確觀察行為**
+   - 不是「它壞了」
+   - 而是「點擊一次時計數器顯示 3，應該顯示 1」
 
-2. **Ask "What could cause this?"**
-   - List every possible cause you can think of
-   - Don't judge them yet, just brainstorm
+2. **問「什麼可能導致這個？」**
+   - 列出你能想到的每個可能原因
+   - 先不要評判它們，只是腦力激盪
 
-3. **Make each hypothesis specific**
-   - Not "state is wrong"
-   - But "state is being updated twice because handleClick is called twice"
+3. **讓每個假設具體化**
+   - 不是「狀態錯了」
+   - 而是「狀態被更新兩次因為 handleClick 被呼叫兩次」
 
-4. **Identify what evidence would support/refute each**
-   - If hypothesis X is true, I should see Y
-   - If hypothesis X is false, I should see Z
+4. **識別什麼證據會支持/反駁每個假設**
+   - 如果假設 X 是對的，我應該看到 Y
+   - 如果假設 X 是錯的，我應該看到 Z
 
 <example>
-**Observation**: Button click sometimes saves data, sometimes doesn't.
+**觀察**：按鈕點擊有時儲存資料，有時不會。
 
-**Vague hypothesis**: "The save isn't working reliably"
-❌ Unfalsifiable, not specific
+**模糊假設**：「儲存不能可靠地運作」
+❌ 不可證偽，不具體
 
-**Specific hypotheses**:
-1. "The save API call is timing out when network is slow"
-   - Testable: Check network tab for timeout errors
-   - Falsifiable: If all requests complete successfully, this is wrong
+**具體假設**：
+1. 「儲存 API 呼叫在網路慢時逾時」
+   - 可測試：檢查網路標籤看有沒有逾時錯誤
+   - 可證偽：如果所有請求都成功完成，這是錯的
 
-2. "The save button is being double-clicked, and the second request overwrites with stale data"
-   - Testable: Add logging to count clicks
-   - Falsifiable: If only one click is registered, this is wrong
+2. 「儲存按鈕被雙擊，第二個請求用過時的資料覆寫」
+   - 可測試：加入日誌來計算點擊次數
+   - 可證偽：如果只記錄到一次點擊，這是錯的
 
-3. "The save is successful but the UI doesn't update because the response is being ignored"
-   - Testable: Check if API returns success
-   - Falsifiable: If UI updates on successful response, this is wrong
+3. 「儲存成功但 UI 沒更新因為回應被忽略」
+   - 可測試：檢查 API 是否回傳成功
+   - 可證偽：如果成功回應時 UI 有更新，這是錯的
 </example>
 </how_to_form>
 
 
 <experimental_design>
-An experiment is a test that produces evidence supporting or refuting a hypothesis.
+實驗是產生支持或反駁假設的證據的測試。
 
-**Good experiments**:
-- Test one hypothesis at a time
-- Have clear success/failure criteria
-- Produce unambiguous results
-- Are repeatable
+**好實驗**：
+- 一次測試一個假設
+- 有清楚的成功/失敗標準
+- 產生明確的結果
+- 可重複
 
-**Bad experiments**:
-- Test multiple things at once
-- Have unclear outcomes ("maybe it works better?")
-- Rely on subjective judgment
-- Can't be reproduced
+**壞實驗**：
+- 同時測試多個東西
+- 有不清楚的結果（「也許它運作得更好了？」）
+- 依賴主觀判斷
+- 無法重現
 
 <framework>
-For each hypothesis, design an experiment:
+對每個假設，設計一個實驗：
 
-**1. Prediction**: If hypothesis H is true, then I will observe X
-**2. Test setup**: What do I need to do to test this?
-**3. Measurement**: What exactly am I measuring?
-**4. Success criteria**: What result confirms H? What result refutes H?
-**5. Run the experiment**: Execute the test
-**6. Observe the result**: Record what actually happened
-**7. Conclude**: Does this support or refute H?
+**1. 預測**：如果假設 H 是對的，那麼我會觀察到 X
+**2. 測試設置**：我需要做什麼來測試這個？
+**3. 測量**：我確切在測量什麼？
+**4. 成功標準**：什麼結果確認 H？什麼結果反駁 H？
+**5. 執行實驗**：執行測試
+**6. 觀察結果**：記錄實際發生的事
+**7. 結論**：這支持還是反駁 H？
 
 </framework>
 
 <example>
-**Hypothesis**: "The component is re-rendering excessively because the parent is passing a new object reference on every render"
+**假設**：「元件過度重新渲染是因為父元件在每次渲染時傳遞新的物件參考」
 
-**1. Prediction**: If true, the component will re-render even when the object's values haven't changed
+**1. 預測**：如果為真，元件會在物件的值沒有改變時也重新渲染
 
-**2. Test setup**:
-   - Add console.log in component body to count renders
-   - Add console.log in parent to track when object is created
-   - Add useEffect with the object as dependency to log when it changes
+**2. 測試設置**：
+   - 在元件主體加入 console.log 來計算渲染次數
+   - 在父元件加入 console.log 來追蹤物件何時被建立
+   - 加入以物件為相依性的 useEffect 來記錄它何時改變
 
-**3. Measurement**: Count of renders and object creations
+**3. 測量**：渲染和物件建立的計數
 
-**4. Success criteria**:
-   - Confirms H: Component re-renders match parent renders, object reference changes each time
-   - Refutes H: Component only re-renders when object values actually change
+**4. 成功標準**：
+   - 確認 H：元件重新渲染次數與父元件渲染次數相符，物件參考每次都改變
+   - 反駁 H：元件只在物件值實際改變時才重新渲染
 
-**5. Run**: Execute the code with logging
+**5. 執行**：執行帶日誌的程式碼
 
-**6. Observe**:
+**6. 觀察**：
    ```
    [Parent] Created user object
    [Child] Rendering (1)
@@ -119,39 +119,39 @@ For each hypothesis, design an experiment:
    [Child] Rendering (3)
    ```
 
-**7. Conclude**: CONFIRMED. New object every parent render → child re-renders
+**7. 結論**：已確認。每次父元件渲染都建立新物件 → 子元件重新渲染
 </example>
 </experimental_design>
 
 
 <evidence_quality>
-Not all evidence is equal. Learn to distinguish strong from weak evidence.
+並非所有證據都相等。學會區分強證據和弱證據。
 
-**Strong evidence**:
-- Directly observable ("I can see in the logs that X happens")
-- Repeatable ("This fails every time I do Y")
-- Unambiguous ("The value is definitely null, not undefined")
-- Independent ("This happens even in a fresh browser with no cache")
+**強證據**：
+- 可直接觀察（「我可以在日誌中看到 X 發生」）
+- 可重複（「每次我做 Y 都失敗」）
+- 明確（「值確定是 null，不是 undefined」）
+- 獨立（「即使在沒有快取的全新瀏覽器中也發生」）
 
-**Weak evidence**:
-- Hearsay ("I think I saw this fail once")
-- Non-repeatable ("It failed that one time but I can't reproduce it")
-- Ambiguous ("Something seems off")
-- Confounded ("It works after I restarted the server and cleared the cache and updated the package")
+**弱證據**：
+- 傳聞（「我記得我看過它失敗一次」）
+- 不可重複（「那次失敗了但我無法重現」）
+- 模糊（「好像有什麼不對」）
+- 混淆（「在我重啟伺服器、清除快取、更新套件之後它就能用了」）
 
 <examples>
-**Strong**:
+**強**：
 ```javascript
-console.log('User ID:', userId); // Output: User ID: undefined
-console.log('Type:', typeof userId); // Output: Type: undefined
+console.log('User ID:', userId); // 輸出：User ID: undefined
+console.log('Type:', typeof userId); // 輸出：Type: undefined
 ```
-✅ Direct observation, unambiguous
+✅ 直接觀察，明確
 
-**Weak**:
-"I think the user ID might not be set correctly sometimes"
-❌ Vague, not verified, uncertain
+**弱**：
+「我認為使用者 ID 可能有時候沒有正確設定」
+❌ 模糊，未驗證，不確定
 
-**Strong**:
+**強**：
 ```javascript
 for (let i = 0; i < 100; i++) {
   const result = processData(testData);
@@ -159,126 +159,126 @@ for (let i = 0; i < 100; i++) {
     console.log('Failed on iteration', i);
   }
 }
-// Output: Failed on iterations: 3, 7, 12, 23, 31...
+// 輸出：Failed on iterations: 3, 7, 12, 23, 31...
 ```
-✅ Repeatable, shows pattern
+✅ 可重複，顯示模式
 
-**Weak**:
-"It usually works, but sometimes fails"
-❌ Not quantified, no pattern identified
+**弱**：
+「它通常有效，但有時候失敗」
+❌ 未量化，未識別模式
 </examples>
 </evidence_quality>
 
 
 <decision_point>
-Don't act too early (premature fix) or too late (analysis paralysis).
+不要太早行動（過早修復）或太晚行動（分析癱瘓）。
 
-**Act when you can answer YES to all**:
+**當你能對以下所有回答是時行動**：
 
-1. **Do you understand the mechanism?**
-   - Not just "what fails" but "why it fails"
-   - Can you explain the chain of events that produces the bug?
+1. **你理解機制嗎？**
+   - 不只是「什麼失敗」而是「為什麼失敗」
+   - 你能解釋產生錯誤的事件鏈嗎？
 
-2. **Can you reproduce it reliably?**
-   - Either always reproduces, or you understand the conditions that trigger it
-   - If you can't reproduce, you don't understand it yet
+2. **你能可靠地重現它嗎？**
+   - 要麼總是能重現，要麼你理解觸發它的條件
+   - 如果你不能重現，你還不理解它
 
-3. **Do you have evidence, not just theory?**
-   - You've observed the behavior directly
-   - You've logged the values, traced the execution
-   - You're not guessing
+3. **你有證據，不只是理論嗎？**
+   - 你直接觀察過行為
+   - 你記錄過值，追蹤過執行
+   - 你不是在猜測
 
-4. **Have you ruled out alternatives?**
-   - You've considered other hypotheses
-   - Evidence contradicts the alternatives
-   - This is the most likely cause, not just the first idea
+4. **你排除過替代方案嗎？**
+   - 你考慮過其他假設
+   - 證據與替代方案矛盾
+   - 這是最可能的原因，不只是第一個想法
 
-**Don't act if**:
-- "I think it might be X" - Too uncertain
-- "This could be the issue" - Not confident enough
-- "Let me try changing Y and see" - Random changes, not hypothesis-driven
-- "I'll fix it and if it works, great" - Outcome-based, not understanding-based
+**如果以下情況則不要行動**：
+- 「我認為可能是 X」——太不確定
+- 「這可能是問題」——不夠有信心
+- 「讓我試試改 Y 看看」——隨機變更，不是假設驅動
+- 「我會修復它，如果有效就好」——基於結果，不是基於理解
 
 <example>
-**Too early** (don't act):
-- Hypothesis: "Maybe the API is slow"
-- Evidence: None, just a guess
-- Action: Add caching
-- Result: Bug persists, now you have caching to debug too
+**太早**（不要行動）：
+- 假設：「也許 API 很慢」
+- 證據：沒有，只是猜測
+- 行動：加入快取
+- 結果：錯誤持續，現在你還要除錯快取
 
-**Right time** (act):
-- Hypothesis: "API response is missing the 'status' field when user is inactive, causing the app to crash"
-- Evidence:
-  - Logged API response for active user: has 'status' field
-  - Logged API response for inactive user: missing 'status' field
-  - Logged app behavior: crashes on accessing undefined status
-- Action: Add defensive check for missing status field
-- Result: Bug fixed because you understood the cause
+**正確時機**（行動）：
+- 假設：「當使用者不活躍時 API 回應缺少 'status' 欄位，導致應用程式當掉」
+- 證據：
+  - 記錄活躍使用者的 API 回應：有 'status' 欄位
+  - 記錄不活躍使用者的 API 回應：缺少 'status' 欄位
+  - 記錄應用程式行為：存取 undefined 的 status 時當掉
+- 行動：對缺少的 status 欄位加入防禦性檢查
+- 結果：錯誤修復因為你理解了原因
 </example>
 </decision_point>
 
 
 <recovery>
-You will be wrong sometimes. This is normal. The skill is recovering gracefully.
+你有時候會錯。這是正常的。技巧在於優雅地恢復。
 
-**When your hypothesis is disproven**:
+**當你的假設被反駁時**：
 
-1. **Acknowledge it explicitly**
-   - "This hypothesis was wrong because [evidence]"
-   - Don't gloss over it or rationalize
-   - Intellectual honesty with yourself
+1. **明確承認它**
+   - 「這個假設是錯的因為 [證據]」
+   - 不要草率帶過或合理化
+   - 對自己智識誠實
 
-2. **Extract the learning**
-   - What did this experiment teach you?
-   - What did you rule out?
-   - What new information do you have?
+2. **提取學習**
+   - 這個實驗教了你什麼？
+   - 你排除了什麼？
+   - 你有什麼新資訊？
 
-3. **Revise your understanding**
-   - Update your mental model
-   - What does the evidence actually suggest?
+3. **修正你的理解**
+   - 更新你的心智模型
+   - 證據實際上建議什麼？
 
-4. **Form new hypotheses**
-   - Based on what you now know
-   - Avoid just moving to "second-guess" - use the evidence
+4. **形成新假設**
+   - 基於你現在知道的
+   - 避免只是移到「第二猜測」——使用證據
 
-5. **Don't get attached to hypotheses**
-   - You're not your ideas
-   - Being wrong quickly is better than being wrong slowly
+5. **不要執著於假設**
+   - 你不是你的想法
+   - 快速錯誤比慢慢錯誤好
 
 <example>
-**Initial hypothesis**: "The memory leak is caused by event listeners not being cleaned up"
+**初始假設**：「記憶體洩漏是由事件監聽器沒有被清理造成的」
 
-**Experiment**: Check Chrome DevTools for listener counts
-**Result**: Listener count stays stable, doesn't grow over time
+**實驗**：在 Chrome DevTools 中檢查監聽器計數
+**結果**：監聽器計數保持穩定，不會隨時間增長
 
-**Recovery**:
-1. ✅ "Event listeners are NOT the cause. The count doesn't increase."
-2. ✅ "I've ruled out event listeners as the culprit"
-3. ✅ "But the memory profile shows objects accumulating. What objects? Let me check the heap snapshot..."
-4. ✅ "New hypothesis: Large arrays are being cached and never released. Let me test by checking the heap for array sizes..."
+**恢復**：
+1. ✅ 「事件監聽器不是原因。計數沒有增加。」
+2. ✅ 「我已經排除事件監聽器作為罪魁禍首」
+3. ✅ 「但記憶體分析顯示物件在累積。什麼物件？讓我檢查堆疊快照...」
+4. ✅ 「新假設：大陣列被快取且從未釋放。讓我通過檢查堆疊中的陣列大小來測試...」
 
-This is good debugging. Wrong hypothesis, quick recovery, better understanding.
+這是好的除錯。錯誤的假設，快速恢復，更好的理解。
 </example>
 </recovery>
 
 
 <multiple_hypotheses>
-Don't fall in love with your first hypothesis. Generate multiple alternatives.
+不要愛上你的第一個假設。產生多個替代方案。
 
-**Strategy**: "Strong inference" - Design experiments that differentiate between competing hypotheses.
+**策略**：「強推論」——設計能區分競爭假設的實驗。
 
 <example>
-**Problem**: Form submission fails intermittently
+**問題**：表單提交間歇性失敗
 
-**Competing hypotheses**:
-1. Network timeout
-2. Validation failure
-3. Race condition with auto-save
-4. Server-side rate limiting
+**競爭假設**：
+1. 網路逾時
+2. 驗證失敗
+3. 與自動儲存的競爭條件
+4. 伺服器端速率限制
 
-**Design experiment that differentiates**:
+**設計能區分的實驗**：
 
-Add logging at each stage:
+在每個階段加入日誌：
 ```javascript
 try {
   console.log('[1] Starting validation');
@@ -297,77 +297,77 @@ try {
 }
 ```
 
-**Observe results**:
-- Fails at [2] with timeout error → Hypothesis 1
-- Fails at [1] with validation error → Hypothesis 2
-- Succeeds but [3] has wrong data → Hypothesis 3
-- Fails at [2] with 429 status → Hypothesis 4
+**觀察結果**：
+- 在 [2] 失敗並有逾時錯誤 → 假設 1
+- 在 [1] 失敗並有驗證錯誤 → 假設 2
+- 成功但 [3] 有錯誤的資料 → 假設 3
+- 在 [2] 失敗並有 429 狀態 → 假設 4
 
-**One experiment, differentiates between four hypotheses.**
+**一個實驗，區分四個假設。**
 </example>
 </multiple_hypotheses>
 
 
 <workflow>
 ```
-1. Observe unexpected behavior
+1. 觀察非預期行為
      ↓
-2. Form specific hypotheses (plural)
+2. 形成具體假設（複數）
      ↓
-3. For each hypothesis: What would prove/disprove?
+3. 對每個假設：什麼能證明/反駁？
      ↓
-4. Design experiment to test
+4. 設計實驗來測試
      ↓
-5. Run experiment
+5. 執行實驗
      ↓
-6. Observe results
+6. 觀察結果
      ↓
-7. Evaluate: Confirmed, refuted, or inconclusive?
+7. 評估：確認、反駁，還是不確定？
      ↓
-8a. If CONFIRMED → Design fix based on understanding
-8b. If REFUTED → Return to step 2 with new hypotheses
-8c. If INCONCLUSIVE → Redesign experiment or gather more data
+8a. 如果確認 → 基於理解設計修復
+8b. 如果反駁 → 帶著新假設回到步驟 2
+8c. 如果不確定 → 重新設計實驗或蒐集更多資料
 ```
 
-**Key insight**: This is a loop, not a line. You'll cycle through multiple times. That's expected.
+**關鍵洞察**：這是一個循環，不是直線。你會經歷多次。這是預期的。
 </workflow>
 
 
 <pitfalls>
 
-**Pitfall: Testing multiple hypotheses at once**
-- You change three things and it works
-- Which one fixed it? You don't know
-- Solution: Test one hypothesis at a time
+**陷阱：同時測試多個假設**
+- 你改了三件事然後它有效了
+- 是哪一個修復的？你不知道
+- 解決方案：一次測試一個假設
 
-**Pitfall: Confirmation bias in experiments**
-- You only look for evidence that confirms your hypothesis
-- You ignore evidence that contradicts it
-- Solution: Actively seek disconfirming evidence
+**陷阱：實驗中的確認偏見**
+- 你只尋找確認你假設的證據
+- 你忽略與之矛盾的證據
+- 解決方案：積極尋找反駁的證據
 
-**Pitfall: Acting on weak evidence**
-- "It seems like maybe this could be..."
-- Solution: Wait for strong, unambiguous evidence
+**陷阱：基於弱證據行動**
+- 「似乎也許這可能是...」
+- 解決方案：等待強而明確的證據
 
-**Pitfall: Not documenting results**
-- You forget what you tested
-- You repeat the same experiments
-- Solution: Write down each hypothesis and its result
+**陷阱：不記錄結果**
+- 你忘了你測試過什麼
+- 你重複相同的實驗
+- 解決方案：寫下每個假設及其結果
 
-**Pitfall: Giving up on the scientific method**
-- Under pressure, you start making random changes
-- "Let me just try this..."
-- Solution: Double down on rigor when pressure increases
+**陷阱：放棄科學方法**
+- 在壓力下，你開始做隨機變更
+- 「讓我試試這個...」
+- 解決方案：壓力增加時加倍嚴謹
 </pitfalls>
 
 <excellence>
-**Great debuggers**:
-- Form multiple competing hypotheses
-- Design clever experiments that differentiate between them
-- Follow the evidence wherever it leads
-- Revise their beliefs when proven wrong
-- Act only when they have strong evidence
-- Understand the mechanism, not just the symptom
+**優秀的除錯者**：
+- 形成多個競爭假設
+- 設計聰明的實驗來區分它們
+- 跟隨證據無論它通向何方
+- 被證明錯誤時修正他們的信念
+- 只有在有強證據時才行動
+- 理解機制，不只是症狀
 
-This is the difference between guessing and debugging.
+這是猜測和除錯之間的差異。
 </excellence>

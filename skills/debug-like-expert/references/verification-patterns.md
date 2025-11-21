@@ -1,278 +1,278 @@
 
 <overview>
-The most common debugging mistake: declaring victory too early. A fix isn't complete until it's verified. This document defines what "verified" means and provides systematic approaches to proving your fix works.
+最常見的除錯錯誤：過早宣布勝利。修復不是完成，直到它被驗證。本文件定義什麼是「已驗證」，並提供系統性的方法來證明你的修復有效。
 </overview>
 
 
 <definition>
-A fix is verified when:
+修復被驗證的條件：
 
-1. **The original issue no longer occurs**
-   - The exact reproduction steps now produce correct behavior
-   - Not "it seems better" - it definitively works
+1. **原本的問題不再發生**
+   - 確切的重現步驟現在產生正確的行為
+   - 不是「似乎好一點」——是確定有效
 
-2. **You understand why the fix works**
-   - You can explain the mechanism
-   - Not "I changed X and it worked" but "X was causing Y, and changing it prevents Y"
+2. **你理解為什麼修復有效**
+   - 你能解釋機制
+   - 不是「我改了 X 然後它就好了」而是「X 導致 Y，改了它就防止 Y」
 
-3. **Related functionality still works**
-   - You haven't broken adjacent features
-   - Regression testing passes
+3. **相關功能仍然有效**
+   - 你沒有破壞相鄰的功能
+   - 迴歸測試通過
 
-4. **The fix works across environments**
-   - Not just on your machine
-   - In production-like conditions
+4. **修復在各環境都有效**
+   - 不只是在你的機器上
+   - 在類生產環境條件下
 
-5. **The fix is stable**
-   - Works consistently, not intermittently
-   - Not just "worked once" but "works reliably"
+5. **修復是穩定的**
+   - 持續有效，不是間歇性的
+   - 不只是「有效一次」而是「可靠地有效」
 
-**Anything less than this is not verified.**
+**低於這個標準的都不算驗證過。**
 </definition>
 
 <examples>
-❌ **Not verified**:
-- "I ran it once and it didn't crash"
-- "It seems to work now"
-- "The error message is gone" (but is the behavior correct?)
-- "Works on my machine"
+❌ **未驗證**：
+- 「我執行了一次，它沒有當掉」
+- 「現在似乎能用了」
+- 「錯誤訊息消失了」（但行為正確嗎？）
+- 「在我的機器上可以」
 
-✅ **Verified**:
-- "I ran the original reproduction steps 20 times - zero failures"
-- "The data now saves correctly and I can retrieve it"
-- "All existing tests pass, plus I added a test for this scenario"
-- "Verified in dev, staging, and production environments"
+✅ **已驗證**：
+- 「我執行了原本的重現步驟 20 次——零失敗」
+- 「資料現在正確儲存，我可以取回它」
+- 「所有現有測試通過，加上我為這個情境新增了一個測試」
+- 「在開發、測試和生產環境都驗證過」
 </examples>
 
 
 <pattern name="reproduction_verification">
-**The golden rule**: If you can't reproduce the bug, you can't verify it's fixed.
+**黃金法則**：如果你不能重現錯誤，你就不能驗證它已修復。
 
-**Process**:
+**流程**：
 
-1. **Before fixing**: Document exact steps to reproduce
+1. **修復前**：記錄確切的重現步驟
    ```markdown
-   Reproduction steps:
-   1. Login as admin user
-   2. Navigate to /settings
-   3. Click "Export Data" button
-   4. Observe: Error "Cannot read property 'data' of undefined"
+   重現步驟：
+   1. 以管理員使用者登入
+   2. 導航到 /settings
+   3. 點擊「匯出資料」按鈕
+   4. 觀察：錯誤「Cannot read property 'data' of undefined」
    ```
 
-2. **After fixing**: Execute the same steps exactly
+2. **修復後**：執行完全相同的步驟
    ```markdown
-   Verification:
-   1. Login as admin user ✓
-   2. Navigate to /settings ✓
-   3. Click "Export Data" button ✓
-   4. Observe: CSV downloads successfully ✓
+   驗證：
+   1. 以管理員使用者登入 ✓
+   2. 導航到 /settings ✓
+   3. 點擊「匯出資料」按鈕 ✓
+   4. 觀察：CSV 成功下載 ✓
    ```
 
-3. **Test edge cases** related to the bug
+3. **測試與錯誤相關的邊界情況**
    ```markdown
-   Additional tests:
-   - Export with empty data set ✓
-   - Export with 1000+ records ✓
-   - Export while another request is pending ✓
+   額外測試：
+   - 空資料集匯出 ✓
+   - 1000+ 筆記錄匯出 ✓
+   - 另一個請求待處理時匯出 ✓
    ```
 
-**If you can't reproduce the original bug**:
-- You don't know if your fix worked
-- Maybe it's still broken
-- Maybe your "fix" did nothing
-- Maybe you fixed a different bug
+**如果你不能重現原本的錯誤**：
+- 你不知道你的修復是否有效
+- 也許它仍然是壞的
+- 也許你的「修復」什麼都沒做
+- 也許你修復了不同的錯誤
 
-**Solution**: Revert your fix. If the bug comes back, you've verified your fix addressed it.
+**解決方案**：復原你的修復。如果錯誤回來了，你就驗證了你的修復解決了它。
 </pattern>
 
 
 <pattern name="regression_testing">
-**The problem**: You fix one thing, break another.
+**問題**：你修復了一件事，破壞了另一件。
 
-**Why it happens**:
-- Your fix changed shared code
-- Your fix had unintended side effects
-- Your fix broke an assumption other code relied on
+**為什麼會發生**：
+- 你的修復改變了共用程式碼
+- 你的修復有非預期的副作用
+- 你的修復破壞了其他程式碼依賴的假設
 
-**Protection strategy**:
+**保護策略**：
 
-**1. Identify adjacent functionality**
-- What else uses the code you changed?
-- What features depend on this behavior?
-- What workflows include this step?
+**1. 識別相鄰功能**
+- 還有什麼使用你改的程式碼？
+- 什麼功能依賴這個行為？
+- 什麼工作流程包含這個步驟？
 
-**2. Test each adjacent area**
-- Manually test the happy path
-- Check error handling
-- Verify data integrity
+**2. 測試每個相鄰區域**
+- 手動測試正常路徑
+- 檢查錯誤處理
+- 驗證資料完整性
 
-**3. Run existing tests**
-- Unit tests for the module
-- Integration tests for the feature
-- End-to-end tests for the workflow
+**3. 執行現有測試**
+- 模組的單元測試
+- 功能的整合測試
+- 工作流程的端對端測試
 
 <example>
-**Fix**: Changed how user sessions are stored (from memory to database)
+**修復**：改變使用者 session 的儲存方式（從記憶體改為資料庫）
 
-**Adjacent functionality to verify**:
-- Login still works ✓
-- Logout still works ✓
-- Session timeout still works ✓
-- Concurrent logins are handled correctly ✓
-- Session data persists across server restarts ✓ (new capability)
-- Password reset flow still works ✓
-- OAuth login still works ✓
+**要驗證的相鄰功能**：
+- 登入仍然有效 ✓
+- 登出仍然有效 ✓
+- Session 逾時仍然有效 ✓
+- 並行登入正確處理 ✓
+- Session 資料在伺服器重啟後仍然存在 ✓（新功能）
+- 密碼重設流程仍然有效 ✓
+- OAuth 登入仍然有效 ✓
 
-If you only tested "login works", you missed 6 other things that could break.
+如果你只測試「登入有效」，你錯過了其他 6 個可能壞掉的東西。
 </example>
 </pattern>
 
 
 <pattern name="test_first_debugging">
-**Strategy**: Write a failing test that reproduces the bug, then fix until the test passes.
+**策略**：寫一個重現錯誤的失敗測試，然後修復直到測試通過。
 
-**Benefits**:
-- Proves you can reproduce the bug
-- Provides automatic verification
-- Prevents regression in the future
-- Forces you to understand the bug precisely
+**好處**：
+- 證明你能重現錯誤
+- 提供自動驗證
+- 防止未來迴歸
+- 強迫你精確理解錯誤
 
-**Process**:
+**流程**：
 
-1. **Write a test that reproduces the bug**
+1. **寫一個重現錯誤的測試**
    ```javascript
    test('should handle undefined user data gracefully', () => {
      const result = processUserData(undefined);
-     expect(result).toBe(null); // Currently throws error
+     expect(result).toBe(null); // 目前會拋出錯誤
    });
    ```
 
-2. **Verify the test fails** (confirms it reproduces the bug)
+2. **驗證測試失敗**（確認它重現了錯誤）
    ```
    ✗ should handle undefined user data gracefully
      TypeError: Cannot read property 'name' of undefined
    ```
 
-3. **Fix the code**
+3. **修復程式碼**
    ```javascript
    function processUserData(user) {
-     if (!user) return null; // Add defensive check
+     if (!user) return null; // 加入防禦性檢查
      return user.name;
    }
    ```
 
-4. **Verify the test passes**
+4. **驗證測試通過**
    ```
    ✓ should handle undefined user data gracefully
    ```
 
-5. **Test is now regression protection**
-   - If someone breaks this again, the test will catch it
+5. **測試現在是迴歸保護**
+   - 如果有人再次破壞這個，測試會抓到
 
-**When to use**:
-- Clear, reproducible bugs
-- Code that has test infrastructure
-- Bugs that could recur
+**何時使用**：
+- 清楚、可重現的錯誤
+- 有測試基礎設施的程式碼
+- 可能復發的錯誤
 
-**When not to use**:
-- Exploratory debugging (you don't understand the bug yet)
-- Infrastructure issues (can't easily test)
-- One-off data issues
+**何時不使用**：
+- 探索性除錯（你還不理解錯誤）
+- 基礎設施問題（不容易測試）
+- 一次性資料問題
 </pattern>
 
 
 <pattern name="environment_verification">
-**The trap**: "Works on my machine"
+**陷阱**：「在我的機器上可以」
 
-**Reality**: Production is different.
+**現實**：生產環境是不同的。
 
-**Differences to consider**:
+**要考慮的差異**：
 
-**Environment variables**:
+**環境變數**：
 - `NODE_ENV=development` vs `NODE_ENV=production`
-- Different API keys
-- Different database connections
-- Different feature flags
+- 不同的 API 金鑰
+- 不同的資料庫連線
+- 不同的功能旗標
 
-**Dependencies**:
-- Different package versions (if not locked)
-- Different system libraries
-- Different Node/Python/etc versions
+**相依性**：
+- 不同的套件版本（如果沒有鎖定）
+- 不同的系統函式庫
+- 不同的 Node/Python/等版本
 
-**Data**:
-- Volume (100 records locally, 1M in production)
-- Quality (clean test data vs messy real data)
-- Edge cases (nulls, special characters, extreme values)
+**資料**：
+- 數量（本地 100 筆記錄，生產 100 萬筆）
+- 品質（乾淨的測試資料 vs 混亂的真實資料）
+- 邊界情況（null、特殊字元、極端值）
 
-**Network**:
-- Latency (local: 5ms, production: 200ms)
-- Reliability (local: perfect, production: occasional failures)
-- Firewalls, proxies, load balancers
+**網路**：
+- 延遲（本地：5ms，生產：200ms）
+- 可靠性（本地：完美，生產：偶爾失敗）
+- 防火牆、代理、負載平衡器
 
-**Verification checklist**:
+**驗證清單**：
 ```markdown
-- [ ] Works locally (dev environment)
-- [ ] Works in Docker container (mimics production)
-- [ ] Works in staging (production-like)
-- [ ] Works in production (the real test)
+- [ ] 本地有效（開發環境）
+- [ ] Docker 容器中有效（模擬生產）
+- [ ] 測試環境有效（類生產）
+- [ ] 生產環境有效（真正的測試）
 ```
 
 <example>
-**Bug**: Batch processing fails in production but works locally
+**錯誤**：批次處理在生產失敗但本地有效
 
-**Investigation**:
-- Local: 100 test records, completes in 2 seconds
-- Production: 50,000 records, times out at 30 seconds
+**調查**：
+- 本地：100 筆測試記錄，2 秒完成
+- 生產：50,000 筆記錄，30 秒逾時
 
-**The difference**: Volume. Local testing didn't catch it.
+**差異**：數量。本地測試沒有抓到它。
 
-**Fix verification**:
-- Test locally with 50,000 records
-- Verify performance in staging
-- Monitor first production run
-- Confirm all environments work
+**修復驗證**：
+- 本地用 50,000 筆記錄測試
+- 在測試環境驗證效能
+- 監控第一次生產執行
+- 確認所有環境都有效
 </example>
 </pattern>
 
 
 <pattern name="stability_testing">
-**The problem**: It worked once, but will it work reliably?
+**問題**：它有效一次，但它會可靠地有效嗎？
 
-**Intermittent bugs are the worst**:
-- Hard to reproduce
-- Hard to verify fixes
-- Easy to declare fixed when they're not
+**間歇性錯誤是最糟的**：
+- 難以重現
+- 難以驗證修復
+- 容易在沒修好時宣布已修復
 
-**Verification strategies**:
+**驗證策略**：
 
-**1. Repeated execution**
+**1. 重複執行**
 ```bash
 for i in {1..100}; do
   npm test -- specific-test.js || echo "Failed on run $i"
 done
 ```
 
-If it fails even once, it's not fixed.
+如果它失敗一次，它就沒有修好。
 
-**2. Stress testing**
+**2. 壓力測試**
 ```javascript
-// Run many instances in parallel
+// 並行執行多個實例
 const promises = Array(50).fill().map(() =>
   processData(testInput)
 );
 
 const results = await Promise.all(promises);
-// All results should be correct
+// 所有結果都應該正確
 ```
 
-**3. Soak testing**
-- Run for extended period (hours, days)
-- Monitor for memory leaks, performance degradation
-- Ensure stability over time
+**3. 浸泡測試**
+- 執行一段時間（數小時、數天）
+- 監控記憶體洩漏、效能下降
+- 確保長期穩定性
 
-**4. Timing variations**
+**4. 時序變化**
 ```javascript
-// For race conditions, add random delays
+// 對於競爭條件，加入隨機延遲
 async function testWithRandomTiming() {
   await randomDelay(0, 100);
   triggerAction1();
@@ -282,144 +282,144 @@ async function testWithRandomTiming() {
   verifyResult();
 }
 
-// Run this 1000 times
+// 執行這個 1000 次
 ```
 
 <example>
-**Bug**: Race condition in file upload
+**錯誤**：檔案上傳的競爭條件
 
-**Weak verification**:
-- Upload one file
-- "It worked!"
-- Ship it
+**弱驗證**：
+- 上傳一個檔案
+- 「它有效了！」
+- 發布
 
-**Strong verification**:
-- Upload 100 files sequentially: all succeed ✓
-- Upload 20 files in parallel: all succeed ✓
-- Upload while navigating away: handles correctly ✓
-- Upload, cancel, upload again: works ✓
-- Run all tests 50 times: zero failures ✓
+**強驗證**：
+- 循序上傳 100 個檔案：全部成功 ✓
+- 並行上傳 20 個檔案：全部成功 ✓
+- 離開頁面時上傳：正確處理 ✓
+- 上傳、取消、再上傳：有效 ✓
+- 所有測試執行 50 次：零失敗 ✓
 
-Now it's verified.
+現在它是驗證過的。
 </example>
 </pattern>
 
 
 <checklist>
-Copy this checklist when verifying a fix:
+驗證修復時複製此清單：
 
 ```markdown
 
-### Original Issue
-- [ ] Can reproduce the original bug before the fix
-- [ ] Have documented exact reproduction steps
+### 原本的問題
+- [ ] 在修復前可以重現原本的錯誤
+- [ ] 已記錄確切的重現步驟
 
-### Fix Validation
-- [ ] Original reproduction steps now work correctly
-- [ ] Can explain WHY the fix works
-- [ ] Fix is minimal and targeted
+### 修復驗證
+- [ ] 原本的重現步驟現在正確運作
+- [ ] 能解釋為什麼修復有效
+- [ ] 修復是最小且針對性的
 
-### Regression Testing
-- [ ] Adjacent feature 1: [name] works
-- [ ] Adjacent feature 2: [name] works
-- [ ] Adjacent feature 3: [name] works
-- [ ] Existing tests pass
-- [ ] Added test to prevent regression
+### 迴歸測試
+- [ ] 相鄰功能 1：[名稱] 有效
+- [ ] 相鄰功能 2：[名稱] 有效
+- [ ] 相鄰功能 3：[名稱] 有效
+- [ ] 現有測試通過
+- [ ] 新增測試以防止迴歸
 
-### Environment Testing
-- [ ] Works in development
-- [ ] Works in staging/QA
-- [ ] Works in production
-- [ ] Tested with production-like data volume
+### 環境測試
+- [ ] 在開發環境有效
+- [ ] 在測試/QA 環境有效
+- [ ] 在生產環境有效
+- [ ] 用類生產資料量測試過
 
-### Stability Testing
-- [ ] Tested multiple times (n=__): zero failures
-- [ ] Tested edge cases: [list them]
-- [ ] Tested under load/stress: stable
+### 穩定性測試
+- [ ] 測試多次 (n=__)：零失敗
+- [ ] 測試邊界情況：[列出它們]
+- [ ] 在負載/壓力下測試：穩定
 
-### Documentation
-- [ ] Code comments explain the fix
-- [ ] Commit message explains the root cause
-- [ ] If needed, updated user-facing docs
+### 文件
+- [ ] 程式碼註解解釋修復
+- [ ] 提交訊息解釋根本原因
+- [ ] 如需要，更新使用者文件
 
-### Sign-off
-- [ ] I understand why this bug occurred
-- [ ] I understand why this fix works
-- [ ] I've verified it works in all relevant environments
-- [ ] I've tested for regressions
-- [ ] I'm confident this won't recur
+### 簽核
+- [ ] 我理解這個錯誤為什麼發生
+- [ ] 我理解這個修復為什麼有效
+- [ ] 我驗證過它在所有相關環境中有效
+- [ ] 我測試過迴歸
+- [ ] 我有信心這不會復發
 ```
 
-**Do not merge/deploy until all checkboxes are checked.**
+**在所有勾選框都勾選之前不要合併/部署。**
 </checklist>
 
 
 <distrust>
-Your verification might be wrong if:
+你的驗證可能是錯的，如果：
 
-**1. You can't reproduce the original bug anymore**
-- Maybe you forgot how
-- Maybe the environment changed
-- Maybe you're testing the wrong thing
-- **Action**: Document reproduction steps FIRST, before fixing
+**1. 你不能再重現原本的錯誤**
+- 也許你忘了怎麼做
+- 也許環境改變了
+- 也許你在測試錯的東西
+- **行動**：在修復之前先記錄重現步驟
 
-**2. The fix is large or complex**
-- Changed 10 files, modified 200 lines
-- Too many moving parts
-- **Action**: Simplify the fix, then verify each piece
+**2. 修復很大或很複雜**
+- 改了 10 個檔案，修改了 200 行
+- 太多移動的部分
+- **行動**：簡化修復，然後驗證每個部分
 
-**3. You're not sure why it works**
-- "I changed X and the bug went away"
-- But you can't explain the mechanism
-- **Action**: Investigate until you understand, then verify
+**3. 你不確定為什麼它有效**
+- 「我改了 X 然後錯誤消失了」
+- 但你不能解釋機制
+- **行動**：調查直到你理解，然後驗證
 
-**4. It only works sometimes**
-- "Usually works now"
-- "Seems more stable"
-- **Action**: Not verified. Find and fix the remaining issue
+**4. 它只有時候有效**
+- 「現在通常有效」
+- 「似乎更穩定了」
+- **行動**：未驗證。找出並修復剩餘的問題
 
-**5. You can't test in production-like conditions**
-- Only tested locally
-- Different data, different scale
-- **Action**: Set up staging environment or use production data in dev
+**5. 你不能在類生產條件下測試**
+- 只在本地測試
+- 不同的資料、不同的規模
+- **行動**：設置測試環境或在開發中使用生產資料
 
-**Red flag phrases**:
-- "It seems to work"
-- "I think it's fixed"
-- "Looks good to me"
-- "Can't reproduce anymore" (but you never could reliably)
+**紅旗用語**：
+- 「它似乎有效」
+- 「我認為修好了」
+- 「看起來不錯」
+- 「不能再重現了」（但你從來就不能可靠地重現）
 
-**Trust-building phrases**:
-- "I've verified 50 times - zero failures"
-- "All tests pass including new regression test"
-- "Deployed to staging, tested for 3 days, no issues"
-- "Root cause was X, fix addresses X directly, verified by Y"
+**建立信任的用語**：
+- 「我驗證了 50 次——零失敗」
+- 「所有測試通過，包括新的迴歸測試」
+- 「部署到測試環境，測試了 3 天，沒有問題」
+- 「根本原因是 X，修復直接解決 X，由 Y 驗證」
 </distrust>
 
 
 <mindset>
-**Assume your fix is wrong until proven otherwise.**
+**假設你的修復是錯的，直到被證明正確。**
 
-This isn't pessimism - it's professionalism.
+這不是悲觀——這是專業。
 
-**Questions to ask yourself**:
-- "How could this fix fail?"
-- "What haven't I tested?"
-- "What am I assuming?"
-- "Would this survive production?"
+**問自己的問題**：
+- 「這個修復怎麼可能失敗？」
+- 「我還沒測試什麼？」
+- 「我在假設什麼？」
+- 「這能在生產環境存活嗎？」
 
-**The cost of insufficient verification**:
-- Bug returns in production
-- User frustration
-- Lost trust
-- Emergency debugging sessions
-- Rollbacks
+**驗證不足的代價**：
+- 錯誤在生產環境復發
+- 使用者挫折感
+- 失去信任
+- 緊急除錯會議
+- 回滾
 
-**The benefit of thorough verification**:
-- Confidence in deployment
-- Prevention of regressions
-- Trust from team
-- Learning from the investigation
+**徹底驗證的好處**：
+- 部署時有信心
+- 防止迴歸
+- 團隊的信任
+- 從調查中學習
 
-**Verification is not optional. It's the most important part of debugging.**
+**驗證不是可選的。它是除錯最重要的部分。**
 </mindset>

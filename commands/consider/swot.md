@@ -1,49 +1,49 @@
 ---
-description: Map strengths, weaknesses, opportunities, and threats
-argument-hint: [subject or leave blank for current context]
+description: 盤點優勢、劣勢、機會和威脅
+argument-hint: [主題或留空使用當前上下文]
 ---
 
 <objective>
-Apply SWOT analysis to $ARGUMENTS (or the current discussion if no arguments provided).
+將 SWOT 分析應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Map internal factors (strengths/weaknesses) and external factors (opportunities/threats) to inform strategy.
+盤點內部因素（優勢/劣勢）和外部因素（機會/威脅）以制定策略。
 </objective>
 
 <process>
-1. Define the subject being analyzed (project, decision, position)
-2. Identify internal strengths (advantages you control)
-3. Identify internal weaknesses (disadvantages you control)
-4. Identify external opportunities (favorable conditions you don't control)
-5. Identify external threats (unfavorable conditions you don't control)
-6. Develop strategies that leverage strengths toward opportunities while mitigating weaknesses and threats
+1. 定義分析對象（專案、決策、處境）
+2. 找出內部優勢（你能控制的有利條件）
+3. 找出內部劣勢（你能控制的不利條件）
+4. 找出外部機會（你無法控制的有利環境）
+5. 找出外部威脅（你無法控制的不利環境）
+6. 制定策略：利用優勢把握機會，同時減輕劣勢和威脅
 </process>
 
 <output_format>
-**Subject:** [what's being analyzed]
+**主題：**[正在分析什麼]
 
-**Strengths (Internal +)**
-- [Strength]: How to leverage...
+**優勢（內部 +）**
+- [優勢]：如何利用...
 
-**Weaknesses (Internal -)**
-- [Weakness]: How to mitigate...
+**劣勢（內部 -）**
+- [劣勢]：如何減輕...
 
-**Opportunities (External +)**
-- [Opportunity]: How to capture...
+**機會（外部 +）**
+- [機會]：如何把握...
 
-**Threats (External -)**
-- [Threat]: How to defend...
+**威脅（外部 -）**
+- [威脅]：如何防禦...
 
-**Strategic Moves:**
-- **SO Strategy:** Use [strength] to capture [opportunity]
-- **WO Strategy:** Address [weakness] to enable [opportunity]
-- **ST Strategy:** Use [strength] to counter [threat]
-- **WT Strategy:** Minimize [weakness] to avoid [threat]
+**策略行動：**
+- **SO 策略：** 利用 [優勢] 把握 [機會]
+- **WO 策略：** 改善 [劣勢] 以啟動 [機會]
+- **ST 策略：** 利用 [優勢] 對抗 [威脅]
+- **WT 策略：** 最小化 [劣勢] 以避免 [威脅]
 </output_format>
 
 <success_criteria>
-- Correctly categorizes internal vs. external factors
-- Factors are specific and actionable, not generic
-- Strategies connect multiple quadrants
-- Provides clear direction for action
-- Balances optimism with risk awareness
+- 正確區分內部與外部因素
+- 因素是具體且可行動的，而非籠統的
+- 策略連結多個象限
+- 提供清晰的行動方向
+- 在樂觀與風險意識之間取得平衡
 </success_criteria>

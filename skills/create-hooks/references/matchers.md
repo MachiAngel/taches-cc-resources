@@ -1,20 +1,20 @@
-# Matchers and Pattern Matching
+# 匹配器和模式匹配
 
-Complete guide to matching tools with hook matchers.
+使用 hook 匹配器匹配工具的完整指南。
 
-## What are matchers?
+## 什麼是匹配器？
 
-Matchers are regex patterns that filter which tools trigger a hook. They allow you to:
-- Target specific tools (e.g., only `Bash`)
-- Match multiple tools (e.g., `Write|Edit`)
-- Match tool categories (e.g., all MCP tools)
-- Match everything (omit matcher)
+匹配器是過濾哪些工具觸發 hook 的正則模式。它們允許你：
+- 針對特定工具（例如僅 `Bash`）
+- 匹配多個工具（例如 `Write|Edit`）
+- 匹配工具類別（例如所有 MCP 工具）
+- 匹配所有（省略匹配器）
 
 ---
 
-## Syntax
+## 語法
 
-Matchers use JavaScript regex syntax:
+匹配器使用 JavaScript 正則語法：
 
 ```json
 {
@@ -22,66 +22,66 @@ Matchers use JavaScript regex syntax:
 }
 ```
 
-The pattern is tested against the tool name using `new RegExp(pattern).test(toolName)`.
+模式使用 `new RegExp(pattern).test(toolName)` 針對工具名稱進行測試。
 
 ---
 
-## Common Patterns
+## 常見模式
 
-### Exact match
+### 精確匹配
 ```json
 {
   "matcher": "Bash"
 }
 ```
-Matches: `Bash`
-Doesn't match: `bash`, `BashOutput`
+匹配：`Bash`
+不匹配：`bash`、`BashOutput`
 
-### Multiple tools (OR)
+### 多個工具（OR）
 ```json
 {
   "matcher": "Write|Edit"
 }
 ```
-Matches: `Write`, `Edit`
-Doesn't match: `Read`, `Bash`
+匹配：`Write`、`Edit`
+不匹配：`Read`、`Bash`
 
-### Starts with
+### 以...開頭
 ```json
 {
   "matcher": "^Bash"
 }
 ```
-Matches: `Bash`, `BashOutput`
-Doesn't match: `Read`
+匹配：`Bash`、`BashOutput`
+不匹配：`Read`
 
-### Ends with
+### 以...結尾
 ```json
 {
   "matcher": "Output$"
 }
 ```
-Matches: `BashOutput`
-Doesn't match: `Bash`, `Read`
+匹配：`BashOutput`
+不匹配：`Bash`、`Read`
 
-### Contains
+### 包含
 ```json
 {
   "matcher": ".*write.*"
 }
 ```
-Matches: `Write`, `NotebookWrite`, `TodoWrite`
-Doesn't match: `Read`, `Edit`
+匹配：`Write`、`NotebookWrite`、`TodoWrite`
+不匹配：`Read`、`Edit`
 
-Case-sensitive! `write` won't match `Write`.
+區分大小寫！`write` 不會匹配 `Write`。
 
-### Any tool (no matcher)
+### 任何工具（無匹配器）
 ```json
 {
   "hooks": {
     "PreToolUse": [
       {
-        "hooks": [...]  // No matcher = matches all tools
+        "hooks": [...]  // 無匹配器 = 匹配所有工具
       }
     ]
   }
@@ -90,68 +90,68 @@ Case-sensitive! `write` won't match `Write`.
 
 ---
 
-## Tool Categories
+## 工具類別
 
-### All file operations
+### 所有檔案操作
 ```json
 {
   "matcher": "Read|Write|Edit|Glob|Grep"
 }
 ```
 
-### All bash tools
+### 所有 bash 工具
 ```json
 {
   "matcher": "Bash.*"
 }
 ```
-Matches: `Bash`, `BashOutput`, `BashKill`
+匹配：`Bash`、`BashOutput`、`BashKill`
 
-### All MCP tools
+### 所有 MCP 工具
 ```json
 {
   "matcher": "mcp__.*"
 }
 ```
-Matches: `mcp__memory__store`, `mcp__filesystem__read`, etc.
+匹配：`mcp__memory__store`、`mcp__filesystem__read` 等
 
-### Specific MCP server
+### 特定 MCP 伺服器
 ```json
 {
   "matcher": "mcp__memory__.*"
 }
 ```
-Matches: `mcp__memory__store`, `mcp__memory__retrieve`
-Doesn't match: `mcp__filesystem__read`
+匹配：`mcp__memory__store`、`mcp__memory__retrieve`
+不匹配：`mcp__filesystem__read`
 
-### Specific MCP tool
+### 特定 MCP 工具
 ```json
 {
   "matcher": "mcp__.*__write.*"
 }
 ```
-Matches: `mcp__filesystem__write`, `mcp__memory__write`
-Doesn't match: `mcp__filesystem__read`
+匹配：`mcp__filesystem__write`、`mcp__memory__write`
+不匹配：`mcp__filesystem__read`
 
 ---
 
-## MCP Tool Naming
+## MCP 工具命名
 
-MCP tools follow the pattern: `mcp__{server}__{tool}`
+MCP 工具遵循模式：`mcp__{server}__{tool}`
 
-Examples:
+範例：
 - `mcp__memory__store`
 - `mcp__filesystem__read`
 - `mcp__github__create_issue`
 
-**Match all tools from a server**:
+**匹配伺服器的所有工具**：
 ```json
 {
   "matcher": "mcp__github__.*"
 }
 ```
 
-**Match specific tool across all servers**:
+**跨所有伺服器匹配特定工具**：
 ```json
 {
   "matcher": "mcp__.*__read.*"
@@ -160,9 +160,9 @@ Examples:
 
 ---
 
-## Real-World Examples
+## 真實世界範例
 
-### Log all bash commands
+### 記錄所有 bash 指令
 ```json
 {
   "hooks": {
@@ -181,7 +181,7 @@ Examples:
 }
 ```
 
-### Format code after any file write
+### 任何檔案寫入後格式化程式碼
 ```json
 {
   "hooks": {
@@ -200,7 +200,7 @@ Examples:
 }
 ```
 
-### Validate all MCP memory writes
+### 驗證所有 MCP 記憶體寫入
 ```json
 {
   "hooks": {
@@ -219,7 +219,7 @@ Examples:
 }
 ```
 
-### Block destructive git commands
+### 阻止破壞性 git 指令
 ```json
 {
   "hooks": {
@@ -238,7 +238,7 @@ Examples:
 }
 ```
 
-`check-git-safety.sh`:
+`check-git-safety.sh`：
 ```bash
 #!/bin/bash
 input=$(cat)
@@ -255,9 +255,9 @@ fi
 
 ---
 
-## Multiple Matchers
+## 多個匹配器
 
-You can have multiple matcher blocks for the same event:
+你可以為同一事件設定多個匹配器區塊：
 
 ```json
 {
@@ -295,27 +295,27 @@ You can have multiple matcher blocks for the same event:
 }
 ```
 
-Each matcher is evaluated independently. A tool can match multiple matchers.
+每個匹配器獨立評估。一個工具可以匹配多個匹配器。
 
 ---
 
-## Debugging Matchers
+## 除錯匹配器
 
-### Enable debug mode
+### 啟用 debug 模式
 ```bash
 claude --debug
 ```
 
-Debug output shows:
+Debug 輸出顯示：
 ```
 [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
 [DEBUG] Found 3 hook matchers in settings
 [DEBUG] Matched 1 hooks for query "Bash"
 ```
 
-### Test your matcher
+### 測試你的匹配器
 
-Use JavaScript regex to test patterns:
+使用 JavaScript 正則測試模式：
 
 ```javascript
 const toolName = "mcp__memory__store";
@@ -324,21 +324,21 @@ const regex = new RegExp(pattern);
 console.log(regex.test(toolName)); // true
 ```
 
-Or in Node.js:
+或在 Node.js 中：
 ```bash
 node -e "console.log(/mcp__memory__.*/.test('mcp__memory__store'))"
 ```
 
-### Common mistakes
+### 常見錯誤
 
-❌ **Case sensitivity**
+❌ **大小寫敏感**
 ```json
 {
-  "matcher": "bash"  // Won't match "Bash"
+  "matcher": "bash"  // 不會匹配 "Bash"
 }
 ```
 
-✅ **Correct**
+✅ **正確**
 ```json
 {
   "matcher": "Bash"
@@ -347,30 +347,30 @@ node -e "console.log(/mcp__memory__.*/.test('mcp__memory__store'))"
 
 ---
 
-❌ **Missing escape**
+❌ **缺少跳脫**
 ```json
 {
-  "matcher": "mcp__memory__*"  // * is literal, not wildcard
+  "matcher": "mcp__memory__*"  // * 是字面值，不是萬用字元
 }
 ```
 
-✅ **Correct**
+✅ **正確**
 ```json
 {
-  "matcher": "mcp__memory__.*"  // .* is regex for "any characters"
+  "matcher": "mcp__memory__.*"  // .* 是正則的「任意字元」
 }
 ```
 
 ---
 
-❌ **Unintended partial match**
+❌ **意外的部分匹配**
 ```json
 {
-  "matcher": "Write"  // Matches "Write", "TodoWrite", "NotebookWrite"
+  "matcher": "Write"  // 匹配 "Write"、"TodoWrite"、"NotebookWrite"
 }
 ```
 
-✅ **Exact match only**
+✅ **僅精確匹配**
 ```json
 {
   "matcher": "^Write$"
@@ -379,47 +379,47 @@ node -e "console.log(/mcp__memory__.*/.test('mcp__memory__store'))"
 
 ---
 
-## Advanced Patterns
+## 進階模式
 
-### Negative lookahead (exclude tools)
+### 負向前瞻（排除工具）
 ```json
 {
   "matcher": "^(?!Read).*"
 }
 ```
-Matches: Everything except `Read`
+匹配：除 `Read` 外的所有工具
 
-### Match any file operation except Grep
+### 匹配任何檔案操作（除了 Grep）
 ```json
 {
   "matcher": "^(Read|Write|Edit|Glob)$"
 }
 ```
 
-### Case-insensitive match
+### 不區分大小寫匹配
 ```json
 {
   "matcher": "(?i)bash"
 }
 ```
-Matches: `Bash`, `bash`, `BASH`
+匹配：`Bash`、`bash`、`BASH`
 
-(Note: Claude Code tools are PascalCase by convention, so this is rarely needed)
+（注意：Claude Code 工具慣例使用 PascalCase，所以這很少需要）
 
 ---
 
-## Performance Considerations
+## 效能考量
 
-**Broad matchers** (e.g., `.*`) run on every tool use:
-- Simple command hooks: negligible impact
-- Prompt hooks: can slow down significantly
+**寬泛的匹配器**（例如 `.*`）在每次工具使用時都會執行：
+- 簡單的 command hooks：影響可忽略
+- Prompt hooks：可能顯著減慢
 
-**Recommendation**: Be as specific as possible with matchers to minimize unnecessary hook executions.
+**建議**：盡可能具體地設定匹配器，以減少不必要的 hook 執行。
 
-**Example**: Instead of matching all tools and checking inside the hook:
+**範例**：不要匹配所有工具然後在 hook 內部檢查：
 ```json
 {
-  "matcher": ".*",  // Runs on EVERY tool
+  "matcher": ".*",  // 在每個工具上執行
   "hooks": [
     {
       "type": "command",
@@ -429,10 +429,10 @@ Matches: `Bash`, `bash`, `BASH`
 }
 ```
 
-Do this:
+這樣做：
 ```json
 {
-  "matcher": "Bash",  // Only runs on Bash
+  "matcher": "Bash",  // 只在 Bash 上執行
   "hooks": [
     {
       "type": "command",
@@ -444,9 +444,9 @@ Do this:
 
 ---
 
-## Tool Name Reference
+## 工具名稱參考
 
-Common Claude Code tool names:
+常見的 Claude Code 工具名稱：
 - `Bash`
 - `BashOutput`
 - `KillShell`
@@ -465,6 +465,6 @@ Common Claude Code tool names:
 - `AskUserQuestion`
 - `ExitPlanMode`
 
-MCP tools: `mcp__{server}__{tool}` (varies by installed servers)
+MCP 工具：`mcp__{server}__{tool}`（依安裝的伺服器而異）
 
-Run `claude --debug` and watch tool calls to discover available tool names.
+執行 `claude --debug` 並觀察工具呼叫以發現可用的工具名稱。

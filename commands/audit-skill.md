@@ -1,24 +1,24 @@
 ---
-description: Audit skill for YAML compliance, pure XML structure, progressive disclosure, and best practices
+description: 審核技能的 YAML 合規性、純 XML 結構、漸進式揭露和最佳實務
 argument-hint: <skill-path>
 ---
 
 <objective>
-Invoke the skill-auditor subagent to audit the skill at $ARGUMENTS for compliance with Agent Skills best practices.
+呼叫 skill-auditor 子代理來審核位於 $ARGUMENTS 的技能是否符合 Agent Skills 最佳實務。
 
-This ensures skills follow proper structure (pure XML, required tags, progressive disclosure) and effectiveness patterns.
+這確保技能遵循正確的結構（純 XML、必要標籤、漸進式揭露）和有效性模式。
 </objective>
 
 <process>
-1. Invoke skill-auditor subagent
-2. Pass skill path: $ARGUMENTS
-3. Subagent will read updated best practices (including pure XML structure requirements)
-4. Subagent evaluates XML structure quality, required/conditional tags, anti-patterns
-5. Review detailed findings with file:line locations, compliance scores, and recommendations
+1. 呼叫 skill-auditor 子代理
+2. 傳遞技能路徑：$ARGUMENTS
+3. 子代理將讀取更新後的最佳實務（包括純 XML 結構要求）
+4. 子代理評估 XML 結構品質、必要/條件標籤、反模式
+5. 檢視詳細結果，包含檔案:行號位置、合規分數和建議
 </process>
 
 <success_criteria>
-- Subagent invoked successfully
-- Arguments passed correctly to subagent
-- Audit includes XML structure evaluation
+- 子代理成功呼叫
+- 參數正確傳遞給子代理
+- 審核包含 XML 結構評估
 </success_criteria>

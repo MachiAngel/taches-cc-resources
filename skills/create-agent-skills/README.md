@@ -1,135 +1,135 @@
-# Create Agent Skills
+# 建立代理技能
 
-Build skills by describing what you want in natural language.
+用自然語言描述你想要的功能來建立技能。
 
-## The Problem
+## 問題
 
-You have a repeatable workflow—PDF processing, API integrations, astrological charts—and you want Claude to handle it consistently. Creating effective skills requires understanding YAML frontmatter, XML structure, progressive disclosure, reference files, and a dozen other patterns.
+你有一個可重複的工作流程——PDF 處理、API 整合、星象圖表——而你希望 Claude 能夠一致地處理它。建立有效的技能需要了解 YAML frontmatter、XML 結構、漸進式揭露、參考檔案，以及其他十幾種模式。
 
-## The Solution
+## 解決方案
 
-`/create-agent-skill` asks clarifying questions, researches APIs if needed, and generates properly structured skill files automatically. When things don't work perfectly the first time, `/heal-skill` analyzes what went wrong and updates the skill based on what actually worked.
+`/create-agent-skill` 會詢問釐清問題、在需要時研究 API，並自動生成結構正確的技能檔案。當第一次無法完美運作時，`/heal-skill` 會分析出了什麼問題，並根據實際有效的方式更新技能。
 
-## Commands
+## 指令
 
-### `/create-agent-skill [description]`
+### `/create-agent-skill [描述]`
 
-Describe what you want. Claude builds the skill.
+描述你想要什麼。Claude 會建立技能。
 
-**What it does:**
+**功能：**
 
-1. Asks clarifying questions (scope, output format, APIs needed)
-2. Researches current API documentation if external services involved
-3. Generates skill with proper structure and reference files
-4. Creates slash command wrapper for easy invocation
+1. 詢問釐清問題（範圍、輸出格式、所需 API）
+2. 如果涉及外部服務，研究當前 API 文件
+3. 生成具有正確結構和參考檔案的技能
+4. 建立斜線指令包裝器以便於呼叫
 
-**Usage:**
+**使用方式：**
 
 ```bash
-# Describe what you want
-/create-agent-skill I want to generate natal charts from birth data
+# 描述你想要的功能
+/create-agent-skill 我想從出生資料生成本命盤
 
-# Or start with the menu
+# 或從選單開始
 /create-agent-skill
-# Select "Create a new skill" or "Update an existing skill"
+# 選擇「建立新技能」或「更新現有技能」
 ```
 
-### `/heal-skill [issue]`
+### `/heal-skill [問題]`
 
-Claude learns from failures and improves the skill.
+Claude 從失敗中學習並改進技能。
 
-**What it does:**
+**功能：**
 
-1. Detects which skill was running from conversation context
-2. Analyzes what the skill said to do vs. what actually worked
-3. Proposes specific fixes with before/after diffs
-4. Gets approval, applies changes, optionally commits
+1. 從對話上下文中偵測正在執行的技能
+2. 分析技能說要做的事情與實際有效的方式
+3. 提出具體修正建議並顯示修改前後的差異
+4. 獲得批准後，套用變更，可選擇性地提交
 
-**Usage:**
+**使用方式：**
 
 ```bash
-# After running into issues
+# 在遇到問題後
 /heal-skill
 
-# Or specify the issue
-/heal-skill the API endpoint was deprecated
+# 或指定問題
+/heal-skill API 端點已被棄用
 ```
 
-## Installation
+## 安裝
 
-**Install commands** (global):
+**安裝指令**（全域）：
 
 ```bash
 cp commands/*.md ~/.claude/commands/
 ```
 
-**Install skill**:
+**安裝技能**：
 
 ```bash
 cp -r skills/* ~/.claude/skills/
 ```
 
-## Example Workflow
+## 範例工作流程
 
-**Create a skill:**
-
-```
-You: /create-agent-skill I want to generate astrological natal charts from birth data
-
-Claude: [Asks about calculations, output format, visualization style]
-
-You: [Answer questions]
-
-Claude: [Researches Python astrology libraries]
-Claude: [Creates skill and slash command wrapper]
-
-✓ Created skill: generate-natal-chart
-✓ Created command: /generate-natal-chart
-```
-
-**Use the skill:**
+**建立技能：**
 
 ```
-You: /generate-natal-chart Lex, January 24 1994, 12:12am, London England
+你：/create-agent-skill 我想從出生資料生成占星本命盤
 
-Claude: [Runs skill, hits API issues, figures out the fix]
+Claude：[詢問關於計算、輸出格式、視覺化風格的問題]
 
-✓ Generated natal chart
+你：[回答問題]
+
+Claude：[研究 Python 占星函式庫]
+Claude：[建立技能和斜線指令包裝器]
+
+✓ 已建立技能：generate-natal-chart
+✓ 已建立指令：/generate-natal-chart
 ```
 
-**Heal from failures:**
+**使用技能：**
 
 ```
-You: /heal-skill
+你：/generate-natal-chart Lex, 1994年1月24日, 凌晨12:12, 英國倫敦
 
-Claude: [Analyzes conversation]
-"The skill references deprecated V5 API properties.
-Here's what needs to change..."
+Claude：[執行技能，遇到 API 問題，找出修正方法]
 
-[Shows before/after diffs]
-
-Should I apply these changes?
-1. Yes, apply and commit
-2. Apply but don't commit
-3. Revise the changes
-4. Cancel
-
-You: 1
-
-Claude: [Applies fixes, commits]
-
-✓ Skill healed
+✓ 已生成本命盤
 ```
 
-**Next run works correctly:**
+**從失敗中修復：**
 
 ```
-You: /generate-natal-chart Lex, January 24 1994, 12:12am, London England
+你：/heal-skill
 
-Claude: [Generates chart correctly on first try]
+Claude：[分析對話]
+「技能參考了已棄用的 V5 API 屬性。
+以下是需要更改的內容...」
+
+[顯示修改前後的差異]
+
+是否要套用這些變更？
+1. 是，套用並提交
+2. 套用但不提交
+3. 修改變更內容
+4. 取消
+
+你：1
+
+Claude：[套用修正，提交]
+
+✓ 技能已修復
 ```
 
-## File Structure
+**下次執行正確運作：**
+
+```
+你：/generate-natal-chart Lex, 1994年1月24日, 凌晨12:12, 英國倫敦
+
+Claude：[第一次嘗試就正確生成圖表]
+```
+
+## 檔案結構
 
 ```
 create-agent-skills/
@@ -152,30 +152,30 @@ create-agent-skills/
             └── workflows-and-validation.md
 ```
 
-## Why This Works
+## 為什麼這有效
 
-**Self-improvement loop:**
+**自我改進循環：**
 
-- Run into real problems with real APIs
-- `/heal-skill` captures what actually worked
-- Future runs work correctly
+- 使用真實 API 遇到真實問題
+- `/heal-skill` 捕捉實際有效的方式
+- 未來執行能正確運作
 
-**Automatic research:**
+**自動研究：**
 
-- Detects when external APIs are involved
-- Fetches current documentation before building
-- Avoids deprecated patterns
+- 偵測何時涉及外部 API
+- 在建立前取得當前文件
+- 避免使用已棄用的模式
 
-**Proper structure:**
+**正確結構：**
 
-- Pure XML for reliable parsing
-- Progressive disclosure keeps skills lean
-- Reference files for deep documentation
+- 純 XML 確保可靠的解析
+- 漸進式揭露保持技能精簡
+- 參考檔案提供深入文件
 
 ---
 
-**Watch the full explanation:** [YouTube](https://youtu.be/LJI7FafIDg4)
+**觀看完整說明：** [YouTube](https://youtu.be/LJI7FafIDg4)
 
-**Questions or improvements?** Open an issue or submit a PR.
+**問題或改進建議？** 開啟 issue 或提交 PR。
 
 —TÂCHES

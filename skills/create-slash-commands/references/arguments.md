@@ -1,252 +1,252 @@
-# Arguments Reference
+# 參數參考
 
-Official documentation examples for using arguments in slash commands.
+斜線指令中使用參數的官方文件範例。
 
-## $ARGUMENTS - All Arguments
+## $ARGUMENTS - 所有參數
 
-**Source**: Official Claude Code documentation
+**來源**: Claude Code 官方文件
 
-Captures all arguments as a single concatenated string.
+擷取所有參數為單一連接字串。
 
-### Basic Example
+### 基本範例
 
-**Command file**: `.claude/commands/fix-issue.md`
+**指令檔案**: `.claude/commands/fix-issue.md`
 ```markdown
 ---
-description: Fix issue following coding standards
+description: 按照程式碼標準修復 issue
 ---
 
-Fix issue #$ARGUMENTS following our coding standards
+按照我們的程式碼標準修復 issue #$ARGUMENTS
 ```
 
-**Usage**:
+**使用方式**:
 ```
 /fix-issue 123 high-priority
 ```
 
-**Claude receives**:
+**Claude 接收**:
 ```
-Fix issue #123 high-priority following our coding standards
+按照我們的程式碼標準修復 issue #123 high-priority
 ```
 
-### Multi-Step Workflow Example
+### 多步驟工作流程範例
 
-**Command file**: `.claude/commands/fix-issue.md`
+**指令檔案**: `.claude/commands/fix-issue.md`
 ```markdown
 ---
-description: Fix issue following coding standards
+description: 按照程式碼標準修復 issue
 ---
 
-Fix issue #$ARGUMENTS. Follow these steps:
+修復 issue #$ARGUMENTS。請遵循以下步驟：
 
-1. Understand the issue described in the ticket
-2. Locate the relevant code in our codebase
-3. Implement a solution that addresses the root cause
-4. Add appropriate tests
-5. Prepare a concise PR description
+1. 了解 ticket 中描述的問題
+2. 在我們的程式碼庫中定位相關程式碼
+3. 實作解決根本原因的方案
+4. 新增適當測試
+5. 準備簡潔的 PR 描述
 ```
 
-**Usage**:
+**使用方式**:
 ```
 /fix-issue 456
 ```
 
-**Claude receives the full prompt** with "456" replacing $ARGUMENTS.
+**Claude 接收完整提示詞**，其中 "456" 替換 $ARGUMENTS。
 
-## Positional Arguments - $1, $2, $3
+## 位置參數 - $1, $2, $3
 
-**Source**: Official Claude Code documentation
+**來源**: Claude Code 官方文件
 
-Access specific arguments individually.
+個別存取特定參數。
 
-### Example
+### 範例
 
-**Command file**: `.claude/commands/review-pr.md`
+**指令檔案**: `.claude/commands/review-pr.md`
 ```markdown
 ---
-description: Review PR with priority and assignee
+description: 以優先級和指派人審查 PR
 ---
 
-Review PR #$1 with priority $2 and assign to $3
+審查 PR #$1，優先級 $2，指派給 $3
 ```
 
-**Usage**:
+**使用方式**:
 ```
 /review-pr 456 high alice
 ```
 
-**Claude receives**:
+**Claude 接收**:
 ```
-Review PR #456 with priority high and assign to alice
+審查 PR #456，優先級 high，指派給 alice
 ```
 
-- `$1` becomes `456`
-- `$2` becomes `high`
-- `$3` becomes `alice`
+- `$1` 變成 `456`
+- `$2` 變成 `high`
+- `$3` 變成 `alice`
 
-## Argument Patterns from Official Docs
+## 官方文件的參數模式
 
-### Pattern 1: File Reference with Argument
+### 模式 1：帶參數的檔案參照
 
-**Command**:
+**指令**:
 ```markdown
 ---
-description: Optimize code performance
+description: 優化程式碼效能
 ---
 
-Analyze the performance of this code and suggest three specific optimizations:
+分析此程式碼的效能並建議三個具體優化方案：
 
 @ $ARGUMENTS
 ```
 
-**Usage**:
+**使用方式**:
 ```
 /optimize src/utils/helpers.js
 ```
 
-References the file specified in the argument.
+參照參數中指定的檔案。
 
-### Pattern 2: Issue Tracking
+### 模式 2：Issue 追蹤
 
-**Command**:
+**指令**:
 ```markdown
 ---
-description: Find and fix issue
+description: 找到並修復 issue
 ---
 
-Find and fix issue #$ARGUMENTS.
+找到並修復 issue #$ARGUMENTS。
 
-Follow these steps:
-1. Understand the issue described in the ticket
-2. Locate the relevant code in our codebase
-3. Implement a solution that addresses the root cause
-4. Add appropriate tests
-5. Prepare a concise PR description
+請遵循以下步驟：
+1. 了解 ticket 中描述的問題
+2. 在我們的程式碼庫中定位相關程式碼
+3. 實作解決根本原因的方案
+4. 新增適當測試
+5. 準備簡潔的 PR 描述
 ```
 
-**Usage**:
+**使用方式**:
 ```
 /fix-issue 789
 ```
 
-### Pattern 3: Code Review with Context
+### 模式 3：帶上下文的程式碼審查
 
-**Command**:
+**指令**:
 ```markdown
 ---
-description: Review PR with context
+description: 帶上下文審查 PR
 ---
 
-Review PR #$1 with priority $2 and assign to $3
+審查 PR #$1，優先級 $2，指派給 $3
 
-Context from git:
-- Changes: ! `gh pr diff $1`
-- Status: ! `gh pr view $1 --json state`
+來自 git 的上下文：
+- 變更: ! `gh pr diff $1`
+- 狀態: ! `gh pr view $1 --json state`
 ```
 
-**Usage**:
+**使用方式**:
 ```
 /review-pr 123 critical bob
 ```
 
-Combines positional arguments with dynamic bash execution.
+結合位置參數與動態 bash 執行。
 
-## Best Practices
+## 最佳實踐
 
-### Use $ARGUMENTS for Simple Commands
+### 對簡單指令使用 $ARGUMENTS
 
-When you just need to pass a value through:
+當你只需要傳遞一個值時：
 ```markdown
-Fix issue #$ARGUMENTS
-Optimize @ $ARGUMENTS
-Summarize $ARGUMENTS
+修復 issue #$ARGUMENTS
+優化 @ $ARGUMENTS
+總結 $ARGUMENTS
 ```
 
-### Use Positional Arguments for Structure
+### 對結構化輸入使用位置參數
 
-When different arguments have different meanings:
+當不同參數有不同含義時：
 ```markdown
-Review PR #$1 with priority $2 and assign to $3
-Deploy $1 to $2 environment with tag $3
+審查 PR #$1，優先級 $2，指派給 $3
+部署 $1 到 $2 環境，標籤 $3
 ```
 
-### Provide Clear Descriptions
+### 提供清晰描述
 
-Help users understand what arguments are expected:
+幫助使用者了解預期的參數：
 ```yaml
-# Good
-description: Fix issue following coding standards (usage: /fix-issue <issue-number>)
+# 好
+description: 按照程式碼標準修復 issue（使用方式：/fix-issue <issue-number>）
 
-# Better - if using argument-hint field
-description: Fix issue following coding standards
+# 更好 - 如果使用 argument-hint 欄位
+description: 按照程式碼標準修復 issue
 argument-hint: <issue-number> [priority]
 ```
 
-## Empty Arguments
+## 空參數
 
-Commands work with or without arguments:
+指令可以有或沒有參數都能運作：
 
-**Command**:
+**指令**:
 ```markdown
 ---
-description: Analyze code for issues
+description: 分析程式碼問題
 ---
 
-Analyze this code for issues: $ARGUMENTS
+分析此程式碼的問題：$ARGUMENTS
 
-If no specific file provided, analyze the current context.
+如未提供特定檔案，分析當前上下文。
 ```
 
-**Usage 1**: `/analyze src/app.js`
-**Usage 2**: `/analyze` (analyzes current conversation context)
+**使用方式 1**: `/analyze src/app.js`
+**使用方式 2**: `/analyze`（分析當前對話上下文）
 
-## Combining with Other Features
+## 與其他功能結合
 
-### Arguments + Dynamic Context
+### 參數 + 動態上下文
 
 ```markdown
 ---
-description: Review changes for issue
+description: 審查 issue 的變更
 ---
 
 Issue #$ARGUMENTS
 
-Recent changes:
-- Status: ! `git status`
+最近變更：
+- 狀態: ! `git status`
 - Diff: ! `git diff`
 
-Review the changes related to this issue.
+審查與此 issue 相關的變更。
 ```
 
-### Arguments + File References
+### 參數 + 檔案參照
 
 ```markdown
 ---
-description: Compare files
+description: 比較檔案
 ---
 
-Compare @ $1 with @ $2 and highlight key differences.
+比較 @ $1 與 @ $2 並突出主要差異。
 ```
 
-**Usage**: `/compare src/old.js src/new.js`
+**使用方式**: `/compare src/old.js src/new.js`
 
-### Arguments + Tool Restrictions
+### 參數 + 工具限制
 
 ```markdown
 ---
-description: Commit changes for issue
+description: 為 issue 提交變更
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ---
 
-Create commit for issue #$ARGUMENTS
+為 issue #$ARGUMENTS 建立提交
 
-Status: ! `git status`
-Changes: ! `git diff HEAD`
+狀態: ! `git status`
+變更: ! `git diff HEAD`
 ```
 
-## Notes
+## 注意事項
 
-- Arguments are whitespace-separated by default
-- Quote arguments containing spaces: `/command "argument with spaces"`
-- Arguments are passed as-is (no special parsing)
-- Empty arguments are replaced with empty string
+- 參數預設以空白分隔
+- 引用包含空格的參數：`/command "argument with spaces"`
+- 參數原樣傳遞（無特殊解析）
+- 空參數會被替換為空字串

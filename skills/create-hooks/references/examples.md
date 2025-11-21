@@ -1,10 +1,10 @@
-# Working Examples
+# 實用範例
 
-Real-world hook configurations ready to use.
+可直接使用的真實世界 hook 設定。
 
-## Desktop Notifications
+## 桌面通知
 
-### macOS notification when input needed
+### macOS 需要輸入時的通知
 ```json
 {
   "hooks": {
@@ -22,7 +22,7 @@ Real-world hook configurations ready to use.
 }
 ```
 
-### Linux notification (notify-send)
+### Linux 通知（notify-send）
 ```json
 {
   "hooks": {
@@ -40,7 +40,7 @@ Real-world hook configurations ready to use.
 }
 ```
 
-### Play sound on notification
+### 通知時播放音效
 ```json
 {
   "hooks": {
@@ -60,9 +60,9 @@ Real-world hook configurations ready to use.
 
 ---
 
-## Logging
+## 記錄
 
-### Log all bash commands
+### 記錄所有 bash 指令
 ```json
 {
   "hooks": {
@@ -81,7 +81,7 @@ Real-world hook configurations ready to use.
 }
 ```
 
-### Log file operations
+### 記錄檔案操作
 ```json
 {
   "hooks": {
@@ -100,7 +100,7 @@ Real-world hook configurations ready to use.
 }
 ```
 
-### Audit trail for MCP operations
+### MCP 操作的稽核追蹤
 ```json
 {
   "hooks": {
@@ -121,9 +121,9 @@ Real-world hook configurations ready to use.
 
 ---
 
-## Code Quality
+## 程式碼品質
 
-### Auto-format after edits
+### 編輯後自動格式化
 ```json
 {
   "hooks": {
@@ -143,7 +143,7 @@ Real-world hook configurations ready to use.
 }
 ```
 
-### Run linter after code changes
+### 程式碼變更後執行 linter
 ```json
 {
   "hooks": {
@@ -162,7 +162,7 @@ Real-world hook configurations ready to use.
 }
 ```
 
-### Run tests before stopping
+### 停止前執行測試
 ```json
 {
   "hooks": {
@@ -180,12 +180,12 @@ Real-world hook configurations ready to use.
 }
 ```
 
-`check-tests.sh`:
+`check-tests.sh`：
 ```bash
 #!/bin/bash
 cd "$cwd" || exit 1
 
-# Run tests
+# 執行測試
 npm test > /dev/null 2>&1
 
 if [ $? -eq 0 ]; then
@@ -197,9 +197,9 @@ fi
 
 ---
 
-## Safety and Validation
+## 安全性和驗證
 
-### Block destructive commands
+### 阻止破壞性指令
 ```json
 {
   "hooks": {
@@ -218,13 +218,13 @@ fi
 }
 ```
 
-`check-command-safety.sh`:
+`check-command-safety.sh`：
 ```bash
 #!/bin/bash
 input=$(cat)
 command=$(echo "$input" | jq -r '.tool_input.command')
 
-# Check for dangerous patterns
+# 檢查危險模式
 if [[ "$command" == *"rm -rf /"* ]] || \
    [[ "$command" == *"mkfs"* ]] || \
    [[ "$command" == *"> /dev/sda"* ]]; then
@@ -232,7 +232,7 @@ if [[ "$command" == *"rm -rf /"* ]] || \
   exit 0
 fi
 
-# Check for force push to main
+# 檢查強制推送到 main
 if [[ "$command" == *"git push"*"--force"* ]] && \
    [[ "$command" == *"main"* || "$command" == *"master"* ]]; then
   echo '{"decision": "block", "reason": "Force push to main branch blocked", "systemMessage": "Use a feature branch instead"}'
@@ -242,7 +242,7 @@ fi
 echo '{"decision": "approve", "reason": "Command is safe"}'
 ```
 
-### Validate commit messages
+### 驗證 commit 訊息
 ```json
 {
   "hooks": {
@@ -261,7 +261,7 @@ echo '{"decision": "approve", "reason": "Command is safe"}'
 }
 ```
 
-### Block writes to critical files
+### 阻止寫入關鍵檔案
 ```json
 {
   "hooks": {
@@ -280,13 +280,13 @@ echo '{"decision": "approve", "reason": "Command is safe"}'
 }
 ```
 
-`check-protected-files.sh`:
+`check-protected-files.sh`：
 ```bash
 #!/bin/bash
 input=$(cat)
 file_path=$(echo "$input" | jq -r '.tool_input.file_path')
 
-# Protected files
+# 受保護的檔案
 protected_files=(
   "package-lock.json"
   ".env.production"
@@ -305,9 +305,9 @@ echo '{"decision": "approve", "reason": "File is not protected"}'
 
 ---
 
-## Context Injection
+## 上下文注入
 
-### Load sprint context at session start
+### 會話開始時載入 sprint 上下文
 ```json
 {
   "hooks": {
@@ -325,14 +325,14 @@ echo '{"decision": "approve", "reason": "File is not protected"}'
 }
 ```
 
-`load-sprint-context.sh`:
+`load-sprint-context.sh`：
 ```bash
 #!/bin/bash
 
-# Read sprint info from file
+# 從檔案讀取 sprint 資訊
 sprint_info=$(cat "$CLAUDE_PROJECT_DIR/.sprint-context.txt" 2>/dev/null || echo "No sprint context available")
 
-# Return as SessionStart context
+# 作為 SessionStart 上下文回傳
 jq -n \
   --arg context "$sprint_info" \
   '{
@@ -343,7 +343,7 @@ jq -n \
   }'
 ```
 
-### Load git branch context
+### 載入 git 分支上下文
 ```json
 {
   "hooks": {
@@ -361,7 +361,7 @@ jq -n \
 }
 ```
 
-### Load environment info
+### 載入環境資訊
 ```json
 {
   "hooks": {
@@ -381,9 +381,9 @@ jq -n \
 
 ---
 
-## Workflow Automation
+## 工作流程自動化
 
-### Auto-commit after major changes
+### 重大變更後自動提交
 ```json
 {
   "hooks": {
@@ -402,12 +402,12 @@ jq -n \
 }
 ```
 
-`auto-commit.sh`:
+`auto-commit.sh`：
 ```bash
 #!/bin/bash
 cd "$cwd" || exit 1
 
-# Check if there are changes
+# 檢查是否有變更
 if ! git diff --quiet; then
   git add -A
   git commit -m "chore: auto-commit from claude session" --no-verify
@@ -415,7 +415,7 @@ if ! git diff --quiet; then
 fi
 ```
 
-### Update documentation after code changes
+### 程式碼變更後更新文件
 ```json
 {
   "hooks": {
@@ -435,7 +435,7 @@ fi
 }
 ```
 
-### Run pre-commit hooks
+### 執行 pre-commit hooks
 ```json
 {
   "hooks": {
@@ -454,13 +454,13 @@ fi
 }
 ```
 
-`check-pre-commit.sh`:
+`check-pre-commit.sh`：
 ```bash
 #!/bin/bash
 input=$(cat)
 command=$(echo "$input" | jq -r '.tool_input.command')
 
-# If git commit, run pre-commit hooks first
+# 如果是 git commit，先執行 pre-commit hooks
 if [[ "$command" == *"git commit"* ]]; then
   pre-commit run --all-files > /dev/null 2>&1
 
@@ -475,9 +475,9 @@ echo '{"decision": "approve", "reason": "ok"}'
 
 ---
 
-## Session Management
+## 會話管理
 
-### Archive transcript on session end
+### 會話結束時封存對話紀錄
 ```json
 {
   "hooks": {
@@ -495,25 +495,25 @@ echo '{"decision": "approve", "reason": "ok"}'
 }
 ```
 
-`archive-session.sh`:
+`archive-session.sh`：
 ```bash
 #!/bin/bash
 input=$(cat)
 transcript_path=$(echo "$input" | jq -r '.transcript_path')
 session_id=$(echo "$input" | jq -r '.session_id')
 
-# Create archive directory
+# 建立封存目錄
 archive_dir="$HOME/.claude/archives"
 mkdir -p "$archive_dir"
 
-# Copy transcript with timestamp
+# 複製帶時間戳的對話紀錄
 timestamp=$(date +%Y%m%d-%H%M%S)
 cp "$transcript_path" "$archive_dir/${timestamp}-${session_id}.jsonl"
 
 echo "Session archived to $archive_dir"
 ```
 
-### Save session stats
+### 儲存會話統計
 ```json
 {
   "hooks": {
@@ -533,9 +533,9 @@ echo "Session archived to $archive_dir"
 
 ---
 
-## Advanced Patterns
+## 進階模式
 
-### Intelligent stop logic
+### 智慧停止邏輯
 ```json
 {
   "hooks": {
@@ -554,7 +554,7 @@ echo "Session archived to $archive_dir"
 }
 ```
 
-### Chain multiple hooks
+### 串聯多個 hooks
 ```json
 {
   "hooks": {
@@ -581,9 +581,9 @@ echo "Session archived to $archive_dir"
 }
 ```
 
-Hooks execute in order. First block stops the chain.
+Hooks 按順序執行。第一個阻止會停止整個鏈。
 
-### Conditional execution based on file type
+### 根據檔案類型條件執行
 ```json
 {
   "hooks": {
@@ -602,7 +602,7 @@ Hooks execute in order. First block stops the chain.
 }
 ```
 
-`format-by-type.sh`:
+`format-by-type.sh`：
 ```bash
 #!/bin/bash
 input=$(cat)
@@ -623,9 +623,9 @@ esac
 
 ---
 
-## Project-Specific Hooks
+## 專案特定 Hooks
 
-Use `$CLAUDE_PROJECT_DIR` for project-specific hooks:
+使用 `$CLAUDE_PROJECT_DIR` 設定專案特定 hooks：
 
 ```json
 {
@@ -655,4 +655,4 @@ Use `$CLAUDE_PROJECT_DIR` for project-specific hooks:
 }
 ```
 
-This keeps hook scripts versioned with the project.
+這樣可以讓 hook 腳本與專案一起版本控制。

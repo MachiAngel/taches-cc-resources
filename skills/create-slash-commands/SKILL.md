@@ -1,103 +1,103 @@
 ---
 name: create-slash-commands
-description: Expert guidance for creating Claude Code slash commands. Use when working with slash commands, creating custom commands, understanding command structure, or learning YAML configuration.
+description: 建立 Claude Code 斜線指令的專家指導。適用於處理斜線指令、建立自訂指令、了解指令結構，或學習 YAML 設定。
 ---
 
 <objective>
-Create effective slash commands for Claude Code that enable users to trigger reusable prompts with `/command-name` syntax. Slash commands expand as prompts in the current conversation, allowing teams to standardize workflows and operations. This skill teaches you to structure commands with XML tags, YAML frontmatter, dynamic context loading, and intelligent argument handling.
+為 Claude Code 建立有效的斜線指令，讓使用者能以 `/command-name` 語法觸發可重複使用的提示詞。斜線指令會在當前對話中展開為提示詞，讓團隊能標準化工作流程和操作。本技能教你如何使用 XML 標籤、YAML frontmatter、動態內容載入和智慧參數處理來建構指令。
 </objective>
 
 <quick_start>
 
 <workflow>
-1. Create `.claude/commands/` directory (project) or use `~/.claude/commands/` (personal)
-2. Create `command-name.md` file
-3. Add YAML frontmatter (at minimum: `description`)
-4. Write command prompt
-5. Test with `/command-name [args]`
+1. 建立 `.claude/commands/` 目錄（專案）或使用 `~/.claude/commands/`（個人）
+2. 建立 `command-name.md` 檔案
+3. 新增 YAML frontmatter（至少需要：`description`）
+4. 撰寫指令提示詞
+5. 使用 `/command-name [args]` 測試
 </workflow>
 
 <example>
-**File**: `.claude/commands/optimize.md`
+**檔案**: `.claude/commands/optimize.md`
 
 ```markdown
 ---
-description: Analyze this code for performance issues and suggest optimizations
+description: 分析此程式碼的效能問題並建議優化方案
 ---
 
-Analyze the performance of this code and suggest three specific optimizations:
+分析此程式碼的效能並建議三個具體的優化方案：
 ```
 
-**Usage**: `/optimize`
+**使用方式**: `/optimize`
 
-Claude receives the expanded prompt and analyzes the code in context.
+Claude 會接收展開的提示詞並分析上下文中的程式碼。
 </example>
 </quick_start>
 
 <xml_structure>
-All generated slash commands should use XML tags in the body (after YAML frontmatter) for clarity and consistency.
+所有生成的斜線指令都應在本體（YAML frontmatter 之後）使用 XML 標籤，以確保清晰和一致性。
 
 <required_tags>
 
-**`<objective>`** - What the command does and why it matters
+**`<objective>`** - 指令的功能及其重要性
 ```markdown
 <objective>
-What needs to happen and why this matters.
-Context about who uses this and what it accomplishes.
+需要完成什麼以及為什麼重要。
+關於誰使用此指令以及它能完成什麼的上下文。
 </objective>
 ```
 
-**`<process>` or `<steps>`** - How to execute the command
+**`<process>` 或 `<steps>`** - 如何執行指令
 ```markdown
 <process>
-Sequential steps to accomplish the objective:
-1. First step
-2. Second step
-3. Final step
+完成目標的順序步驟：
+1. 第一步
+2. 第二步
+3. 最後一步
 </process>
 ```
 
-**`<success_criteria>`** - How to know the command succeeded
+**`<success_criteria>`** - 如何判斷指令成功
 ```markdown
 <success_criteria>
-Clear, measurable criteria for successful completion.
+清晰、可衡量的成功完成標準。
 </success_criteria>
 ```
 </required_tags>
 
 <conditional_tags>
 
-**`<context>`** - When loading dynamic state or files
+**`<context>`** - 載入動態狀態或檔案時使用
 ```markdown
 <context>
-Current state: ! `git status`
-Relevant files: @ package.json
+當前狀態: ! `git status`
+相關檔案: @ package.json
 </context>
 ```
-(Note: Remove the space after @ in actual usage)
+（注意：實際使用時移除 @ 後的空格）
 
-**`<verification>`** - When producing artifacts that need checking
+**`<verification>`** - 當產生需要檢查的成品時使用
 ```markdown
 <verification>
-Before completing, verify:
-- Specific test or check to perform
-- How to confirm it works
+完成前驗證：
+- 要執行的特定測試或檢查
+- 如何確認其運作
 </verification>
 ```
 
-**`<testing>`** - When running tests is part of the workflow
+**`<testing>`** - 當執行測試是工作流程的一部分時使用
 ```markdown
 <testing>
-Run tests: ! `npm test`
-Check linting: ! `npm run lint`
+執行測試: ! `npm test`
+檢查程式碼風格: ! `npm run lint`
 </testing>
 ```
 
-**`<output>`** - When creating/modifying specific files
+**`<output>`** - 當建立/修改特定檔案時使用
 ```markdown
 <output>
-Files created/modified:
-- `./path/to/file.ext` - Description
+建立/修改的檔案：
+- `./path/to/file.ext` - 描述
 </output>
 ```
 </conditional_tags>
@@ -107,122 +107,122 @@ Files created/modified:
 ```markdown
 ---
 name: example-command
-description: Does something useful
+description: 做一些有用的事
 argument-hint: [input]
 ---
 
 <objective>
-Process $ARGUMENTS to accomplish [goal].
+處理 $ARGUMENTS 以完成 [目標]。
 
-This helps [who] achieve [outcome].
+這幫助 [誰] 達成 [結果]。
 </objective>
 
 <context>
-Current state: ! `relevant command`
-Files: @ relevant/files
+當前狀態: ! `relevant command`
+檔案: @ relevant/files
 </context>
 
 <process>
-1. Parse $ARGUMENTS
-2. Execute operation
-3. Verify results
+1. 解析 $ARGUMENTS
+2. 執行操作
+3. 驗證結果
 </process>
 
 <success_criteria>
-- Operation completed without errors
-- Output matches expected format
+- 操作完成無錯誤
+- 輸出符合預期格式
 </success_criteria>
 ```
 </structure_example>
 
 <intelligence_rules>
 
-**Simple commands** (single operation, no artifacts):
-- Required: `<objective>`, `<process>`, `<success_criteria>`
-- Example: `/check-todos`, `/first-principles`
+**簡單指令**（單一操作，無成品）：
+- 必要: `<objective>`, `<process>`, `<success_criteria>`
+- 範例: `/check-todos`, `/first-principles`
 
-**Complex commands** (multi-step, produces artifacts):
-- Required: `<objective>`, `<process>`, `<success_criteria>`
-- Add: `<context>` (if loading state), `<verification>` (if creating files), `<output>` (what gets created)
-- Example: `/commit`, `/create-prompt`, `/run-prompt`
+**複雜指令**（多步驟，產生成品）：
+- 必要: `<objective>`, `<process>`, `<success_criteria>`
+- 新增: `<context>`（如載入狀態）, `<verification>`（如建立檔案）, `<output>`（建立什麼）
+- 範例: `/commit`, `/create-prompt`, `/run-prompt`
 
-**Commands with dynamic arguments**:
-- Use `$ARGUMENTS` in `<objective>` or `<process>` tags
-- Include `argument-hint` in frontmatter
-- Make it clear what the arguments are for
+**帶動態參數的指令**：
+- 在 `<objective>` 或 `<process>` 標籤中使用 `$ARGUMENTS`
+- 在 frontmatter 中包含 `argument-hint`
+- 清楚說明參數的用途
 
-**Commands that produce files**:
-- Always include `<output>` tag specifying what gets created
-- Always include `<verification>` tag with checks to perform
+**產生檔案的指令**：
+- 始終包含 `<output>` 標籤指定建立什麼
+- 始終包含 `<verification>` 標籤說明要執行的檢查
 
-**Commands that run tests/builds**:
-- Include `<testing>` tag with specific commands
-- Include pass/fail criteria in `<success_criteria>`
+**執行測試/建置的指令**：
+- 包含 `<testing>` 標籤說明特定指令
+- 在 `<success_criteria>` 中包含通過/失敗標準
 </intelligence_rules>
 </xml_structure>
 
 <arguments_intelligence>
-The skill should intelligently determine whether a slash command needs arguments.
+此技能應智慧判斷斜線指令是否需要參數。
 
 <commands_that_need_arguments>
 
-**User provides specific input:**
-- `/fix-issue [issue-number]` - Needs issue number
-- `/review-pr [pr-number]` - Needs PR number
-- `/optimize [file-path]` - Needs file to optimize
-- `/commit [type]` - Needs commit type (optional)
+**使用者提供特定輸入：**
+- `/fix-issue [issue-number]` - 需要 issue 編號
+- `/review-pr [pr-number]` - 需要 PR 編號
+- `/optimize [file-path]` - 需要優化的檔案
+- `/commit [type]` - 需要提交類型（選用）
 
-**Pattern:** Task operates on user-specified data
+**模式:** 任務操作使用者指定的資料
 
-Include `argument-hint: [description]` in frontmatter and reference `$ARGUMENTS` in the body.
+在 frontmatter 中包含 `argument-hint: [description]` 並在本體中參照 `$ARGUMENTS`。
 </commands_that_need_arguments>
 
 <commands_without_arguments>
 
-**Self-contained procedures:**
-- `/check-todos` - Operates on known file (TO-DOS.md)
-- `/first-principles` - Operates on current conversation
-- `/whats-next` - Analyzes current context
+**自包含程序：**
+- `/check-todos` - 操作已知檔案（TO-DOS.md）
+- `/first-principles` - 操作當前對話
+- `/whats-next` - 分析當前上下文
 
-**Pattern:** Task operates on implicit context (current conversation, known files, project state)
+**模式:** 任務操作隱含上下文（當前對話、已知檔案、專案狀態）
 
-Omit `argument-hint` and don't reference `$ARGUMENTS`.
+省略 `argument-hint` 且不參照 `$ARGUMENTS`。
 </commands_without_arguments>
 
 <incorporating_arguments>
 
-**In `<objective>` tag:**
+**在 `<objective>` 標籤中：**
 ```markdown
 <objective>
-Fix issue #$ARGUMENTS following project conventions.
+按照專案慣例修復 issue #$ARGUMENTS。
 
-This ensures bugs are resolved systematically with proper testing.
+這確保錯誤能系統性地修復並進行適當測試。
 </objective>
 ```
 
-**In `<process>` tag:**
+**在 `<process>` 標籤中：**
 ```markdown
 <process>
-1. Understand issue #$ARGUMENTS from issue tracker
-2. Locate relevant code
-3. Implement fix
-4. Add tests
+1. 從 issue 追蹤器了解 issue #$ARGUMENTS
+2. 定位相關程式碼
+3. 實作修復
+4. 新增測試
 </process>
 ```
 
-**In `<context>` tag:**
+**在 `<context>` 標籤中：**
 ```markdown
 <context>
-Issue details: @ issues/$ARGUMENTS.md
-Related files: ! `grep -r "TODO.*$ARGUMENTS" src/`
+Issue 詳情: @ issues/$ARGUMENTS.md
+相關檔案: ! `grep -r "TODO.*$ARGUMENTS" src/`
 </context>
 ```
-(Note: Remove the space after the exclamation mark in actual usage)
+（注意：實際使用時移除驚嘆號後的空格）
 </incorporating_arguments>
 
 <positional_arguments>
 
-For structured input, use `$1`, `$2`, `$3`:
+對於結構化輸入，使用 `$1`, `$2`, `$3`：
 
 ```markdown
 ---
@@ -230,401 +230,401 @@ argument-hint: <pr-number> <priority> <assignee>
 ---
 
 <objective>
-Review PR #$1 with priority $2 and assign to $3.
+審查 PR #$1，優先級 $2，指派給 $3。
 </objective>
 ```
 
-**Usage:** `/review-pr 456 high alice`
+**使用方式:** `/review-pr 456 high alice`
 </positional_arguments>
 </arguments_intelligence>
 
 <file_structure>
 
-**Project commands**: `.claude/commands/`
-- Shared with team via version control
-- Shows `(project)` in `/help` list
+**專案指令**: `.claude/commands/`
+- 透過版本控制與團隊分享
+- 在 `/help` 列表中顯示 `(project)`
 
-**Personal commands**: `~/.claude/commands/`
-- Available across all your projects
-- Shows `(user)` in `/help` list
+**個人指令**: `~/.claude/commands/`
+- 在你的所有專案中可用
+- 在 `/help` 列表中顯示 `(user)`
 
-**File naming**: `command-name.md` → invoked as `/command-name`
+**檔案命名**: `command-name.md` → 以 `/command-name` 呼叫
 </file_structure>
 
 <yaml_frontmatter>
 
 <field name="description">
-**Required** - Describes what the command does
+**必要** - 描述指令的功能
 
 ```yaml
-description: Analyze this code for performance issues and suggest optimizations
+description: 分析此程式碼的效能問題並建議優化方案
 ```
 
-Shown in the `/help` command list.
+顯示在 `/help` 指令列表中。
 </field>
 
 <field name="allowed-tools">
-**Optional** - Restricts which tools Claude can use
+**選用** - 限制 Claude 可使用的工具
 
 ```yaml
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ```
 
-**Formats**:
-- Array: `allowed-tools: [Read, Edit, Write]`
-- Single tool: `allowed-tools: SequentialThinking`
-- Bash restrictions: `allowed-tools: Bash(git add:*)`
+**格式**：
+- 陣列: `allowed-tools: [Read, Edit, Write]`
+- 單一工具: `allowed-tools: SequentialThinking`
+- Bash 限制: `allowed-tools: Bash(git add:*)`
 
-If omitted: All tools available
+若省略：所有工具皆可用
 </field>
 </yaml_frontmatter>
 
 <arguments>
 <all_arguments_string>
 
-**Command file**: `.claude/commands/fix-issue.md`
+**指令檔案**: `.claude/commands/fix-issue.md`
 ```markdown
 ---
-description: Fix issue following coding standards
+description: 按照程式碼標準修復 issue
 ---
 
-Fix issue #$ARGUMENTS following our coding standards
+按照我們的程式碼標準修復 issue #$ARGUMENTS
 ```
 
-**Usage**: `/fix-issue 123 high-priority`
+**使用方式**: `/fix-issue 123 high-priority`
 
-**Claude receives**: "Fix issue #123 high-priority following our coding standards"
+**Claude 接收**: "按照我們的程式碼標準修復 issue #123 high-priority"
 </all_arguments_string>
 
 <positional_arguments_syntax>
 
-**Command file**: `.claude/commands/review-pr.md`
+**指令檔案**: `.claude/commands/review-pr.md`
 ```markdown
 ---
-description: Review PR with priority and assignee
+description: 以優先級和指派人審查 PR
 ---
 
-Review PR #$1 with priority $2 and assign to $3
+審查 PR #$1，優先級 $2，指派給 $3
 ```
 
-**Usage**: `/review-pr 456 high alice`
+**使用方式**: `/review-pr 456 high alice`
 
-**Claude receives**: "Review PR #456 with priority high and assign to alice"
+**Claude 接收**: "審查 PR #456，優先級 high，指派給 alice"
 
-See [references/arguments.md](references/arguments.md) for advanced patterns.
+參見 [references/arguments.md](references/arguments.md) 了解進階模式。
 </positional_arguments_syntax>
 </arguments>
 
 <dynamic_context>
 
-Execute bash commands before the prompt using the exclamation mark prefix directly before backticks (no space between).
+使用驚嘆號前綴直接放在反引號前（中間無空格）在提示詞之前執行 bash 指令。
 
-**Note:** Examples below show a space after the exclamation mark to prevent execution during skill loading. In actual slash commands, remove the space.
+**注意:** 以下範例在驚嘆號後顯示空格以防止在技能載入時執行。在實際斜線指令中，請移除空格。
 
-Example:
+範例：
 
 ```markdown
 ---
-description: Create a git commit
+description: 建立 git commit
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ---
 
-## Context
+## 上下文
 
-- Current git status: ! `git status`
-- Current git diff: ! `git diff HEAD`
-- Current branch: ! `git branch --show-current`
-- Recent commits: ! `git log --oneline -10`
+- 當前 git 狀態: ! `git status`
+- 當前 git diff: ! `git diff HEAD`
+- 當前分支: ! `git branch --show-current`
+- 最近提交: ! `git log --oneline -10`
 
-## Your task
+## 你的任務
 
-Based on the above changes, create a single git commit.
+根據上述變更，建立單一 git commit。
 ```
 
-The bash commands execute and their output is included in the expanded prompt.
+bash 指令會執行且其輸出會包含在展開的提示詞中。
 </dynamic_context>
 
 <file_references>
 
-Use `@` prefix to reference specific files:
+使用 `@` 前綴參照特定檔案：
 
 ```markdown
 ---
-description: Review implementation
+description: 審查實作
 ---
 
-Review the implementation in @ src/utils/helpers.js
+審查 @ src/utils/helpers.js 中的實作
 ```
-(Note: Remove the space after @ in actual usage)
+（注意：實際使用時移除 @ 後的空格）
 
-Claude can access the referenced file's contents.
+Claude 可以存取被參照檔案的內容。
 </file_references>
 
 <best_practices>
 
-**1. Always use XML structure**
+**1. 始終使用 XML 結構**
 ```yaml
-# All slash commands should have XML-structured bodies
+# 所有斜線指令都應有 XML 結構的本體
 ```
 
-After frontmatter, use XML tags:
-- `<objective>` - What and why (always)
-- `<process>` - How to do it (always)
-- `<success_criteria>` - Definition of done (always)
-- Additional tags as needed (see xml_structure section)
+在 frontmatter 之後，使用 XML 標籤：
+- `<objective>` - 做什麼和為什麼（始終）
+- `<process>` - 如何做（始終）
+- `<success_criteria>` - 完成的定義（始終）
+- 根據需要的額外標籤（參見 xml_structure 章節）
 
-**2. Clear descriptions**
+**2. 清晰的描述**
 ```yaml
-# Good
-description: Analyze this code for performance issues and suggest optimizations
+# 好
+description: 分析此程式碼的效能問題並建議優化方案
 
-# Bad
-description: Optimize stuff
+# 不好
+description: 優化東西
 ```
 
-**3. Use dynamic context for state-dependent tasks**
+**3. 對依賴狀態的任務使用動態上下文**
 ```markdown
-Current git status: ! `git status`
-Files changed: ! `git diff --name-only`
+當前 git 狀態: ! `git status`
+變更的檔案: ! `git diff --name-only`
 ```
 
-**4. Restrict tools when appropriate**
+**4. 適當時限制工具**
 ```yaml
-# For git commands - prevent running arbitrary bash
+# 對於 git 指令 - 防止執行任意 bash
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 
-# For analysis - thinking only
+# 對於分析 - 僅思考
 allowed-tools: SequentialThinking
 ```
 
-**5. Use $ARGUMENTS for flexibility**
+**5. 使用 $ARGUMENTS 增加彈性**
 ```markdown
-Find and fix issue #$ARGUMENTS
+找到並修復 issue #$ARGUMENTS
 ```
 
-**6. Reference relevant files**
+**6. 參照相關檔案**
 ```markdown
-Review @ package.json for dependencies
-Analyze @ src/database/* for schema
+審查 @ package.json 的依賴
+分析 @ src/database/* 的 schema
 ```
-(Note: Remove the space after @ in actual usage)
+（注意：實際使用時移除 @ 後的空格）
 </best_practices>
 
 <common_patterns>
 
-**Simple analysis command**:
+**簡單分析指令**：
 ```markdown
 ---
-description: Review this code for security vulnerabilities
+description: 審查此程式碼的安全漏洞
 ---
 
 <objective>
-Review code for security vulnerabilities and suggest fixes.
+審查程式碼的安全漏洞並建議修復方案。
 </objective>
 
 <process>
-1. Scan code for common vulnerabilities (XSS, SQL injection, etc.)
-2. Identify specific issues with line numbers
-3. Suggest remediation for each issue
+1. 掃描程式碼的常見漏洞（XSS、SQL 注入等）
+2. 識別特定問題及行號
+3. 為每個問題建議補救措施
 </process>
 
 <success_criteria>
-- All major vulnerability types checked
-- Specific issues identified with locations
-- Actionable fixes provided
+- 已檢查所有主要漏洞類型
+- 已識別特定問題及位置
+- 已提供可行的修復方案
 </success_criteria>
 ```
 
-**Git workflow with context**:
+**帶上下文的 Git 工作流程**：
 ```markdown
 ---
-description: Create a git commit
+description: 建立 git commit
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ---
 
 <objective>
-Create a git commit for current changes following repository conventions.
+按照儲存庫慣例為當前變更建立 git commit。
 </objective>
 
 <context>
-- Current status: ! `git status`
-- Changes: ! `git diff HEAD`
-- Recent commits: ! `git log --oneline -5`
+- 當前狀態: ! `git status`
+- 變更: ! `git diff HEAD`
+- 最近提交: ! `git log --oneline -5`
 </context>
 
 <process>
-1. Review staged and unstaged changes
-2. Stage relevant files
-3. Write commit message following recent commit style
-4. Create commit
+1. 審查已暫存和未暫存的變更
+2. 暫存相關檔案
+3. 按照最近提交風格撰寫提交訊息
+4. 建立提交
 </process>
 
 <success_criteria>
-- All relevant changes staged
-- Commit message follows repository conventions
-- Commit created successfully
+- 所有相關變更已暫存
+- 提交訊息遵循儲存庫慣例
+- 提交建立成功
 </success_criteria>
 ```
 
-**Parameterized command**:
+**參數化指令**：
 ```markdown
 ---
-description: Fix issue following coding standards
+description: 按照程式碼標準修復 issue
 argument-hint: [issue-number]
 ---
 
 <objective>
-Fix issue #$ARGUMENTS following project coding standards.
+按照專案程式碼標準修復 issue #$ARGUMENTS。
 
-This ensures bugs are resolved systematically with proper testing.
+這確保錯誤能系統性地修復並進行適當測試。
 </objective>
 
 <process>
-1. Understand the issue described in ticket #$ARGUMENTS
-2. Locate the relevant code in codebase
-3. Implement a solution that addresses root cause
-4. Add appropriate tests
-5. Verify fix resolves the issue
+1. 了解 ticket #$ARGUMENTS 中描述的問題
+2. 在程式碼庫中定位相關程式碼
+3. 實作解決根本原因的方案
+4. 新增適當測試
+5. 驗證修復解決了問題
 </process>
 
 <success_criteria>
-- Issue fully understood and addressed
-- Solution follows coding standards
-- Tests added and passing
-- No regressions introduced
+- 問題已完全理解和解決
+- 方案遵循程式碼標準
+- 測試已新增且通過
+- 未引入回歸
 </success_criteria>
 ```
 
-**File-specific command**:
+**檔案特定指令**：
 ```markdown
 ---
-description: Optimize code performance
+description: 優化程式碼效能
 argument-hint: [file-path]
 ---
 
 <objective>
-Analyze performance of @ $ARGUMENTS and suggest specific optimizations.
+分析 @ $ARGUMENTS 的效能並建議具體優化方案。
 
-This helps improve application performance through targeted improvements.
+這透過針對性改進幫助提升應用程式效能。
 </objective>
 
 <process>
-1. Review code in @ $ARGUMENTS for performance issues
-2. Identify bottlenecks and inefficiencies
-3. Suggest three specific optimizations with rationale
-4. Estimate performance impact of each
+1. 審查 @ $ARGUMENTS 中的程式碼效能問題
+2. 識別瓶頸和低效率之處
+3. 建議三個具體優化方案及其理由
+4. 估計每個優化的效能影響
 </process>
 
 <success_criteria>
-- Performance issues clearly identified
-- Three concrete optimizations suggested
-- Implementation guidance provided
-- Performance impact estimated
+- 效能問題已清楚識別
+- 已建議三個具體優化方案
+- 已提供實作指導
+- 已估計效能影響
 </success_criteria>
 ```
 
-**Usage**: `/optimize src/utils/helpers.js`
+**使用方式**: `/optimize src/utils/helpers.js`
 
-See [references/patterns.md](references/patterns.md) for more examples.
+參見 [references/patterns.md](references/patterns.md) 了解更多範例。
 </common_patterns>
 
 <reference_guides>
 
-**Arguments reference**: [references/arguments.md](references/arguments.md)
-- $ARGUMENTS variable
-- Positional arguments ($1, $2, $3)
-- Parsing strategies
-- Examples from official docs
+**參數參考**: [references/arguments.md](references/arguments.md)
+- $ARGUMENTS 變數
+- 位置參數 ($1, $2, $3)
+- 解析策略
+- 官方文件範例
 
-**Patterns reference**: [references/patterns.md](references/patterns.md)
-- Git workflows
-- Code analysis
-- File operations
-- Security reviews
-- Examples from official docs
+**模式參考**: [references/patterns.md](references/patterns.md)
+- Git 工作流程
+- 程式碼分析
+- 檔案操作
+- 安全審查
+- 官方文件範例
 
-**Tool restrictions**: [references/tool-restrictions.md](references/tool-restrictions.md)
-- Bash command patterns
-- Security best practices
-- When to restrict tools
-- Examples from official docs
+**工具限制**: [references/tool-restrictions.md](references/tool-restrictions.md)
+- Bash 指令模式
+- 安全最佳實踐
+- 何時限制工具
+- 官方文件範例
 </reference_guides>
 
 <generation_protocol>
 
-1. **Analyze the user's request**:
-   - What is the command's purpose?
-   - Does it need user input ($ARGUMENTS)?
-   - Does it produce files or artifacts?
-   - Does it require verification or testing?
-   - Is it simple (single-step) or complex (multi-step)?
+1. **分析使用者的請求**：
+   - 指令的目的是什麼？
+   - 是否需要使用者輸入（$ARGUMENTS）？
+   - 是否產生檔案或成品？
+   - 是否需要驗證或測試？
+   - 是簡單（單步驟）還是複雜（多步驟）？
 
-2. **Create frontmatter**:
+2. **建立 frontmatter**：
    ```yaml
    ---
    name: command-name
-   description: Clear description of what it does
-   argument-hint: [input] # Only if arguments needed
-   allowed-tools: [...] # Only if tool restrictions needed
+   description: 清楚描述功能
+   argument-hint: [input] # 僅在需要參數時
+   allowed-tools: [...] # 僅在需要工具限制時
    ---
    ```
 
-3. **Create XML-structured body**:
+3. **建立 XML 結構本體**：
 
-   **Always include:**
-   - `<objective>` - What and why
-   - `<process>` - How to do it (numbered steps)
-   - `<success_criteria>` - Definition of done
+   **始終包含：**
+   - `<objective>` - 做什麼和為什麼
+   - `<process>` - 如何做（編號步驟）
+   - `<success_criteria>` - 完成的定義
 
-   **Include when relevant:**
-   - `<context>` - Dynamic state (! `commands`) or file references (@ files)
-   - `<verification>` - Checks to perform if creating artifacts
-   - `<testing>` - Test commands if tests are part of workflow
-   - `<output>` - Files created/modified
+   **相關時包含：**
+   - `<context>` - 動態狀態（! `commands`）或檔案參照（@ files）
+   - `<verification>` - 建立成品時要執行的檢查
+   - `<testing>` - 測試是工作流程一部分時的測試指令
+   - `<output>` - 建立/修改的檔案
 
-4. **Integrate $ARGUMENTS properly**:
-   - If user input needed: Add `argument-hint` and use `$ARGUMENTS` in tags
-   - If self-contained: Omit `argument-hint` and `$ARGUMENTS`
+4. **正確整合 $ARGUMENTS**：
+   - 如需使用者輸入：新增 `argument-hint` 並在標籤中使用 `$ARGUMENTS`
+   - 如自包含：省略 `argument-hint` 和 `$ARGUMENTS`
 
-5. **Apply intelligence**:
-   - Simple commands: Keep it concise (objective + process + success criteria)
-   - Complex commands: Add context, verification, testing as needed
-   - Don't over-engineer simple commands
-   - Don't under-specify complex commands
+5. **應用智慧判斷**：
+   - 簡單指令：保持簡潔（objective + process + success criteria）
+   - 複雜指令：根據需要新增 context、verification、testing
+   - 不要過度設計簡單指令
+   - 不要對複雜指令規格不足
 
-6. **Save the file**:
-   - Project: `.claude/commands/command-name.md`
-   - Personal: `~/.claude/commands/command-name.md`
+6. **儲存檔案**：
+   - 專案: `.claude/commands/command-name.md`
+   - 個人: `~/.claude/commands/command-name.md`
 </generation_protocol>
 
 <success_criteria>
-A well-structured slash command meets these criteria:
+良好結構的斜線指令符合這些標準：
 
-**YAML Frontmatter**:
-- `description` field is clear and concise
-- `argument-hint` present if command accepts arguments
-- `allowed-tools` specified if tool restrictions needed
+**YAML Frontmatter**：
+- `description` 欄位清晰簡潔
+- 如指令接受參數則有 `argument-hint`
+- 如需工具限制則指定 `allowed-tools`
 
-**XML Structure**:
-- All three required tags present: `<objective>`, `<process>`, `<success_criteria>`
-- Conditional tags used appropriately based on complexity
-- No raw markdown headings in body
-- All XML tags properly closed
+**XML 結構**：
+- 三個必要標籤都存在：`<objective>`, `<process>`, `<success_criteria>`
+- 條件標籤根據複雜度適當使用
+- 本體中無原始 markdown 標題
+- 所有 XML 標籤正確關閉
 
-**Arguments Handling**:
-- `$ARGUMENTS` used when command operates on user-specified data
-- Positional arguments (`$1`, `$2`, etc.) used when structured input needed
-- No `$ARGUMENTS` reference for self-contained commands
+**參數處理**：
+- 當指令操作使用者指定資料時使用 `$ARGUMENTS`
+- 需要結構化輸入時使用位置參數（`$1`, `$2` 等）
+- 自包含指令不參照 `$ARGUMENTS`
 
-**Functionality**:
-- Command expands correctly when invoked
-- Dynamic context loads properly (bash commands, file references)
-- Tool restrictions prevent unauthorized operations
-- Command accomplishes intended purpose reliably
+**功能**：
+- 呼叫時指令正確展開
+- 動態上下文正確載入（bash 指令、檔案參照）
+- 工具限制防止未授權操作
+- 指令可靠地完成預期目的
 
-**Quality**:
-- Clear, actionable instructions in `<process>` tag
-- Measurable completion criteria in `<success_criteria>`
-- Appropriate level of detail (not over-engineered for simple tasks)
-- Examples provided when beneficial
+**品質**：
+- `<process>` 標籤中有清晰、可行的指示
+- `<success_criteria>` 中有可衡量的完成標準
+- 適當的細節程度（簡單任務不過度設計）
+- 有益時提供範例
 </success_criteria>

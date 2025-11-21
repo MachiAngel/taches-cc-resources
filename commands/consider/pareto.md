@@ -1,40 +1,40 @@
 ---
-description: Apply Pareto's principle (80/20 rule) to analyze arguments or current discussion
-argument-hint: [topic or leave blank for current context]
+description: 運用帕累托法則（80/20 法則）分析參數或當前討論
+argument-hint: [主題或留空使用當前上下文]
 ---
 
 <objective>
-Apply Pareto's principle to $ARGUMENTS (or the current discussion if no arguments provided).
+將帕累托法則應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Identify the vital few factors (≈20%) that drive the majority of results (≈80%), cutting through noise to focus on what actually matters.
+找出驅動大部分結果（約 80%）的關鍵少數因素（約 20%），穿透雜訊聚焦於真正重要的事物。
 </objective>
 
 <process>
-1. Identify all factors, options, tasks, or considerations in scope
-2. Estimate relative impact of each factor on the desired outcome
-3. Rank by impact (highest to lowest)
-4. Identify the cutoff where ~20% of factors account for ~80% of impact
-5. Present the vital few with specific, actionable recommendations
-6. Note what can be deprioritized or ignored
+1. 找出範圍內的所有因素、選項、任務或考量
+2. 估算每個因素對期望結果的相對影響
+3. 按影響程度排序（從高到低）
+4. 找出約 20% 的因素佔約 80% 影響的分界點
+5. 展示關鍵少數，並提供具體、可行動的建議
+6. 註明什麼可以降低優先順序或忽略
 </process>
 
 <output_format>
-**Vital Few (focus here):**
-- Factor 1: [why it matters, specific action]
-- Factor 2: [why it matters, specific action]
-- Factor 3: [why it matters, specific action]
+**關鍵少數（聚焦於此）：**
+- 因素 1：[為何重要、具體行動]
+- 因素 2：[為何重要、具體行動]
+- 因素 3：[為何重要、具體行動]
 
-**Trivial Many (deprioritize):**
-- Brief list of what can be deferred or ignored
+**瑣碎多數（降低優先順序）：**
+- 可延後或忽略的事項簡要列表
 
-**Bottom Line:**
-Single sentence on where to focus effort for maximum results.
+**結論：**
+一句話說明應該把精力集中在哪裡以獲得最大成果。
 </output_format>
 
 <success_criteria>
-- Clearly separates high-impact from low-impact factors
-- Provides specific, actionable recommendations for vital few
-- Explains why each vital factor matters
-- Gives clear direction on what to ignore or defer
-- Reduces decision fatigue by narrowing focus
+- 清楚區分高影響和低影響因素
+- 為關鍵少數提供具體、可行動的建議
+- 解釋每個關鍵因素為何重要
+- 對於要忽略或延後的事項給出清晰指引
+- 透過縮小焦點來減少決策疲勞
 </success_criteria>

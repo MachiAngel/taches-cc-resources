@@ -1,7 +1,7 @@
 ---
-description: Create a new slash command following best practices and patterns
-argument-hint: [command description or requirements]
+description: 遵循最佳實務和模式建立新的斜線命令
+argument-hint: [命令描述或需求]
 allowed-tools: Skill(create-slash-commands)
 ---
 
-Invoke the create-slash-commands skill for: $ARGUMENTS
+為以下內容呼叫 create-slash-commands 技能：$ARGUMENTS
