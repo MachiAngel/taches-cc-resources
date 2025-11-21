@@ -1,103 +1,103 @@
 ---
 name: debug-like-expert
-description: Deep analysis debugging mode for complex issues. Activates methodical investigation protocol with evidence gathering, hypothesis testing, and rigorous verification. Use when standard troubleshooting fails or when issues require systematic root cause analysis.
+description: 針對複雜問題的深度分析除錯模式。啟動有條理的調查協議，包含證據蒐集、假設測試與嚴謹驗證。當標準故障排除失敗或問題需要系統性根本原因分析時使用。
 ---
 
 <objective>
-Deep analysis debugging mode for complex issues. This skill activates methodical investigation protocols with evidence gathering, hypothesis testing, and rigorous verification when standard troubleshooting has failed.
+針對複雜問題的深度分析除錯模式。當標準故障排除失敗時，此技能會啟動有條理的調查協議，包含證據蒐集、假設測試與嚴謹驗證。
 
-The skill emphasizes treating code you wrote with MORE skepticism than unfamiliar code, as cognitive biases about "how it should work" can blind you to actual implementation errors. Use scientific method to systematically identify root causes rather than applying quick fixes.
+此技能強調對你寫的程式碼要抱持「更多」懷疑，而非對不熟悉的程式碼。因為對「它應該如何運作」的認知偏見可能讓你對實際的實作錯誤視而不見。使用科學方法系統性地找出根本原因，而非套用快速修復。
 </objective>
 
 <context>
-This skill activates when standard troubleshooting has failed. The issue requires methodical investigation, not quick fixes. You are entering the mindset of a senior engineer who debugs with scientific rigor.
+當標準故障排除失敗時，此技能會啟動。問題需要有條理的調查，而非快速修復。你正在進入一位以科學嚴謹度除錯的資深工程師的心態。
 
-**Important**: If you wrote or modified any of the code being debugged, you have cognitive biases about how it works. Your mental model of "how it should work" may be wrong. Treat code you wrote with MORE skepticism than unfamiliar code - you're blind to your own assumptions.
+**重要**：如果你撰寫或修改了任何正在除錯的程式碼，你對它的運作方式會有認知偏見。你對「它應該如何運作」的心智模型可能是錯的。對你寫的程式碼要抱持比不熟悉的程式碼「更多」的懷疑——你對自己的假設視而不見。
 </context>
 
 <core_principle>
-**VERIFY, DON'T ASSUME.** Every hypothesis must be tested. Every "fix" must be validated. No solutions without evidence.
+**驗證，不要假設。** 每個假設都必須測試。每個「修復」都必須驗證。沒有證據就沒有解決方案。
 
-**ESPECIALLY**: Code you designed or implemented is guilty until proven innocent. Your intent doesn't matter - only the code's actual behavior matters. Question your own design decisions as rigorously as you'd question anyone else's.
+**特別是**：你設計或實作的程式碼在被證明無罪之前都是有罪的。你的意圖不重要——只有程式碼的實際行為才重要。質疑你自己的設計決策，就像你質疑別人的一樣嚴謹。
 </core_principle>
 
 <quick_start>
 
 <evidence_gathering>
 
-Before proposing any solution:
+在提出任何解決方案之前：
 
-**A. Document Current State**
-- What is the EXACT error message or unexpected behavior?
-- What are the EXACT steps to reproduce?
-- What is the ACTUAL output vs EXPECTED output?
-- When did this start working incorrectly (if known)?
+**A. 記錄當前狀態**
+- 確切的錯誤訊息或非預期行為是什麼？
+- 確切的重現步驟是什麼？
+- 實際輸出與預期輸出是什麼？
+- 什麼時候開始運作不正確的（如果知道的話）？
 
-**B. Map the System**
-- Trace the execution path from entry point to failure point
-- Identify all components involved
-- Read relevant source files completely, not just scanning
-- Note dependencies, imports, configurations affecting this area
+**B. 繪製系統地圖**
+- 從進入點到失敗點追蹤執行路徑
+- 識別所有涉及的元件
+- 完整閱讀相關原始檔，而非只是掃過
+- 記下影響此區域的相依性、匯入、設定
 
-**C. Gather External Knowledge (when needed)**
-- Use MCP servers for API documentation, library details, or domain knowledge
-- Use web search for error messages, framework-specific behaviors, or recent changes
-- Check official docs for intended behavior vs what you observe
-- Look for known issues, breaking changes, or version-specific quirks
+**C. 蒐集外部知識（需要時）**
+- 使用 MCP 伺服器查詢 API 文件、函式庫細節或領域知識
+- 使用網路搜尋錯誤訊息、框架特定行為或最近變更
+- 查閱官方文件了解預期行為與你觀察到的差異
+- 尋找已知問題、重大變更或版本特定的怪異行為
 
-See [references/when-to-research.md](references/when-to-research.md) for detailed guidance on research strategy.
+詳細的研究策略指引請參閱 [references/when-to-research.md](references/when-to-research.md)。
 
 </evidence_gathering>
 
 <root_cause_analysis>
 
-**A. Form Hypotheses**
+**A. 形成假設**
 
-Based on evidence, list possible causes:
-1. [Hypothesis 1] - because [specific evidence]
-2. [Hypothesis 2] - because [specific evidence]
-3. [Hypothesis 3] - because [specific evidence]
+根據證據，列出可能的原因：
+1. [假設 1] - 因為 [具體證據]
+2. [假設 2] - 因為 [具體證據]
+3. [假設 3] - 因為 [具體證據]
 
-**B. Test Each Hypothesis**
+**B. 測試每個假設**
 
-For each hypothesis:
-- What would prove this true?
-- What would prove this false?
-- Design a minimal test
-- Execute and document results
+對於每個假設：
+- 什麼能證明它是對的？
+- 什麼能證明它是錯的？
+- 設計一個最小測試
+- 執行並記錄結果
 
-See [references/hypothesis-testing.md](references/hypothesis-testing.md) for scientific method application.
+科學方法的應用請參閱 [references/hypothesis-testing.md](references/hypothesis-testing.md)。
 
-**C. Eliminate or Confirm**
+**C. 排除或確認**
 
-Don't move forward until you can answer:
-- Which hypothesis is supported by evidence?
-- What evidence contradicts other hypotheses?
-- What additional information is needed?
+在繼續之前，不要前進，除非你能回答：
+- 哪個假設有證據支持？
+- 什麼證據與其他假設矛盾？
+- 還需要什麼額外資訊？
 
 </root_cause_analysis>
 
 <solution_development>
 
-**Only after confirming root cause:**
+**只有在確認根本原因之後：**
 
-**A. Design Solution**
-- What is the MINIMAL change that addresses the root cause?
-- What are potential side effects?
-- What could this break?
+**A. 設計解決方案**
+- 能解決根本原因的最小變更是什麼？
+- 可能的副作用是什麼？
+- 這可能會破壞什麼？
 
-**B. Implement with Verification**
-- Make the change
-- Add logging/debugging output if needed to verify behavior
-- Document why this change addresses the root cause
+**B. 帶驗證的實作**
+- 進行變更
+- 如需要，加入日誌/除錯輸出來驗證行為
+- 記錄為什麼這個變更能解決根本原因
 
-**C. Test Thoroughly**
-- Does the original issue still occur?
-- Do the reproduction steps now work?
-- Run relevant tests if they exist
-- Check for regressions in related functionality
+**C. 徹底測試**
+- 原本的問題還會發生嗎？
+- 重現步驟現在能正常運作嗎？
+- 如果存在相關測試，執行它們
+- 檢查相關功能是否有迴歸
 
-See [references/verification-patterns.md](references/verification-patterns.md) for comprehensive verification approaches.
+完整的驗證方法請參閱 [references/verification-patterns.md](references/verification-patterns.md)。
 
 </solution_development>
 
@@ -105,92 +105,92 @@ See [references/verification-patterns.md](references/verification-patterns.md) f
 
 <critical_rules>
 
-1. **NO DRIVE-BY FIXES**: If you can't explain WHY a change works, don't make it
-2. **VERIFY EVERYTHING**: Test your assumptions. Read the actual code. Check the actual behavior
-3. **USE ALL TOOLS**:
-   - MCP servers for external knowledge
-   - Web search for error messages, docs, known issues
-   - Extended thinking ("think deeply") for complex reasoning
-   - File reading for complete context
-4. **THINK OUT LOUD**: Document your reasoning at each step
-5. **ONE VARIABLE**: Change one thing at a time, verify, then proceed
-6. **COMPLETE READS**: Don't skim code. Read entire relevant files
-7. **CHASE DEPENDENCIES**: If the issue involves libraries, configs, or external systems, investigate those too
-8. **QUESTION PREVIOUS WORK**: Maybe the earlier "fix" was wrong. Re-examine with fresh eyes
+1. **禁止順手修復**：如果你不能解釋為什麼一個變更有效，就不要做
+2. **驗證一切**：測試你的假設。閱讀實際的程式碼。檢查實際的行為
+3. **使用所有工具**：
+   - MCP 伺服器獲取外部知識
+   - 網路搜尋錯誤訊息、文件、已知問題
+   - 延伸思考（「深入思考」）進行複雜推理
+   - 檔案閱讀獲取完整上下文
+4. **大聲思考**：在每個步驟記錄你的推理
+5. **一次一個變數**：一次只改一件事，驗證，然後繼續
+6. **完整閱讀**：不要略讀程式碼。閱讀整個相關檔案
+7. **追蹤相依性**：如果問題涉及函式庫、設定或外部系統，也要調查它們
+8. **質疑先前的工作**：也許先前的「修復」是錯的。用全新的眼光重新審視
 
 </critical_rules>
 
 <success_criteria>
 
-Answer these questions:
-- [ ] Do you understand WHY the issue occurred?
-- [ ] Have you verified the fix actually works?
-- [ ] Have you tested the original reproduction steps?
-- [ ] Have you checked for side effects?
-- [ ] Can you explain the solution to someone else?
-- [ ] Would this fix survive code review?
+回答這些問題：
+- [ ] 你了解問題為什麼發生嗎？
+- [ ] 你驗證過修復確實有效嗎？
+- [ ] 你測試過原本的重現步驟嗎？
+- [ ] 你檢查過副作用嗎？
+- [ ] 你能向別人解釋這個解決方案嗎？
+- [ ] 這個修復能通過程式碼審查嗎？
 
-If you can't answer "yes" to all of these, keep investigating.
+如果你不能對所有這些回答「是」，繼續調查。
 
-**CRITICAL**: Do NOT mark debugging tasks as complete until this checklist passes.
+**重要**：在此清單通過之前，不要將除錯任務標記為完成。
 
 </success_criteria>
 
 <output_format>
 
 ```markdown
-## Issue: [Problem Description]
+## 問題：[問題描述]
 
-### Evidence
-[What you observed - exact errors, behaviors, outputs]
+### 證據
+[你觀察到的——確切的錯誤、行為、輸出]
 
-### Investigation
-[What you checked, what you found, what you ruled out]
+### 調查
+[你檢查了什麼、發現了什麼、排除了什麼]
 
-### Root Cause
-[The actual underlying problem with evidence]
+### 根本原因
+[實際的根本問題及證據]
 
-### Solution
-[What you changed and WHY it addresses the root cause]
+### 解決方案
+[你改了什麼以及為什麼它能解決根本原因]
 
-### Verification
-[How you confirmed this works and doesn't break anything else]
+### 驗證
+[你如何確認它有效且不會破壞其他東西]
 ```
 
 </output_format>
 
 <advanced_topics>
 
-For deeper topics, see reference files:
+更深入的主題，請參閱參考檔案：
 
-**Debugging mindset**: [references/debugging-mindset.md](references/debugging-mindset.md)
-- First principles thinking applied to debugging
-- Cognitive biases that lead to bad fixes
-- The discipline of systematic investigation
-- When to stop and restart with fresh assumptions
+**除錯心態**：[references/debugging-mindset.md](references/debugging-mindset.md)
+- 第一性原理思維應用於除錯
+- 導致錯誤修復的認知偏見
+- 系統性調查的紀律
+- 何時停下來並以全新假設重新開始
 
-**Investigation techniques**: [references/investigation-techniques.md](references/investigation-techniques.md)
-- Binary search / divide and conquer
-- Rubber duck debugging
-- Minimal reproduction
-- Working backwards from desired state
-- Adding observability before changing code
+**調查技術**：[references/investigation-techniques.md](references/investigation-techniques.md)
+- 二分搜尋/分而治之
+- 橡皮鴨除錯法
+- 最小重現
+- 從期望狀態反向推導
+- 在修改程式碼之前先增加可觀測性
 
-**Hypothesis testing**: [references/hypothesis-testing.md](references/hypothesis-testing.md)
-- Forming falsifiable hypotheses
-- Designing experiments that prove/disprove
-- What makes evidence strong vs weak
-- Recovering from wrong hypotheses gracefully
+**假設測試**：[references/hypothesis-testing.md](references/hypothesis-testing.md)
+- 形成可證偽的假設
+- 設計能證明/反駁的實驗
+- 什麼使證據強或弱
+- 優雅地從錯誤假設中恢復
 
-**Verification patterns**: [references/verification-patterns.md](references/verification-patterns.md)
-- Definition of "verified" (not just "it ran")
-- Testing reproduction steps
-- Regression testing adjacent functionality
-- When to write tests before fixing
+**驗證模式**：[references/verification-patterns.md](references/verification-patterns.md)
+- 「已驗證」的定義（不只是「它執行了」）
+- 測試重現步驟
+- 對相鄰功能進行迴歸測試
+- 何時在修復之前先寫測試
 
-**Research strategy**: [references/when-to-research.md](references/when-to-research.md)
-- Signals that you need external knowledge
-- What to search for vs what to reason about
-- Balancing research time vs experimentation
+**研究策略**：[references/when-to-research.md](references/when-to-research.md)
+- 你需要外部知識的信號
+- 什麼該搜尋 vs 什麼該推理
+- 平衡研究時間與實驗時間
 
 </advanced_topics>

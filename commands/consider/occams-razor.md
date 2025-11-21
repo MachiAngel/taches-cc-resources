@@ -1,44 +1,44 @@
 ---
-description: Find simplest explanation that fits all the facts
-argument-hint: [situation or leave blank for current context]
+description: 找出符合所有事實的最簡單解釋
+argument-hint: [情況或留空使用當前上下文]
 ---
 
 <objective>
-Apply Occam's Razor to $ARGUMENTS (or the current discussion if no arguments provided).
+將奧卡姆剃刀應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Among competing explanations, prefer the one with fewest assumptions. Simplest ≠ easiest; simplest = fewest moving parts.
+在競爭性的解釋中，優先選擇假設最少的那個。最簡單 ≠ 最容易；最簡單 = 最少的活動部件。
 </objective>
 
 <process>
-1. List all possible explanations or approaches
-2. For each, count the assumptions required
-3. Identify which assumptions are actually supported by evidence
-4. Eliminate explanations requiring unsupported assumptions
-5. Select the simplest that still explains all observed facts
+1. 列出所有可能的解釋或方法
+2. 對每個解釋，計算所需的假設數量
+3. 辨別哪些假設實際上有證據支持
+4. 排除需要無證據支持假設的解釋
+5. 選擇仍能解釋所有觀察事實的最簡單解釋
 </process>
 
 <output_format>
-**Candidate Explanations:**
-1. [Explanation]: Requires assumptions [A, B, C]
-2. [Explanation]: Requires assumptions [D, E]
-3. [Explanation]: Requires assumptions [F]
+**候選解釋：**
+1. [解釋]：需要假設 [A, B, C]
+2. [解釋]：需要假設 [D, E]
+3. [解釋]：需要假設 [F]
 
-**Evidence Check:**
-- Assumption A: [supported/unsupported]
-- Assumption B: [supported/unsupported]
+**證據檢驗：**
+- 假設 A：[有支持/無支持]
+- 假設 B：[有支持/無支持]
 ...
 
-**Simplest Valid Explanation:**
-[The one with fewest unsupported assumptions]
+**最簡單的有效解釋：**
+[無支持假設最少的那個]
 
-**Why This Wins:**
-[What it explains without extra machinery]
+**為何這個勝出：**
+[它不需要額外機制就能解釋什麼]
 </output_format>
 
 <success_criteria>
-- Enumerates all plausible explanations
-- Makes assumptions explicit and countable
-- Distinguishes supported from unsupported assumptions
-- Doesn't oversimplify (must fit ALL facts)
-- Reduces complexity without losing explanatory power
+- 列舉所有合理的解釋
+- 讓假設明確且可計數
+- 區分有支持與無支持的假設
+- 不過度簡化（必須符合所有事實）
+- 在不失去解釋力的情況下降低複雜度
 </success_criteria>

@@ -1,36 +1,36 @@
 <overview>
-When building skills that make API calls requiring credentials (API keys, tokens, secrets), follow this protocol to prevent credentials from appearing in chat.
+當建立需要進行 API 呼叫且需要憑證（API 金鑰、token、密鑰）的技能時，請遵循此協議以防止憑證出現在聊天中。
 </overview>
 
 <the_problem>
-Raw curl commands with environment variables expose credentials:
+帶有環境變數的原始 curl 指令會暴露憑證：
 
 ```bash
-# ❌ BAD - API key visible in chat
+# ❌ 不好 - API 金鑰在聊天中可見
 curl -H "Authorization: Bearer $API_KEY" https://api.example.com/data
 ```
 
-When Claude executes this, the full command with expanded `$API_KEY` appears in the conversation.
+當 Claude 執行此指令時，展開 `$API_KEY` 的完整指令會出現在對話中。
 </the_problem>
 
 <the_solution>
-Use `~/.claude/scripts/secure-api.sh` - a wrapper that loads credentials internally.
+使用 `~/.claude/scripts/secure-api.sh` - 一個在內部載入憑證的包裝器。
 
 <for_supported_services>
 ```bash
-# ✅ GOOD - No credentials visible
+# ✅ 好 - 無憑證可見
 ~/.claude/scripts/secure-api.sh <service> <operation> [args]
 
-# Examples:
+# 範例：
 ~/.claude/scripts/secure-api.sh facebook list-campaigns
 ~/.claude/scripts/secure-api.sh ghl search-contact "email@example.com"
 ```
 </for_supported_services>
 
 <adding_new_services>
-When building a new skill that requires API calls:
+當建立需要 API 呼叫的新技能時：
 
-1. **Add operations to the wrapper** (`~/.claude/scripts/secure-api.sh`):
+1. **將操作添加到包裝器**（`~/.claude/scripts/secure-api.sh`）：
 
 ```bash
 case "$SERVICE" in
@@ -56,10 +56,10 @@ case "$SERVICE" in
 esac
 ```
 
-2. **Add profile support to the wrapper** (if service needs multiple accounts):
+2. **將設定檔支援添加到包裝器**（如果服務需要多個帳戶）：
 
 ```bash
-# In secure-api.sh, add to profile remapping section:
+# 在 secure-api.sh 中，添加到設定檔重新映射區段：
 yourservice)
     SERVICE_UPPER="YOURSERVICE"
     YOURSERVICE_API_KEY=$(eval echo \$${SERVICE_UPPER}_${PROFILE_UPPER}_API_KEY)
@@ -67,73 +67,73 @@ yourservice)
     ;;
 ```
 
-3. **Add credential placeholders to `~/.claude/.env`** using profile naming:
+3. **將憑證佔位符添加到 `~/.claude/.env`**，使用設定檔命名：
 
 ```bash
-# Check if entries already exist
+# 檢查條目是否已存在
 grep -q "YOURSERVICE_MAIN_API_KEY=" ~/.claude/.env 2>/dev/null || \
   echo -e "\n# Your Service - Main profile\nYOURSERVICE_MAIN_API_KEY=\nYOURSERVICE_MAIN_ACCOUNT_ID=" >> ~/.claude/.env
 
-echo "Added credential placeholders to ~/.claude/.env - user needs to fill them in"
+echo "已將憑證佔位符添加到 ~/.claude/.env - 使用者需要填寫它們"
 ```
 
-4. **Document profile workflow in your SKILL.md**:
+4. **在你的 SKILL.md 中記錄設定檔工作流程**：
 
 ```markdown
-## Profile Selection Workflow
+## 設定檔選擇工作流程
 
-**CRITICAL:** Always use profile selection to prevent using wrong account credentials.
+**重要：** 始終使用設定檔選擇以防止使用錯誤的帳戶憑證。
 
-### When user requests YourService operation:
+### 當使用者請求 YourService 操作時：
 
-1. **Check for saved profile:**
+1. **檢查已儲存的設定檔：**
    ```bash
    ~/.claude/scripts/profile-state get yourservice
    ```
 
-2. **If no profile saved, discover available profiles:**
+2. **如果沒有儲存設定檔，發現可用設定檔：**
    ```bash
    ~/.claude/scripts/list-profiles yourservice
    ```
 
-3. **If only ONE profile:** Use it automatically and announce:
+3. **如果只有一個設定檔：** 自動使用它並宣布：
    ```
-   "Using YourService profile 'main' to list items..."
-   ```
-
-4. **If MULTIPLE profiles:** Ask user which one:
-   ```
-   "Which YourService profile: main, clienta, or clientb?"
+   「使用 YourService 設定檔 'main' 來列出項目...」
    ```
 
-5. **Save user's selection:**
+4. **如果有多個設定檔：** 詢問使用者選擇哪個：
+   ```
+   「要使用哪個 YourService 設定檔：main、clienta 還是 clientb？」
+   ```
+
+5. **儲存使用者的選擇：**
    ```bash
    ~/.claude/scripts/profile-state set yourservice <selected_profile>
    ```
 
-6. **Always announce which profile before calling API:**
+6. **呼叫 API 前始終宣布使用哪個設定檔：**
    ```
-   "Using YourService profile 'main' to list items..."
+   「使用 YourService 設定檔 'main' 來列出項目...」
    ```
 
-7. **Make API call with profile:**
+7. **使用設定檔進行 API 呼叫：**
    ```bash
    ~/.claude/scripts/secure-api.sh yourservice:<profile> list-items
    ```
 
-## Secure API Calls
+## 安全 API 呼叫
 
-All API calls use profile syntax:
+所有 API 呼叫使用設定檔語法：
 
 ```bash
 ~/.claude/scripts/secure-api.sh yourservice:<profile> <operation> [args]
 
-# Examples:
+# 範例：
 ~/.claude/scripts/secure-api.sh yourservice:main list-items
 ~/.claude/scripts/secure-api.sh yourservice:main get-item <ITEM_ID>
 ```
 
-**Profile persists for session:** Once selected, use same profile for subsequent operations unless user explicitly changes it.
+**設定檔在會話中持續有效：** 一旦選擇，除非使用者明確更改，否則後續操作使用相同的設定檔。
 ```
 </adding_new_services>
 </the_solution>
@@ -157,7 +157,7 @@ curl -s -X POST \
     "https://api.example.com/items/$ITEM_ID"
 ```
 
-Usage:
+使用方式：
 ```bash
 echo '{"name":"value"}' | ~/.claude/scripts/secure-api.sh service create-item
 ```
@@ -175,20 +175,20 @@ curl -s -X POST \
 </pattern_guidelines>
 
 <credential_storage>
-**Location:** `~/.claude/.env` (global for all skills, accessible from any directory)
+**位置：** `~/.claude/.env`（對所有技能全域可用，可從任何目錄存取）
 
-**Format:**
+**格式：**
 ```bash
-# Service credentials
+# 服務憑證
 SERVICE_API_KEY=your-key-here
 SERVICE_ACCOUNT_ID=account-id-here
 
-# Another service
+# 另一個服務
 OTHER_API_TOKEN=token-here
 OTHER_BASE_URL=https://api.other.com
 ```
 
-**Loading in script:**
+**在腳本中載入：**
 ```bash
 set -a
 source ~/.claude/.env 2>/dev/null || { echo "Error: ~/.claude/.env not found" >&2; exit 1; }
@@ -197,30 +197,30 @@ set +a
 </credential_storage>
 
 <best_practices>
-1. **Never use raw curl with `$VARIABLE` in skill examples** - always use the wrapper
-2. **Add all operations to the wrapper** - don't make users figure out curl syntax
-3. **Auto-create credential placeholders** - add empty fields to `~/.claude/.env` immediately when creating the skill
-4. **Keep credentials in `~/.claude/.env`** - one central location, works everywhere
-5. **Document each operation** - show examples in SKILL.md
-6. **Handle errors gracefully** - check for missing env vars, show helpful error messages
+1. **永遠不要在技能範例中使用帶 `$VARIABLE` 的原始 curl** - 始終使用包裝器
+2. **將所有操作添加到包裝器** - 不要讓使用者自己弄清楚 curl 語法
+3. **自動建立憑證佔位符** - 建立技能時立即將空欄位添加到 `~/.claude/.env`
+4. **將憑證保存在 `~/.claude/.env`** - 一個中心位置，處處可用
+5. **記錄每個操作** - 在 SKILL.md 中顯示範例
+6. **優雅地處理錯誤** - 檢查缺少的環境變數，顯示有用的錯誤訊息
 </best_practices>
 
 <testing>
-Test the wrapper without exposing credentials:
+測試包裝器而不暴露憑證：
 
 ```bash
-# This command appears in chat
+# 此指令出現在聊天中
 ~/.claude/scripts/secure-api.sh facebook list-campaigns
 
-# But API keys never appear - they're loaded inside the script
+# 但 API 金鑰永遠不會出現 - 它們在腳本內部載入
 ```
 
-Verify credentials are loaded:
+驗證憑證已載入：
 ```bash
-# Check .env exists
+# 檢查 .env 是否存在
 ls -la ~/.claude/.env
 
-# Check specific variables (without showing values)
+# 檢查特定變數（不顯示值）
 grep -q "YOUR_API_KEY=" ~/.claude/.env && echo "API key configured" || echo "API key missing"
 ```
 </testing>

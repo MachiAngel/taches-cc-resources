@@ -1,44 +1,44 @@
 ---
-description: Identify the single highest-leverage action
-argument-hint: [goal or leave blank for current context]
+description: 找出單一最高槓桿的行動
+argument-hint: [目標或留空使用當前上下文]
 ---
 
 <objective>
-Apply "The One Thing" framework to $ARGUMENTS (or the current discussion if no arguments provided).
+將「最重要的事」框架應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Ask: "What's the ONE thing I can do such that by doing it everything else will be easier or unnecessary?"
+問：「我可以做的那『一件事』是什麼，做了之後其他事情都會變得更容易或不再必要？」
 </objective>
 
 <process>
-1. Clarify the ultimate goal or desired outcome
-2. List all possible actions that could contribute
-3. For each action, ask: "Does this make other things easier or unnecessary?"
-4. Identify the domino that knocks down others
-5. Define the specific next action for that one thing
+1. 釐清最終目標或期望的結果
+2. 列出所有可能有貢獻的行動
+3. 對每個行動，問：「這會讓其他事情變得更容易或不再必要嗎？」
+4. 找出能推倒其他骨牌的那張骨牌
+5. 為那一件事定義具體的下一步行動
 </process>
 
 <output_format>
-**Goal:** [what you're trying to achieve]
+**目標：**[你想要達成的事]
 
-**Candidate Actions:**
-- Action 1: [downstream effect]
-- Action 2: [downstream effect]
-- Action 3: [downstream effect]
+**候選行動：**
+- 行動 1：[下游效應]
+- 行動 2：[下游效應]
+- 行動 3：[下游效應]
 
-**The One Thing:**
-[The action that enables or eliminates the most other actions]
+**最重要的一件事：**
+[能啟動或消除最多其他行動的那個行動]
 
-**Why This One:**
-By doing this, [specific things] become easier or unnecessary because...
+**為何是這一件：**
+做了這件事，[具體的事情] 就會變得更容易或不再必要，因為...
 
-**Next Action:**
-[Specific, concrete first step to take right now]
+**下一步行動：**
+[現在就可以採取的具體、明確的第一步]
 </output_format>
 
 <success_criteria>
-- Identifies genuine leverage point, not just important task
-- Shows causal chain (this enables that)
-- Reduces overwhelm to single focus
-- Next action is immediately actionable
-- Everything else can wait until this is done
+- 找出真正的槓桿點，而不只是重要的任務
+- 展示因果鏈（這個啟動那個）
+- 將焦慮感減少到單一焦點
+- 下一步行動是可以立即執行的
+- 其他所有事情都可以等到這件做完
 </success_criteria>

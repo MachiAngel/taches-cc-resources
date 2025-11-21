@@ -1,47 +1,47 @@
 ---
-description: Analyze what you give up by choosing this option
-argument-hint: [choice or leave blank for current context]
+description: 分析選擇此選項時你放棄了什麼
+argument-hint: [選擇或留空使用當前上下文]
 ---
 
 <objective>
-Apply opportunity cost analysis to $ARGUMENTS (or the current discussion if no arguments provided).
+將機會成本分析應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Every yes is a no to something else. What's the true cost of this choice?
+每一個「是」都是對其他事情說「否」。這個選擇的真正代價是什麼？
 </objective>
 
 <process>
-1. State the choice being considered
-2. List what resources it consumes (time, money, energy, attention)
-3. Identify the best alternative use of those same resources
-4. Compare value of chosen option vs. best alternative
-5. Determine if the tradeoff is worth it
+1. 陳述正在考慮的選擇
+2. 列出它消耗的資源（時間、金錢、精力、注意力）
+3. 找出這些相同資源的最佳替代用途
+4. 比較所選選項與最佳替代方案的價值
+5. 判斷這個取捨是否值得
 </process>
 
 <output_format>
-**Choice:** [what you're considering doing]
+**選擇：**[你正在考慮做的事]
 
-**Resources Required:**
-- Time: [hours/days/weeks]
-- Money: [amount]
-- Energy/Attention: [cognitive load]
-- Other: [relationships, reputation, etc.]
+**所需資源：**
+- 時間：[小時/天/週]
+- 金錢：[金額]
+- 精力/注意力：[認知負擔]
+- 其他：[關係、聲譽等]
 
-**Best Alternative Uses:**
-- With that time, could instead: [alternative + value]
-- With that money, could instead: [alternative + value]
-- With that energy, could instead: [alternative + value]
+**最佳替代用途：**
+- 用那些時間，可以改做：[替代方案 + 價值]
+- 用那些金錢，可以改做：[替代方案 + 價值]
+- 用那些精力，可以改做：[替代方案 + 價值]
 
-**True Cost:**
-Choosing this means NOT doing [best alternative], which would have provided [value].
+**真正的代價：**
+選擇這個意味著不做 [最佳替代方案]，而那本可以提供 [價值]。
 
-**Verdict:**
-[Is the chosen option worth more than the best alternative?]
+**結論：**
+[所選選項是否比最佳替代方案更有價值？]
 </output_format>
 
 <success_criteria>
-- Makes hidden costs explicit
-- Compares to best alternative, not just any alternative
-- Accounts for all resource types (not just money)
-- Reveals when "affordable" things are actually expensive
-- Enables genuine comparison of value
+- 讓隱藏的成本顯現出來
+- 與最佳替代方案比較，而不只是任何替代方案
+- 考慮所有類型的資源（不僅僅是金錢）
+- 揭示「負擔得起」的事物何時實際上很昂貴
+- 能夠真正比較價值
 </success_criteria>

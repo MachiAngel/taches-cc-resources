@@ -1,109 +1,109 @@
-# Create Meta-Prompts
+# 建立元提示詞
 
-The skill-based evolution of the [meta-prompting](../../prompts/meta-prompting/) system. Creates prompts optimized for Claude-to-Claude pipelines with improved dependency detection and structured outputs.
+[meta-prompting](../../prompts/meta-prompting/) 系統的技能化演進版本。為 Claude 對 Claude 的工作流程建立最佳化提示詞，具備改進的依賴偵測和結構化輸出功能。
 
-## The Problem
+## 問題
 
-Complex tasks benefit from staged workflows: research first, then plan, then implement. But manually crafting prompts that produce structured outputs for subsequent prompts is tedious. Each stage needs metadata (confidence, dependencies, open questions) that the next stage can parse.
+複雜任務受益於分階段工作流程：先研究、再規劃、然後實作。但手動製作能產生結構化輸出供後續提示詞使用的提示詞相當繁瑣。每個階段都需要元資料（信心度、依賴項、待解問題），以便下一階段能夠解析。
 
-## The Solution
+## 解決方案
 
-`/create-meta-prompt` creates prompts designed for multi-stage workflows. Outputs (research.md, plan.md) are structured with XML metadata for efficient parsing by subsequent prompts. Each prompt gets its own folder with clear provenance and automatic dependency detection.
+`/create-meta-prompt` 建立專為多階段工作流程設計的提示詞。輸出（research.md、plan.md）以 XML 元資料結構化，便於後續提示詞有效解析。每個提示詞都有自己的資料夾，具備清晰的來源追蹤和自動依賴偵測。
 
-## Commands
+## 命令
 
-### `/create-meta-prompt [description]`
+### `/create-meta-prompt [描述]`
 
-Describe your task. Claude creates a prompt optimized for its purpose.
+描述你的任務。Claude 會建立針對其目的最佳化的提示詞。
 
-**What it does:**
-1. Determines purpose: Do (execute), Plan (strategize), or Research (gather info)
-2. Detects existing research/plan files to chain from
-3. Creates prompt with purpose-specific structure
-4. Saves to `.prompts/{number}-{topic}-{purpose}/`
-5. Runs with dependency-aware execution
+**功能：**
+1. 判定目的：Do（執行）、Plan（策略）或 Research（蒐集資訊）
+2. 偵測現有的研究/計畫檔案以進行串連
+3. 使用目的專屬結構建立提示詞
+4. 儲存至 `.prompts/{number}-{topic}-{purpose}/`
+5. 以依賴感知方式執行
 
-**Usage:**
+**使用方式：**
 ```bash
-# Research task
+# 研究任務
 /create-meta-prompt research authentication options for the app
 
-# Planning task
+# 規劃任務
 /create-meta-prompt plan the auth implementation approach
 
-# Implementation task
+# 實作任務
 /create-meta-prompt implement JWT authentication
 ```
 
-## Installation
+## 安裝
 
-**Install command** (global):
+**安裝命令**（全域）：
 ```bash
 cp commands/*.md ~/.claude/commands/
 ```
 
-**Install skill**:
+**安裝技能**：
 ```bash
 cp -r skills/* ~/.claude/skills/
 ```
 
-## Example Workflow
+## 範例工作流程
 
-**Full research → plan → implement chain:**
-
-```
-You: /create-meta-prompt research authentication libraries for Node.js
-
-Claude: [Asks about depth, sources, output format]
-
-You: [Answer questions]
-
-Claude: [Creates research prompt]
-✓ Created: .prompts/001-auth-research/001-auth-research.md
-
-What's next?
-1. Run prompt now
-2. Review/edit prompt first
-
-You: 1
-
-Claude: [Executes research]
-✓ Output: .prompts/001-auth-research/auth-research.md
-```
+**完整的研究 → 規劃 → 實作串連：**
 
 ```
-You: /create-meta-prompt plan the auth implementation
+你：/create-meta-prompt research authentication libraries for Node.js
 
-Claude: Found existing files: auth-research.md
-Should this prompt reference any existing research?
+Claude：[詢問關於深度、來源、輸出格式的問題]
 
-You: [Select auth-research.md]
+你：[回答問題]
 
-Claude: [Creates plan prompt referencing the research]
-✓ Created: .prompts/002-auth-plan/002-auth-plan.md
+Claude：[建立研究提示詞]
+✓ 已建立：.prompts/001-auth-research/001-auth-research.md
 
-You: 1
+接下來？
+1. 立即執行提示詞
+2. 先檢視/編輯提示詞
 
-Claude: [Executes plan, reads research output]
-✓ Output: .prompts/002-auth-plan/auth-plan.md
+你：1
+
+Claude：[執行研究]
+✓ 輸出：.prompts/001-auth-research/auth-research.md
 ```
 
 ```
-You: /create-meta-prompt implement the auth system
+你：/create-meta-prompt plan the auth implementation
 
-Claude: Found existing files: auth-research.md, auth-plan.md
-[Detects it should reference the plan]
+Claude：找到現有檔案：auth-research.md
+此提示詞是否應參考任何現有研究？
 
-Claude: [Creates implementation prompt]
-✓ Created: .prompts/003-auth-implement/003-auth-implement.md
+你：[選擇 auth-research.md]
 
-You: 1
+Claude：[建立參考該研究的規劃提示詞]
+✓ 已建立：.prompts/002-auth-plan/002-auth-plan.md
 
-Claude: [Executes implementation following the plan]
-✓ Implementation complete
+你：1
+
+Claude：[執行規劃，讀取研究輸出]
+✓ 輸出：.prompts/002-auth-plan/auth-plan.md
 ```
 
-## File Structure
+```
+你：/create-meta-prompt implement the auth system
+
+Claude：找到現有檔案：auth-research.md、auth-plan.md
+[偵測到應該參考該計畫]
+
+Claude：[建立實作提示詞]
+✓ 已建立：.prompts/003-auth-implement/003-auth-implement.md
+
+你：1
+
+Claude：[按照計畫執行實作]
+✓ 實作完成
+```
+
+## 檔案結構
 
 ```
 create-meta-prompts/
@@ -121,40 +121,40 @@ create-meta-prompts/
             └── intelligence-rules.md
 ```
 
-**Generated prompts structure:**
+**產生的提示詞結構：**
 ```
 .prompts/
 ├── 001-auth-research/
 │   ├── completed/
-│   │   └── 001-auth-research.md    # Prompt (archived after run)
-│   └── auth-research.md            # Output
+│   │   └── 001-auth-research.md    # 提示詞（執行後封存）
+│   └── auth-research.md            # 輸出
 ├── 002-auth-plan/
 │   ├── completed/
 │   │   └── 002-auth-plan.md
 │   └── auth-plan.md
 └── 003-auth-implement/
-    └── 003-auth-implement.md       # Prompt
+    └── 003-auth-implement.md       # 提示詞
 ```
 
-## Why This Works
+## 為何有效
 
-**Structured outputs for chaining:**
-- Research and plan outputs include XML metadata
-- `<confidence>`, `<dependencies>`, `<open_questions>`, `<assumptions>`
-- Subsequent prompts can parse and act on this structure
+**用於串連的結構化輸出：**
+- 研究和計畫輸出包含 XML 元資料
+- `<confidence>`、`<dependencies>`、`<open_questions>`、`<assumptions>`
+- 後續提示詞可解析並據此行動
 
-**Automatic dependency detection:**
-- Scans for existing research/plan files
-- Suggests relevant files to chain from
-- Executes in correct order (sequential/parallel/mixed)
+**自動依賴偵測：**
+- 掃描現有的研究/計畫檔案
+- 建議相關檔案進行串連
+- 以正確順序執行（順序/並行/混合）
 
-**Clear provenance:**
-- Each prompt gets its own folder
-- Outputs stay with their prompts
-- Completed prompts archived separately
+**清晰的來源追蹤：**
+- 每個提示詞都有自己的資料夾
+- 輸出與其提示詞保存在一起
+- 已完成的提示詞單獨封存
 
 ---
 
-**Questions or improvements?** Open an issue or submit a PR.
+**有問題或改進建議？** 開啟 issue 或提交 PR。
 
 —TÂCHES

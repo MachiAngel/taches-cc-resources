@@ -1,122 +1,122 @@
-# Meta-Prompting System for Claude Code
+# Claude Code 元提示系統
 
-A systematic approach to building complex software with Claude Code by delegating prompt engineering to Claude itself.
+一種系統化的方法，透過將提示工程委託給 Claude 本身來使用 Claude Code 建構複雜軟體。
 
-## The Problem
+## 問題
 
-When building complex features, most people either:
+在建構複雜功能時，大多數人要麼：
 
-- Write vague prompts → get mediocre results → iterate 20+ times
-- Spend hours crafting detailed prompts manually
-- Pollute their main context window with exploration, analysis, and implementation all mixed together
+- 寫模糊的提示 → 得到平庸的結果 → 迭代 20 次以上
+- 花數小時手動撰寫詳細提示
+- 讓主要上下文視窗充斥著混在一起的探索、分析和實作
 
-## The Solution
+## 解決方案
 
-This system separates **analysis** from **execution**:
+此系統將**分析**與**執行**分開：
 
-1. **Analysis Phase** (main context): Tell Claude what you want in natural language. It asks clarifying questions, analyzes your codebase, and generates a rigorous, specification-grade prompt.
+1. **分析階段**（主要上下文）：用自然語言告訴 Claude 你想要什麼。它會詢問澄清問題、分析你的程式碼庫，並產生嚴謹、規格等級的提示。
 
-2. **Execution Phase** (fresh sub-agent): The generated prompt runs in a clean context window, producing high-quality implementation on the first try.
+2. **執行階段**（全新子代理）：產生的提示在乾淨的上下文視窗中執行，第一次就產出高品質的實作。
 
-## What Makes This Effective
+## 為什麼這方法有效
 
-The system consistently generates prompts with:
+系統始終產生具有以下特點的提示：
 
-- **XML structure** for clear semantic organization
-- **Contextual "why"** - explains purpose, audience, and goals
-- **Success criteria** - specific, measurable outcomes
-- **Verification protocols** - how to test that it worked
-- **"What to avoid and WHY"** - prevents common mistakes with reasoning
-- **Extended thinking triggers** - for complex tasks requiring deep analysis
-- **Trade-off analysis** - considers multiple approaches and their implications
+- **XML 結構** 提供清晰的語義組織
+- **上下文「為什麼」** - 解釋目的、受眾和目標
+- **成功標準** - 具體、可衡量的結果
+- **驗證協議** - 如何測試它是否有效
+- **「避免什麼及為什麼」** - 透過推理防止常見錯誤
+- **擴展思考觸發器** - 用於需要深度分析的複雜任務
+- **權衡分析** - 考慮多種方法及其影響
 
-Most developers don't naturally think through all these dimensions. This system does, every time.
+大多數開發者不會自然地思考所有這些面向。此系統每次都會。
 
-## Installation
+## 安裝
 
-**Install globally** - commands work in any directory:
+**全域安裝** - 指令在任何目錄都能使用：
 
 ```bash
 cp create-prompt.md ~/.claude/commands/
 cp run-prompt.md ~/.claude/commands/
 ```
 
-**Create prompts directory per-project** (optional - created automatically if missing):
+**為每個專案建立提示目錄**（可選 - 若缺少會自動建立）：
 
 ```bash
 cd /your/project
 mkdir .prompts
 ```
 
-The `/create-prompt` and `/run-prompt` commands are available everywhere. Each project stores its prompts in `.prompts/` in the working directory.
+`/create-prompt` 和 `/run-prompt` 指令在任何地方都可用。每個專案在工作目錄的 `.prompts/` 中儲存其提示。
 
-## Usage
+## 使用方式
 
-### Basic Workflow
+### 基本工作流程
 
 ```bash
-# 1. Describe what you want
+# 1. 描述你想要什麼
 /create-prompt I want to build a dashboard for user analytics with real-time graphs
 
-# 2. Answer clarifying questions (if asked)
-# Claude will ask about specifics: data sources, chart types, frameworks, etc.
+# 2. 回答澄清問題（如果被問到）
+# Claude 會詢問具體細節：資料來源、圖表類型、框架等。
 
-# 3. Review and confirm
-# Claude shows you what it understood and asks if you want to proceed
+# 3. 審查並確認
+# Claude 會展示它理解的內容並詢問你是否要繼續
 
-# 4. Choose execution strategy
-# After prompt is created, you get options:
+# 4. 選擇執行策略
+# 提示建立後，你會得到選項：
 # 1. Run prompt now
 # 2. Review/edit prompt first
 # 3. Save for later
 # 4. Other
 
-# 5. Execute
-# If you chose "1", it automatically runs the prompt in a fresh sub-agent
+# 5. 執行
+# 如果你選擇 "1"，它會自動在全新的子代理中執行提示
 ```
 
-### When to Use This
+### 何時使用
 
-**Use meta-prompting for:**
+**使用元提示的情況：**
 
-- Complex refactoring across multiple files
-- New features requiring architectural decisions
-- Database migrations and schema changes
-- Performance optimization requiring analysis
-- Any task with 3+ distinct steps
+- 跨多個檔案的複雜重構
+- 需要架構決策的新功能
+- 資料庫遷移和結構變更
+- 需要分析的效能最佳化
+- 任何有 3 個以上不同步驟的任務
 
-**Skip meta-prompting for:**
+**跳過元提示的情況：**
 
-- Simple edits (change background color)
-- Single-file tweaks
-- Obvious, straightforward tasks
-- Quick experiments
+- 簡單編輯（更改背景顏色）
+- 單一檔案調整
+- 明顯、直接的任務
+- 快速實驗
 
-### Advanced: Multiple Prompts
+### 進階：多個提示
 
-For complex projects, Claude may break your request into multiple prompts:
+對於複雜專案，Claude 可能會將你的請求拆分為多個提示：
 
-**Parallel execution** (independent tasks):
+**平行執行**（獨立任務）：
 
 ```bash
-# Claude detects independent modules and offers:
+# Claude 偵測到獨立模組並提供：
 # 1. Run all prompts in parallel now (launches 3 sub-agents simultaneously)
 # 2. Run prompts sequentially instead
 # 3. Review/edit prompts first
 ```
 
-**Sequential execution** (dependent tasks):
+**順序執行**（依賴任務）：
 
 ```bash
-# Claude detects dependencies and offers:
+# Claude 偵測到依賴關係並提供：
 # 1. Run prompts sequentially now (one completes before next starts)
 # 2. Run first prompt only
 # 3. Review/edit prompts first
 ```
 
-### Prompt Organization
+### 提示組織
 
-**Global commands, per-project prompts:**
+**全域指令，按專案提示：**
 
 ```
 ~/.claude/commands/          # Install once
@@ -135,82 +135,82 @@ For complex projects, Claude may break your request into multiple prompts:
     └── 001-setup-database.md
 ```
 
-After successful execution, prompts are automatically moved to `.prompts/completed/` with metadata.
+成功執行後，提示會自動移至 `.prompts/completed/` 並附帶元資料。
 
-## Why This Works
+## 為什麼這方法有效
 
-The system transforms vague ideas into rigorous specifications by:
+系統透過以下方式將模糊的想法轉換為嚴謹的規格：
 
-1. **Asking the right questions** - Clarifies ambiguity before generating anything
-2. **Adding structure automatically** - XML tags, success criteria, verification steps
-3. **Explaining constraints** - Not just "what" but "WHY" things should be done certain ways
-4. **Thinking about failure modes** - "What to avoid and why" prevents common mistakes
-5. **Defining done** - Clear, measurable success criteria so you know when it's complete
+1. **詢問正確的問題** - 在產生任何內容之前澄清歧義
+2. **自動添加結構** - XML 標籤、成功標準、驗證步驟
+3. **解釋限制條件** - 不只是「什麼」而是「為什麼」應該以某種方式完成
+4. **思考失敗模式** - 「避免什麼及為什麼」防止常見錯誤
+5. **定義完成** - 清晰、可衡量的成功標準讓你知道何時完成
 
-This level of systematic thinking is hard to maintain manually, especially when you're focused on solving the problem itself.
+這種系統化思考層次在手動維護時很困難，尤其是當你專注於解決問題本身時。
 
-## The Context Advantage
+## 上下文優勢
 
-With Claude Max plan, token usage doesn't matter. What matters is **context quality**.
+使用 Claude Max 方案，token 用量不重要。重要的是**上下文品質**。
 
-**Without meta-prompting:**
+**沒有元提示：**
 
-- Main window fills with: codebase exploration + requirements gathering + implementation + debugging + iteration
-- Context becomes cluttered with analytical work mixed with execution
+- 主視窗充滿：程式碼庫探索 + 需求收集 + 實作 + 除錯 + 迭代
+- 上下文變得雜亂，分析工作與執行混在一起
 
-**With meta-prompting:**
+**有元提示：**
 
-- Main window: Clean requirements gathering and prompt generation
-- Sub-agent: Fresh context with only the pristine specification
-- Result: Higher quality implementation, cleaner separation of concerns
+- 主視窗：乾淨的需求收集和提示產生
+- 子代理：只有純淨規格的全新上下文
+- 結果：更高品質的實作，更清晰的關注點分離
 
-## Tips for Best Results
+## 最佳結果提示
 
-1. **Be conversational in initial request** - Don't try to write a perfect prompt yourself, just explain what you want naturally
+1. **初始請求時使用對話方式** - 不要試圖自己寫完美的提示，只需自然地解釋你想要什麼
 
-2. **Answer clarifying questions thoroughly** - The quality of your answers directly impacts the generated prompt
+2. **徹底回答澄清問題** - 你的答案品質直接影響產生的提示
 
-3. **Review generated prompts** - They're saved as markdown files; you can edit them before execution
+3. **審查產生的提示** - 它們以 markdown 檔案儲存；你可以在執行前編輯它們
 
-4. **Trust the system** - It asks "what to avoid and why", defines success criteria, and includes verification steps you might forget
+4. **信任系統** - 它會詢問「避免什麼及為什麼」、定義成功標準，並包含你可能忘記的驗證步驟
 
-5. **Use parallel execution** - If Claude detects independent tasks, running them in parallel saves time without token concerns
+5. **使用平行執行** - 如果 Claude 偵測到獨立任務，平行執行可以節省時間而不用擔心 token
 
-## How It Works Under the Hood
+## 底層運作原理
 
-1. **create-prompt** analyzes your request using structured thinking:
+1. **create-prompt** 使用結構化思考分析你的請求：
 
-   - Clarity check (would a colleague understand this?)
-   - Task complexity assessment
-   - Single vs multiple prompts decision
-   - Parallel vs sequential execution strategy
-   - Reasoning depth needed
-   - Project context requirements
-   - Verification needs
+   - 清晰度檢查（同事能理解這個嗎？）
+   - 任務複雜度評估
+   - 單一或多個提示決策
+   - 平行或順序執行策略
+   - 所需推理深度
+   - 專案上下文需求
+   - 驗證需求
 
-2. Conditionally includes advanced features:
+2. 有條件地包含進階功能：
 
-   - Extended thinking triggers for complex reasoning
-   - "Go beyond basics" language for ambitious tasks
-   - WHY explanations for constraints
-   - Parallel tool calling guidance
-   - Reflection after tool use for agentic workflows
+   - 複雜推理的擴展思考觸發器
+   - 野心任務的「超越基礎」語言
+   - 限制條件的「為什麼」解釋
+   - 平行工具呼叫指導
+   - 代理工作流程的工具使用後反思
 
-3. **run-prompt** delegates to fresh sub-agent(s):
-   - Reads the generated prompt(s)
-   - Spawns sub-agent(s) with clean context
-   - Waits for completion
-   - Archives prompts to `/completed/`
-   - Returns consolidated results
+3. **run-prompt** 委託給全新的子代理：
+   - 讀取產生的提示
+   - 以乾淨上下文產生子代理
+   - 等待完成
+   - 將提示歸檔至 `/completed/`
+   - 返回整合結果
 
-## Credits
+## 致謝
 
-Developed by TÂCHES for systematic, high-quality Claude Code workflows.
+由 TÂCHES 開發，用於系統化、高品質的 Claude Code 工作流程。
 
 ---
 
-**Watch the full explanation:** [YouTube](https://youtu.be/8_7Sq6Vu0S4)
+**觀看完整說明：** [YouTube](https://youtu.be/8_7Sq6Vu0S4)
 
-**Questions or improvements?** Open an issue or submit a PR.
+**有問題或改進建議？** 開啟 issue 或提交 PR。
 
 —TÂCHES

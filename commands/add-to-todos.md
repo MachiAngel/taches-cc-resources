@@ -1,56 +1,56 @@
 ---
-description: Add todo item to TO-DOS.md with context from conversation
-argument-hint: <todo-description> (optional - infers from conversation if omitted)
+description: 將待辦事項新增至 TO-DOS.md，附帶對話中的上下文
+argument-hint: <todo-description>（選用 - 如省略則從對話中推斷）
 allowed-tools:
   - Read
   - Edit
   - Write
 ---
 
-# Add Todo Item
+# 新增待辦事項
 
-## Context
+## 上下文
 
-- Current timestamp: !`date "+%Y-%m-%d %H:%M"`
+- 目前時間戳記：!`date "+%Y-%m-%d %H:%M"`
 
-## Instructions
+## 指示
 
-1. Read TO-DOS.md in the working directory (create with Write tool if it doesn't exist)
+1. 讀取工作目錄中的 TO-DOS.md（如果不存在則使用 Write 工具建立）
 
-2. Check for duplicates:
-   - Extract key concept/action from the new todo
-   - Search existing todos for similar titles or overlapping scope
-   - If found, ask user: "A similar todo already exists: [title]. Would you like to:\n\n1. Skip adding (keep existing)\n2. Replace existing with new version\n3. Add anyway as separate item\n\nReply with the number of your choice."
-   - Wait for user response before proceeding
+2. 檢查是否重複：
+   - 從新待辦事項中提取關鍵概念/動作
+   - 搜尋現有待辦事項中是否有相似標題或重疊範圍
+   - 如果找到，詢問使用者：「已存在相似的待辦事項：[標題]。您想要：\n\n1. 跳過新增（保留現有）\n2. 用新版本取代現有\n3. 仍作為獨立項目新增\n\n請回覆數字選擇。」
+   - 等待使用者回應後再繼續
 
-3. Extract todo content:
-   - **With $ARGUMENTS**: Use as the focus/title for the todo and context heading
-   - **Without $ARGUMENTS**: Analyze recent conversation to extract:
-     - Specific problem or task discussed
-     - Relevant file paths that need attention
-     - Technical details (line numbers, error messages, conflicting specifications)
-     - Root cause if identified
+3. 提取待辦事項內容：
+   - **有 $ARGUMENTS**：使用作為待辦事項的焦點/標題和上下文標題
+   - **無 $ARGUMENTS**：分析最近對話以提取：
+     - 討論的具體問題或任務
+     - 需要關注的相關檔案路徑
+     - 技術細節（行號、錯誤訊息、衝突規格）
+     - 如已識別則包含根本原因
 
-4. Append new section to bottom of file:
-   - **Heading**: `## Brief Context Title - YYYY-MM-DD HH:MM` (3-8 word title, current timestamp)
-   - **Todo format**: `- **[Action verb] [Component]** - [Brief description]. **Problem:** [What's wrong/why needed]. **Files:** [Comma-separated paths with line numbers]. **Solution:** [Approach hints or constraints, if applicable].`
-   - **Required fields**: Problem and Files (with line numbers like `path/to/file.ts:123-145`)
-   - **Optional field**: Solution
-   - Make each section self-contained for future Claude to understand weeks later
-   - Use simple list items (not checkboxes) - todos are removed when work begins
+4. 在檔案底部附加新區段：
+   - **標題**：`## 簡短上下文標題 - YYYY-MM-DD HH:MM`（3-8 字標題，目前時間戳記）
+   - **待辦格式**：`- **[動作動詞] [元件]** - [簡短描述]。**問題：**[什麼問題/為何需要]。**檔案：**[逗號分隔的路徑含行號]。**解決方案：**[方法提示或限制，如適用]。`
+   - **必填欄位**：問題和檔案（含行號如 `path/to/file.ts:123-145`）
+   - **選填欄位**：解決方案
+   - 讓每個區段自成一體，以便未來的 Claude 在數週後仍能理解
+   - 使用簡單列表項目（非核取方塊）- 待辦事項在開始工作時會被移除
 
-5. Confirm and offer to continue with original work:
-   - Identify what the user was working on before `/add-to-todos` was called
-   - Confirm the todo was saved: "✓ Saved to todos."
-   - Ask if they want to continue with the original work: "Would you like to continue with [original task]?"
-   - Wait for user response
+5. 確認並提議繼續原本的工作：
+   - 識別在呼叫 `/add-to-todos` 之前使用者正在做什麼
+   - 確認待辦事項已儲存：「✓ 已儲存至待辦事項。」
+   - 詢問是否要繼續原本的工作：「您想繼續 [原本的任務] 嗎？」
+   - 等待使用者回應
 
-## Format Example
+## 格式範例
 
 ```markdown
-## Add Todo Command Improvements - 2025-11-15 14:23
+## 新增待辦命令改進 - 2025-11-15 14:23
 
-- **Add structured format to add-to-todos** - Standardize todo entries with Problem/Files/Solution pattern. **Problem:** Current todos lack consistent structure, making it hard for Claude to have enough context when revisiting tasks later. **Files:** `commands/add-to-todos.md:22-29`. **Solution:** Use inline bold labels with required Problem and Files fields, optional Solution field.
+- **為 add-to-todos 新增結構化格式** - 使用問題/檔案/解決方案模式標準化待辦項目。**問題：**目前的待辦事項缺乏一致的結構，使 Claude 在之後重新檢視任務時難以獲得足夠的上下文。**檔案：**`commands/add-to-todos.md:22-29`。**解決方案：**使用行內粗體標籤，必填問題和檔案欄位，選填解決方案欄位。
 
-- **Create check-todos command** - Build companion command to list and select todos. **Problem:** Need workflow to review outstanding todos and load context for selected item. **Files:** `commands/check-todos.md` (new), `TO-DOS.md` (reads from). **Solution:** Parse markdown list, display numbered list, accept selection to load full context and remove item.
+- **建立 check-todos 命令** - 建立配套命令來列出和選擇待辦事項。**問題：**需要工作流程來檢視待辦事項並為選定項目載入上下文。**檔案：**`commands/check-todos.md`（新建）、`TO-DOS.md`（讀取來源）。**解決方案：**解析 markdown 列表，顯示編號列表，接受選擇以載入完整上下文並移除項目。
 ```

@@ -1,425 +1,425 @@
-# Command Patterns Reference
+# 指令模式參考
 
-Verified patterns from official Claude Code documentation.
+經過驗證的 Claude Code 官方文件模式。
 
-## Git Workflow Patterns
+## Git 工作流程模式
 
-### Pattern: Commit with Full Context
+### 模式：帶完整上下文的提交
 
-**Source**: Official Claude Code documentation
-
-```markdown
----
-allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
-description: Create a git commit
----
-
-<objective>
-Create a git commit for current changes following repository conventions.
-</objective>
-
-<context>
-- Current git status: ! `git status`
-- Current git diff (staged and unstaged changes): ! `git diff HEAD`
-- Current branch: ! `git branch --show-current`
-- Recent commits: ! `git log --oneline -10`
-</context>
-
-<process>
-1. Review staged and unstaged changes
-2. Stage relevant files with git add
-3. Write commit message following recent commit style
-4. Create commit
-</process>
-
-<success_criteria>
-- All relevant changes staged
-- Commit message follows repository conventions
-- Commit created successfully
-</success_criteria>
-```
-
-**Key features**:
-- Tool restrictions prevent running arbitrary bash commands
-- Dynamic context loaded via the exclamation mark prefix before backticks
-- Git state injected before prompt execution
-
-### Pattern: Simple Git Commit
+**來源**: Claude Code 官方文件
 
 ```markdown
 ---
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
-description: Create a git commit
+description: 建立 git commit
 ---
 
 <objective>
-Create a commit for current changes.
+按照儲存庫慣例為當前變更建立 git commit。
 </objective>
 
 <context>
-Current changes: ! `git status`
+- 當前 git 狀態: ! `git status`
+- 當前 git diff（已暫存和未暫存的變更）: ! `git diff HEAD`
+- 當前分支: ! `git branch --show-current`
+- 最近提交: ! `git log --oneline -10`
 </context>
 
 <process>
-1. Review changes
-2. Stage files
-3. Create commit
+1. 審查已暫存和未暫存的變更
+2. 使用 git add 暫存相關檔案
+3. 按照最近提交風格撰寫提交訊息
+4. 建立提交
 </process>
 
 <success_criteria>
-- Changes committed successfully
+- 所有相關變更已暫存
+- 提交訊息遵循儲存庫慣例
+- 提交建立成功
 </success_criteria>
 ```
 
-## Code Analysis Patterns
+**主要特點**：
+- 工具限制防止執行任意 bash 指令
+- 動態上下文透過反引號前的驚嘆號前綴載入
+- 在提示詞執行前注入 Git 狀態
 
-### Pattern: Performance Optimization
+### 模式：簡單 Git 提交
 
-**Source**: Official Claude Code documentation
-
-**File**: `.claude/commands/optimize.md`
 ```markdown
 ---
-description: Analyze the performance of this code and suggest three specific optimizations
+allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
+description: 建立 git commit
 ---
 
 <objective>
-Analyze code performance and suggest three specific optimizations.
-
-This helps improve application performance through targeted improvements.
+為當前變更建立提交。
 </objective>
 
+<context>
+當前變更: ! `git status`
+</context>
+
 <process>
-1. Review code in current conversation context
-2. Identify bottlenecks and inefficiencies
-3. Suggest three specific optimizations with rationale
-4. Estimate performance impact of each
+1. 審查變更
+2. 暫存檔案
+3. 建立提交
 </process>
 
 <success_criteria>
-- Performance issues clearly identified
-- Three concrete optimizations suggested
-- Implementation guidance provided
-- Performance impact estimated
+- 變更提交成功
 </success_criteria>
 ```
 
-**Usage**: `/optimize`
+## 程式碼分析模式
 
-Claude analyzes code in the current conversation context.
+### 模式：效能優化
 
-### Pattern: Security Review
+**來源**: Claude Code 官方文件
 
-**File**: `.claude/commands/security-review.md`
+**檔案**: `.claude/commands/optimize.md`
 ```markdown
 ---
-description: Review this code for security vulnerabilities
+description: 分析此程式碼的效能並建議三個具體優化方案
 ---
 
 <objective>
-Review code for security vulnerabilities and suggest fixes.
+分析程式碼效能並建議三個具體優化方案。
+
+這透過針對性改進幫助提升應用程式效能。
 </objective>
 
 <process>
-1. Scan code for common vulnerabilities (XSS, SQL injection, CSRF, etc.)
-2. Identify specific issues with line numbers
-3. Assess severity of each vulnerability
-4. Suggest remediation for each issue
+1. 審查當前對話上下文中的程式碼
+2. 識別瓶頸和低效率之處
+3. 建議三個具體優化方案及其理由
+4. 估計每個優化的效能影響
 </process>
 
 <success_criteria>
-- All major vulnerability types checked
-- Specific issues identified with locations
-- Severity levels assigned
-- Actionable fixes provided
+- 效能問題已清楚識別
+- 已建議三個具體優化方案
+- 已提供實作指導
+- 已估計效能影響
 </success_criteria>
 ```
 
-**Usage**: `/security-review`
+**使用方式**: `/optimize`
 
-### Pattern: File-Specific Analysis
+Claude 分析當前對話上下文中的程式碼。
+
+### 模式：安全審查
+
+**檔案**: `.claude/commands/security-review.md`
+```markdown
+---
+description: 審查此程式碼的安全漏洞
+---
+
+<objective>
+審查程式碼的安全漏洞並建議修復方案。
+</objective>
+
+<process>
+1. 掃描程式碼的常見漏洞（XSS、SQL 注入、CSRF 等）
+2. 識別特定問題及行號
+3. 評估每個漏洞的嚴重程度
+4. 為每個問題建議補救措施
+</process>
+
+<success_criteria>
+- 已檢查所有主要漏洞類型
+- 已識別特定問題及位置
+- 已指定嚴重程度等級
+- 已提供可行的修復方案
+</success_criteria>
+```
+
+**使用方式**: `/security-review`
+
+### 模式：檔案特定分析
 
 ```markdown
 ---
-description: Optimize specific file
+description: 優化特定檔案
 argument-hint: [file-path]
 ---
 
 <objective>
-Analyze performance of @ $ARGUMENTS and suggest three specific optimizations.
+分析 @ $ARGUMENTS 的效能並建議三個具體優化方案。
 
-This helps improve application performance through targeted file improvements.
+這透過針對性檔案改進幫助提升應用程式效能。
 </objective>
 
 <process>
-1. Review code in @ $ARGUMENTS for performance issues
-2. Identify bottlenecks and inefficiencies
-3. Suggest three specific optimizations with rationale
-4. Estimate performance impact of each
+1. 審查 @ $ARGUMENTS 中的程式碼效能問題
+2. 識別瓶頸和低效率之處
+3. 建議三個具體優化方案及其理由
+4. 估計每個優化的效能影響
 </process>
 
 <success_criteria>
-- File analyzed thoroughly
-- Performance issues identified
-- Three concrete optimizations suggested
-- Implementation guidance provided
+- 檔案已徹底分析
+- 效能問題已識別
+- 已建議三個具體優化方案
+- 已提供實作指導
 </success_criteria>
 ```
 
-**Usage**: `/optimize src/utils/helpers.js`
+**使用方式**: `/optimize src/utils/helpers.js`
 
-References the specified file.
+參照指定的檔案。
 
-## Issue Tracking Patterns
+## Issue 追蹤模式
 
-### Pattern: Fix Issue with Workflow
+### 模式：帶工作流程修復 Issue
 
-**Source**: Official Claude Code documentation
+**來源**: Claude Code 官方文件
 
 ```markdown
 ---
-description: Find and fix issue following workflow
+description: 按照工作流程找到並修復 issue
 argument-hint: [issue-number]
 ---
 
 <objective>
-Find and fix issue #$ARGUMENTS following project workflow.
+按照專案工作流程找到並修復 issue #$ARGUMENTS。
 
-This ensures bugs are resolved systematically with proper testing and documentation.
+這確保錯誤能系統性地修復，並進行適當測試和文件記錄。
 </objective>
 
 <process>
-1. Understand the issue described in ticket #$ARGUMENTS
-2. Locate the relevant code in codebase
-3. Implement a solution that addresses the root cause
-4. Add appropriate tests
-5. Prepare a concise PR description
+1. 了解 ticket #$ARGUMENTS 中描述的問題
+2. 在程式碼庫中定位相關程式碼
+3. 實作解決根本原因的方案
+4. 新增適當測試
+5. 準備簡潔的 PR 描述
 </process>
 
 <success_criteria>
-- Issue fully understood and addressed
-- Solution addresses root cause
-- Tests added and passing
-- PR description clearly explains fix
+- 問題已完全理解和解決
+- 方案解決根本原因
+- 測試已新增且通過
+- PR 描述清楚說明修復
 </success_criteria>
 ```
 
-**Usage**: `/fix-issue 123`
+**使用方式**: `/fix-issue 123`
 
-### Pattern: PR Review with Context
+### 模式：帶上下文的 PR 審查
 
 ```markdown
 ---
-description: Review PR with priority and assignment
+description: 以優先級和指派審查 PR
 argument-hint: <pr-number> <priority> <assignee>
 ---
 
 <objective>
-Review PR #$1 with priority $2 and assign to $3.
+審查 PR #$1，優先級 $2，指派給 $3。
 
-This ensures PRs are reviewed systematically with proper prioritization and assignment.
+這確保 PR 能系統性地審查，並進行適當的優先級排序和指派。
 </objective>
 
 <process>
-1. Fetch PR #$1 details
-2. Review code changes
-3. Assess based on priority $2
-4. Provide feedback
-5. Assign to $3
+1. 取得 PR #$1 詳情
+2. 審查程式碼變更
+3. 根據優先級 $2 評估
+4. 提供回饋
+5. 指派給 $3
 </process>
 
 <success_criteria>
-- PR reviewed thoroughly
-- Priority considered in review depth
-- Constructive feedback provided
-- Assigned to correct person
+- PR 已徹底審查
+- 審查深度考慮了優先級
+- 已提供建設性回饋
+- 已指派給正確的人
 </success_criteria>
 ```
 
-**Usage**: `/review-pr 456 high alice`
+**使用方式**: `/review-pr 456 high alice`
 
-Uses positional arguments for structured input.
+使用位置參數處理結構化輸入。
 
-## File Operation Patterns
+## 檔案操作模式
 
-### Pattern: File Reference
+### 模式：檔案參照
 
-**Source**: Official Claude Code documentation
+**來源**: Claude Code 官方文件
 
 ```markdown
 ---
-description: Review implementation
+description: 審查實作
 ---
 
 <objective>
-Review the implementation in @ src/utils/helpers.js.
+審查 @ src/utils/helpers.js 中的實作。
 
-This ensures code quality and identifies potential improvements.
+這確保程式碼品質並識別潛在改進。
 </objective>
 
 <process>
-1. Read @ src/utils/helpers.js
-2. Analyze code structure and patterns
-3. Check for best practices
-4. Identify potential improvements
-5. Suggest specific changes
+1. 讀取 @ src/utils/helpers.js
+2. 分析程式碼結構和模式
+3. 檢查最佳實踐
+4. 識別潛在改進
+5. 建議具體變更
 </process>
 
 <success_criteria>
-- File reviewed thoroughly
-- Code quality assessed
-- Specific improvements identified
-- Actionable suggestions provided
+- 檔案已徹底審查
+- 程式碼品質已評估
+- 具體改進已識別
+- 已提供可行建議
 </success_criteria>
 ```
 
-Uses `@` prefix to reference specific files.
+使用 `@` 前綴參照特定檔案。
 
-### Pattern: Dynamic File Reference
+### 模式：動態檔案參照
 
 ```markdown
 ---
-description: Review specific file
+description: 審查特定檔案
 argument-hint: [file-path]
 ---
 
 <objective>
-Review the implementation in @ $ARGUMENTS.
+審查 @ $ARGUMENTS 中的實作。
 
-This allows flexible file review based on user specification.
+這允許根據使用者指定靈活地審查檔案。
 </objective>
 
 <process>
-1. Read @ $ARGUMENTS
-2. Analyze code structure and patterns
-3. Check for best practices
-4. Identify potential improvements
-5. Suggest specific changes
+1. 讀取 @ $ARGUMENTS
+2. 分析程式碼結構和模式
+3. 檢查最佳實踐
+4. 識別潛在改進
+5. 建議具體變更
 </process>
 
 <success_criteria>
-- File reviewed thoroughly
-- Code quality assessed
-- Specific improvements identified
-- Actionable suggestions provided
+- 檔案已徹底審查
+- 程式碼品質已評估
+- 具體改進已識別
+- 已提供可行建議
 </success_criteria>
 ```
 
-**Usage**: `/review src/app.js`
+**使用方式**: `/review src/app.js`
 
-File path comes from argument.
+檔案路徑來自參數。
 
-### Pattern: Multi-File Analysis
+### 模式：多檔案分析
 
 ```markdown
 ---
-description: Compare two files
+description: 比較兩個檔案
 argument-hint: <file1> <file2>
 ---
 
 <objective>
-Compare @ $1 with @ $2 and highlight key differences.
+比較 @ $1 與 @ $2 並突出主要差異。
 
-This helps understand changes and identify important variations between files.
+這幫助了解變更並識別檔案之間的重要差異。
 </objective>
 
 <process>
-1. Read @ $1 and @ $2
-2. Identify structural differences
-3. Compare functionality and logic
-4. Highlight key changes
-5. Assess impact of differences
+1. 讀取 @ $1 和 @ $2
+2. 識別結構差異
+3. 比較功能和邏輯
+4. 突出主要變更
+5. 評估差異的影響
 </process>
 
 <success_criteria>
-- Both files analyzed
-- Key differences identified
-- Impact of changes assessed
-- Clear comparison provided
+- 兩個檔案都已分析
+- 主要差異已識別
+- 變更影響已評估
+- 已提供清晰比較
 </success_criteria>
 ```
 
-**Usage**: `/compare src/old.js src/new.js`
+**使用方式**: `/compare src/old.js src/new.js`
 
-## Thinking-Only Patterns
+## 僅思考模式
 
-### Pattern: Deep Analysis
+### 模式：深度分析
 
 ```markdown
 ---
-description: Analyze problem from first principles
+description: 從第一原理分析問題
 allowed-tools: SequentialThinking
 ---
 
 <objective>
-Analyze the current problem from first principles.
+從第一原理分析當前問題。
 
-This helps discover optimal solutions by stripping away assumptions and rebuilding from fundamental truths.
+這透過剝離假設並從基本事實重建，幫助發現最佳解決方案。
 </objective>
 
 <process>
-1. Identify the core problem
-2. Strip away all assumptions
-3. Identify fundamental truths and constraints
-4. Rebuild solution from first principles
-5. Compare with current approach
+1. 識別核心問題
+2. 剝離所有假設
+3. 識別基本事實和限制
+4. 從第一原理重建解決方案
+5. 與當前方法比較
 </process>
 
 <success_criteria>
-- Problem analyzed from ground up
-- Assumptions identified and questioned
-- Solution rebuilt from fundamentals
-- Novel insights discovered
+- 問題已從頭分析
+- 假設已識別和質疑
+- 解決方案已從基礎重建
+- 已發現新見解
 </success_criteria>
 ```
 
-Tool restriction ensures Claude only uses SequentialThinking.
+工具限制確保 Claude 只使用 SequentialThinking。
 
-### Pattern: Strategic Planning
+### 模式：策略規劃
 
 ```markdown
 ---
-description: Plan implementation strategy
+description: 規劃實作策略
 allowed-tools: SequentialThinking
 argument-hint: [task description]
 ---
 
 <objective>
-Create a detailed implementation strategy for: $ARGUMENTS
+為以下任務建立詳細實作策略：$ARGUMENTS
 
-This ensures complex tasks are approached systematically with proper planning.
+這確保複雜任務能透過適當規劃系統性地處理。
 </objective>
 
 <process>
-1. Break down task into phases
-2. Identify dependencies between phases
-3. Estimate complexity for each phase
-4. Suggest optimal approach
-5. Identify potential risks
+1. 將任務分解為階段
+2. 識別階段之間的依賴關係
+3. 估計每個階段的複雜度
+4. 建議最佳方法
+5. 識別潛在風險
 </process>
 
 <success_criteria>
-- Task broken into clear phases
-- Dependencies mapped
-- Complexity estimated
-- Optimal approach identified
-- Risks and mitigations outlined
+- 任務已分解為清晰階段
+- 依賴關係已映射
+- 複雜度已估計
+- 最佳方法已識別
+- 風險和緩解措施已概述
 </success_criteria>
 ```
 
-## Bash Execution Patterns
+## Bash 執行模式
 
-### Pattern: Dynamic Environment Loading
+### 模式：動態環境載入
 
 ```markdown
 ---
-description: Check project status
+description: 檢查專案狀態
 ---
 
 <objective>
-Provide a comprehensive project health summary.
+提供全面的專案健康摘要。
 
-This helps understand current project state across git, dependencies, and tests.
+這幫助了解 git、依賴和測試的當前專案狀態。
 </objective>
 
 <context>
@@ -429,236 +429,236 @@ This helps understand current project state across git, dependencies, and tests.
 </context>
 
 <process>
-1. Analyze git status for uncommitted changes
-2. Review npm dependencies for issues
-3. Check test coverage
-4. Identify potential problems
-5. Provide actionable recommendations
+1. 分析 git 狀態的未提交變更
+2. 審查 npm 依賴問題
+3. 檢查測試覆蓋率
+4. 識別潛在問題
+5. 提供可行建議
 </process>
 
 <success_criteria>
-- All metrics checked
-- Current state clearly described
-- Issues identified
-- Recommendations provided
+- 所有指標已檢查
+- 當前狀態已清楚描述
+- 問題已識別
+- 已提供建議
 </success_criteria>
 ```
 
-Multiple bash commands load environment state.
+多個 bash 指令載入環境狀態。
 
-### Pattern: Conditional Execution
+### 模式：條件執行
 
 ```markdown
 ---
-description: Deploy if tests pass
+description: 測試通過後部署
 allowed-tools: Bash(npm test:*), Bash(npm run deploy:*)
 ---
 
 <objective>
-Deploy to production only if all tests pass.
+僅在所有測試通過後部署到生產環境。
 
-This ensures deployment safety through automated testing gates.
+這透過自動化測試關卡確保部署安全。
 </objective>
 
 <context>
-Test results: ! `npm test`
+測試結果: ! `npm test`
 </context>
 
 <process>
-1. Review test results
-2. If all tests passed, proceed to deployment
-3. If any tests failed, report failures and abort
-4. Monitor deployment process
-5. Confirm successful deployment
+1. 審查測試結果
+2. 如所有測試通過，進行部署
+3. 如任何測試失敗，報告失敗並中止
+4. 監控部署過程
+5. 確認部署成功
 </process>
 
 <success_criteria>
-- All tests verified passing
-- Deployment executed only on test success
-- Deployment confirmed successful
-- Or deployment aborted with clear failure reasons
+- 所有測試驗證通過
+- 僅在測試成功時執行部署
+- 部署確認成功
+- 或部署中止並有清晰的失敗原因
 </success_criteria>
 ```
 
-## Multi-Step Workflow Patterns
+## 多步驟工作流程模式
 
-### Pattern: Structured Workflow
+### 模式：結構化工作流程
 
 ```markdown
 ---
-description: Complete feature development workflow
+description: 完成功能開發工作流程
 argument-hint: [feature description]
 ---
 
 <objective>
-Complete full feature development workflow for: $ARGUMENTS
+為以下功能完成完整開發工作流程：$ARGUMENTS
 
-This ensures features are developed systematically with proper planning, implementation, testing, and documentation.
+這確保功能能系統性地開發，並進行適當規劃、實作、測試和文件記錄。
 </objective>
 
 <process>
-1. **Planning**
-   - Review requirements
-   - Design approach
-   - Identify files to modify
+1. **規劃**
+   - 審查需求
+   - 設計方法
+   - 識別要修改的檔案
 
-2. **Implementation**
-   - Write code
-   - Add tests
-   - Update documentation
+2. **實作**
+   - 撰寫程式碼
+   - 新增測試
+   - 更新文件
 
-3. **Review**
-   - Run tests: ! `npm test`
-   - Check lint: ! `npm run lint`
-   - Verify changes: ! `git diff`
+3. **審查**
+   - 執行測試: ! `npm test`
+   - 檢查 lint: ! `npm run lint`
+   - 驗證變更: ! `git diff`
 
-4. **Completion**
-   - Create commit
-   - Write PR description
+4. **完成**
+   - 建立提交
+   - 撰寫 PR 描述
 </process>
 
 <testing>
-- Run tests: ! `npm test`
-- Check lint: ! `npm run lint`
+- 執行測試: ! `npm test`
+- 檢查 lint: ! `npm run lint`
 </testing>
 
 <verification>
-Before completing:
-- All tests passing
-- No lint errors
-- Documentation updated
-- Changes verified with git diff
+完成前：
+- 所有測試通過
+- 無 lint 錯誤
+- 文件已更新
+- 變更已用 git diff 驗證
 </verification>
 
 <success_criteria>
-- Feature fully implemented
-- Tests added and passing
-- Code passes linting
-- Documentation updated
-- Commit created
-- PR description written
+- 功能已完全實作
+- 測試已新增且通過
+- 程式碼通過 linting
+- 文件已更新
+- 提交已建立
+- PR 描述已撰寫
 </success_criteria>
 ```
 
-## Command Chaining Patterns
+## 指令鏈接模式
 
-### Pattern: Analysis → Action
+### 模式：分析 → 行動
 
 ```markdown
 ---
-description: Analyze and fix performance issues
+description: 分析並修復效能問題
 argument-hint: [file-path]
 ---
 
 <objective>
-Analyze and fix performance issues in @ $ARGUMENTS.
+分析並修復 @ $ARGUMENTS 中的效能問題。
 
-This provides end-to-end performance improvement from analysis through verification.
+這提供從分析到驗證的端到端效能改進。
 </objective>
 
 <process>
-1. Analyze @ $ARGUMENTS for performance issues
-2. Identify top 3 most impactful optimizations
-3. Implement the optimizations
-4. Verify improvements with benchmarks
+1. 分析 @ $ARGUMENTS 的效能問題
+2. 識別影響最大的前 3 個優化
+3. 實作優化
+4. 用基準測試驗證改進
 </process>
 
 <verification>
-Before completing:
-- Benchmarks run showing performance improvement
-- No functionality regressions
-- Code quality maintained
+完成前：
+- 基準測試顯示效能改進
+- 無功能回歸
+- 程式碼品質維持
 </verification>
 
 <success_criteria>
-- Performance issues identified and fixed
-- Measurable performance improvement
-- Benchmarks confirm gains
-- No regressions introduced
+- 效能問題已識別和修復
+- 可衡量的效能改進
+- 基準測試確認增益
+- 未引入回歸
 </success_criteria>
 ```
 
-Sequential steps in single command.
+單一指令中的順序步驟。
 
-## Tool Restriction Patterns
+## 工具限制模式
 
-### Pattern: Git-Only Command
+### 模式：僅 Git 指令
 
 ```markdown
 ---
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git diff:*), Bash(git commit:*)
-description: Git workflow command
+description: Git 工作流程指令
 ---
 
 <objective>
-Perform git operations safely with tool restrictions.
+使用工具限制安全地執行 git 操作。
 
-This prevents running arbitrary bash commands while allowing necessary git operations.
+這在允許必要 git 操作的同時防止執行任意 bash 指令。
 </objective>
 
 <context>
-Current git state: ! `git status`
+當前 git 狀態: ! `git status`
 </context>
 
 <process>
-1. Review git status
-2. Perform git operations
-3. Verify changes
+1. 審查 git 狀態
+2. 執行 git 操作
+3. 驗證變更
 </process>
 
 <success_criteria>
-- Git operations completed successfully
-- No arbitrary commands executed
-- Repository state as expected
+- Git 操作成功完成
+- 未執行任意指令
+- 儲存庫狀態如預期
 </success_criteria>
 ```
 
-Prevents running non-git bash commands.
+防止執行非 git bash 指令。
 
-### Pattern: Read-Only Analysis
+### 模式：唯讀分析
 
 ```markdown
 ---
 allowed-tools: [Read, Grep, Glob]
-description: Analyze codebase
+description: 分析程式碼庫
 argument-hint: [search pattern]
 ---
 
 <objective>
-Search codebase for pattern: $ARGUMENTS
+在程式碼庫中搜尋模式：$ARGUMENTS
 
-This provides safe codebase analysis without modification or execution permissions.
+這在無修改或執行權限的情況下提供安全的程式碼庫分析。
 </objective>
 
 <process>
-1. Use Grep to search for pattern across codebase
-2. Analyze findings
-3. Identify relevant files and code sections
-4. Provide summary of results
+1. 使用 Grep 在程式碼庫中搜尋模式
+2. 分析發現
+3. 識別相關檔案和程式碼區段
+4. 提供結果摘要
 </process>
 
 <success_criteria>
-- Pattern search completed
-- All matches identified
-- Relevant context provided
-- No files modified
+- 模式搜尋完成
+- 所有匹配已識別
+- 已提供相關上下文
+- 未修改檔案
 </success_criteria>
 ```
 
-No write or execution permissions.
+無寫入或執行權限。
 
-### Pattern: Specific Bash Commands
+### 模式：特定 Bash 指令
 
 ```markdown
 ---
 allowed-tools: Bash(npm test:*), Bash(npm run lint:*)
-description: Run project checks
+description: 執行專案檢查
 ---
 
 <objective>
-Run project quality checks (tests and linting).
+執行專案品質檢查（測試和 linting）。
 
-This ensures code quality while restricting to specific npm scripts.
+這在限制特定 npm 腳本的同時確保程式碼品質。
 </objective>
 
 <testing>
@@ -667,130 +667,130 @@ Lint: ! `npm run lint`
 </testing>
 
 <process>
-1. Run tests and capture results
-2. Run linting and capture results
-3. Analyze both outputs
-4. Report on pass/fail status
-5. Provide specific failure details if any
+1. 執行測試並擷取結果
+2. 執行 linting 並擷取結果
+3. 分析兩個輸出
+4. 報告通過/失敗狀態
+5. 如有失敗提供具體詳情
 </process>
 
 <success_criteria>
-- All tests passing
-- No lint errors
-- Clear report of results
-- Or specific failures identified with details
+- 所有測試通過
+- 無 lint 錯誤
+- 結果報告清晰
+- 或具體失敗已識別並有詳情
 </success_criteria>
 ```
 
-Only allows specific npm scripts.
+僅允許特定 npm 腳本。
 
-## Best Practices
+## 最佳實踐
 
-### 1. Use Tool Restrictions for Safety
+### 1. 使用工具限制確保安全
 
 ```yaml
-# Git commands
+# Git 指令
 allowed-tools: Bash(git add:*), Bash(git status:*)
 
-# Analysis only
+# 僅分析
 allowed-tools: [Read, Grep, Glob]
 
-# Thinking only
+# 僅思考
 allowed-tools: SequentialThinking
 ```
 
-### 2. Load Dynamic Context When Needed
+### 2. 需要時載入動態上下文
 
 ```markdown
-Current state: ! `git status`
-Recent activity: ! `git log --oneline -5`
+當前狀態: ! `git status`
+最近活動: ! `git log --oneline -5`
 ```
 
-### 3. Reference Files Explicitly
+### 3. 明確參照檔案
 
 ```markdown
-Review @ package.json for dependencies
-Check @ src/config/* for settings
+審查 @ package.json 的依賴
+檢查 @ src/config/* 的設定
 ```
 
-### 4. Structure Complex Commands
+### 4. 結構化複雜指令
 
 ```markdown
-## Step 1: Analysis
-[analysis prompt]
+## 步驟 1：分析
+[分析提示]
 
-## Step 2: Implementation
-[implementation prompt]
+## 步驟 2：實作
+[實作提示]
 
-## Step 3: Verification
-[verification prompt]
+## 步驟 3：驗證
+[驗證提示]
 ```
 
-### 5. Use Arguments for Flexibility
+### 5. 使用參數增加彈性
 
 ```markdown
-# Simple
-Fix issue #$ARGUMENTS
+# 簡單
+修復 issue #$ARGUMENTS
 
-# Positional
-Review PR #$1 with priority $2
+# 位置
+審查 PR #$1，優先級 $2
 
-# File reference
-Analyze @ $ARGUMENTS
+# 檔案參照
+分析 @ $ARGUMENTS
 ```
 
-## Anti-Patterns to Avoid
+## 要避免的反模式
 
-### ❌ No Description
+### ❌ 無描述
 
 ```yaml
 ---
-# Missing description field
+# 缺少 description 欄位
 ---
 ```
 
-### ❌ Overly Broad Tool Access
+### ❌ 過於寬泛的工具存取
 
 ```yaml
-# Git command with no restrictions
+# 無限制的 Git 指令
 ---
-description: Create commit
+description: 建立提交
 ---
 ```
 
-Better:
+更好：
 ```yaml
 ---
-description: Create commit
+description: 建立提交
 allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git commit:*)
 ---
 ```
 
-### ❌ Vague Instructions
+### ❌ 模糊指示
 
 ```markdown
-Do the thing for $ARGUMENTS
+為 $ARGUMENTS 做那件事
 ```
 
-Better:
+更好：
 ```markdown
-Fix issue #$ARGUMENTS by:
-1. Understanding the issue
-2. Locating relevant code
-3. Implementing solution
-4. Adding tests
+透過以下步驟修復 issue #$ARGUMENTS：
+1. 了解問題
+2. 定位相關程式碼
+3. 實作解決方案
+4. 新增測試
 ```
 
-### ❌ Missing Context for State-Dependent Tasks
+### ❌ 依賴狀態的任務缺少上下文
 
 ```markdown
-Create a git commit
+建立 git commit
 ```
 
-Better:
+更好：
 ```markdown
-Current changes: ! `git status`
+當前變更: ! `git status`
 Diff: ! `git diff`
 
-Create a git commit for these changes
+為這些變更建立 git commit
 ```

@@ -1,14 +1,14 @@
-# Hook Types and Events
+# Hook 類型和事件
 
-Complete reference for all Claude Code hook events.
+所有 Claude Code hook 事件的完整參考。
 
 ## PreToolUse
 
-**When it fires**: Before any tool is executed
+**觸發時機**：任何工具執行前
 
-**Can block**: Yes
+**可阻止**：是
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -24,7 +24,7 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema** (to control execution):
+**輸出 schema**（用於控制執行）：
 ```json
 {
   "decision": "approve" | "block",
@@ -37,14 +37,14 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Use cases**:
-- Validate commands before execution
-- Block dangerous operations
-- Modify tool inputs
-- Log command attempts
-- Ask user for confirmation
+**用例**：
+- 執行前驗證指令
+- 阻止危險操作
+- 修改工具輸入
+- 記錄指令嘗試
+- 詢問使用者確認
 
-**Example**: Block force pushes to main
+**範例**：阻止強制推送到 main
 ```json
 {
   "hooks": {
@@ -67,11 +67,11 @@ Complete reference for all Claude Code hook events.
 
 ## PostToolUse
 
-**When it fires**: After a tool completes execution
+**觸發時機**：工具完成執行後
 
-**Can block**: No (tool already executed)
+**可阻止**：否（工具已執行）
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -88,7 +88,7 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**:
+**輸出 schema**：
 ```json
 {
   "systemMessage": "Optional message to display",
@@ -96,14 +96,14 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Use cases**:
-- Auto-format code after Write/Edit
-- Run tests after code changes
-- Update documentation
-- Trigger CI builds
-- Send notifications
+**用例**：
+- Write/Edit 後自動格式化程式碼
+- 程式碼變更後執行測試
+- 更新文件
+- 觸發 CI 建置
+- 發送通知
 
-**Example**: Auto-format after edits
+**範例**：編輯後自動格式化
 ```json
 {
   "hooks": {
@@ -127,11 +127,11 @@ Complete reference for all Claude Code hook events.
 
 ## UserPromptSubmit
 
-**When it fires**: User submits a prompt to Claude
+**觸發時機**：使用者向 Claude 提交提示時
 
-**Can block**: Yes
+**可阻止**：是
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -143,7 +143,7 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**:
+**輸出 schema**：
 ```json
 {
   "decision": "approve" | "block",
@@ -152,14 +152,14 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Use cases**:
-- Validate prompt format
-- Block inappropriate requests
-- Preprocess user input
-- Add context to prompts
-- Enforce prompt templates
+**用例**：
+- 驗證提示格式
+- 阻止不當請求
+- 預處理使用者輸入
+- 為提示新增上下文
+- 強制執行提示範本
 
-**Example**: Require issue numbers in prompts
+**範例**：要求提示中包含 issue 編號
 ```json
 {
   "hooks": {
@@ -181,11 +181,11 @@ Complete reference for all Claude Code hook events.
 
 ## Stop
 
-**When it fires**: Claude attempts to stop working
+**觸發時機**：Claude 嘗試停止工作時
 
-**Can block**: Yes
+**可阻止**：是
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -197,7 +197,7 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**:
+**輸出 schema**：
 ```json
 {
   "decision": "block" | undefined,
@@ -207,14 +207,14 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Use cases**:
-- Verify all tasks completed
-- Check for errors that need fixing
-- Ensure tests pass before stopping
-- Validate deliverables
-- Custom completion criteria
+**用例**：
+- 驗證所有任務已完成
+- 檢查需要修復的錯誤
+- 確保測試在停止前通過
+- 驗證交付物
+- 自訂完成條件
 
-**Example**: Verify tests pass before stopping
+**範例**：停止前驗證測試通過
 ```json
 {
   "hooks": {
@@ -232,17 +232,17 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Important**: Check `stop_hook_active` to avoid infinite loops. If true, don't block again.
+**重要**：檢查 `stop_hook_active` 以避免無限迴圈。如果為 true，不要再次阻止。
 
 ---
 
 ## SubagentStop
 
-**When it fires**: A subagent attempts to stop
+**觸發時機**：子代理嘗試停止時
 
-**Can block**: Yes
+**可阻止**：是
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -254,15 +254,15 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**: Same as Stop
+**輸出 schema**：與 Stop 相同
 
-**Use cases**:
-- Verify subagent completed its task
-- Check for errors in subagent output
-- Validate subagent deliverables
-- Ensure quality before accepting results
+**用例**：
+- 驗證子代理已完成其任務
+- 檢查子代理輸出中的錯誤
+- 驗證子代理交付物
+- 確保接受結果前的品質
 
-**Example**: Check if code-reviewer provided feedback
+**範例**：檢查 code-reviewer 是否提供了回饋
 ```json
 {
   "hooks": {
@@ -284,11 +284,11 @@ Complete reference for all Claude Code hook events.
 
 ## SessionStart
 
-**When it fires**: At the beginning of a Claude session
+**觸發時機**：Claude 會話開始時
 
-**Can block**: No
+**可阻止**：否
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -300,7 +300,7 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**:
+**輸出 schema**：
 ```json
 {
   "hookSpecificOutput": {
@@ -310,14 +310,14 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Use cases**:
-- Load project context
-- Inject sprint information
-- Set environment variables
-- Initialize state
-- Display welcome messages
+**用例**：
+- 載入專案上下文
+- 注入 sprint 資訊
+- 設定環境變數
+- 初始化狀態
+- 顯示歡迎訊息
 
-**Example**: Load current sprint context
+**範例**：載入當前 sprint 上下文
 ```json
 {
   "hooks": {
@@ -339,11 +339,11 @@ Complete reference for all Claude Code hook events.
 
 ## SessionEnd
 
-**When it fires**: When a Claude session ends
+**觸發時機**：Claude 會話結束時
 
-**Can block**: No (cannot prevent session end)
+**可阻止**：否（無法阻止會話結束）
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -355,16 +355,16 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**: None (hook output ignored)
+**輸出 schema**：無（hook 輸出被忽略）
 
-**Use cases**:
-- Save session state
-- Cleanup temporary files
-- Update logs
-- Send analytics
-- Archive transcripts
+**用例**：
+- 儲存會話狀態
+- 清理暫存檔案
+- 更新日誌
+- 發送分析資料
+- 封存對話紀錄
 
-**Example**: Archive session transcript
+**範例**：封存會話對話紀錄
 ```json
 {
   "hooks": {
@@ -386,11 +386,11 @@ Complete reference for all Claude Code hook events.
 
 ## PreCompact
 
-**When it fires**: Before context window compaction
+**觸發時機**：上下文視窗壓縮前
 
-**Can block**: Yes
+**可阻止**：是
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -403,7 +403,7 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**:
+**輸出 schema**：
 ```json
 {
   "decision": "approve" | "block",
@@ -411,21 +411,21 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Use cases**:
-- Validate state before compaction
-- Save important context
-- Custom compaction logic
-- Prevent compaction at critical moments
+**用例**：
+- 壓縮前驗證狀態
+- 儲存重要上下文
+- 自訂壓縮邏輯
+- 在關鍵時刻阻止壓縮
 
 ---
 
 ## Notification
 
-**When it fires**: Claude needs user input (awaiting response)
+**觸發時機**：Claude 需要使用者輸入時（等待回應）
 
-**Can block**: No
+**可阻止**：否
 
-**Input schema**:
+**輸入 schema**：
 ```json
 {
   "session_id": "abc123",
@@ -436,15 +436,15 @@ Complete reference for all Claude Code hook events.
 }
 ```
 
-**Output schema**: None
+**輸出 schema**：無
 
-**Use cases**:
-- Desktop notifications
-- Sound alerts
-- Status bar updates
-- External notifications (Slack, etc.)
+**用例**：
+- 桌面通知
+- 音效提醒
+- 狀態列更新
+- 外部通知（Slack 等）
 
-**Example**: macOS notification
+**範例**：macOS 通知
 ```json
 {
   "hooks": {

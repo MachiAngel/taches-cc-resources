@@ -1,84 +1,84 @@
 <overview>
-This reference documents common patterns for skill authoring, including templates, examples, terminology consistency, and anti-patterns. All patterns use pure XML structure.
+本參考記錄技能撰寫的常見模式，包括模板、範例、術語一致性和反模式。所有模式使用純 XML 結構。
 </overview>
 
 <template_pattern>
 <description>
-Provide templates for output format. Match the level of strictness to your needs.
+為輸出格式提供模板。根據你的需求匹配嚴格程度。
 </description>
 
 <strict_requirements>
-Use when output format must be exact and consistent:
+當輸出格式必須精確一致時使用：
 
 ```xml
 <report_structure>
-ALWAYS use this exact template structure:
+始終使用這個精確的模板結構：
 
 ```markdown
-# [Analysis Title]
+# [分析標題]
 
-## Executive summary
-[One-paragraph overview of key findings]
+## 執行摘要
+[關鍵發現的單段概述]
 
-## Key findings
-- Finding 1 with supporting data
-- Finding 2 with supporting data
-- Finding 3 with supporting data
+## 主要發現
+- 發現 1 及支持資料
+- 發現 2 及支持資料
+- 發現 3 及支持資料
 
-## Recommendations
-1. Specific actionable recommendation
-2. Specific actionable recommendation
+## 建議
+1. 具體可行動的建議
+2. 具體可行動的建議
 ```
 </report_structure>
 ```
 
-**When to use**: Compliance reports, standardized formats, automated processing
+**何時使用**：合規報告、標準化格式、自動化處理
 </strict_requirements>
 
 <flexible_guidance>
-Use when Claude should adapt the format based on context:
+當 Claude 應該根據上下文調整格式時使用：
 
 ```xml
 <report_structure>
-Here is a sensible default format, but use your best judgment:
+這是一個合理的預設格式，但請使用你的最佳判斷：
 
 ```markdown
-# [Analysis Title]
+# [分析標題]
 
-## Executive summary
-[Overview]
+## 執行摘要
+[概述]
 
-## Key findings
-[Adapt sections based on what you discover]
+## 主要發現
+[根據你發現的內容調整區段]
 
-## Recommendations
-[Tailor to the specific context]
+## 建議
+[根據具體上下文調整]
 ```
 
-Adjust sections as needed for the specific analysis type.
+根據具體分析類型按需調整區段。
 </report_structure>
 ```
 
-**When to use**: Exploratory analysis, context-dependent formatting, creative tasks
+**何時使用**：探索性分析、依上下文而定的格式、創意任務
 </flexible_guidance>
 </template_pattern>
 
 <examples_pattern>
 <description>
-For skills where output quality depends on seeing examples, provide input/output pairs.
+對於輸出品質取決於看到範例的技能，提供輸入/輸出配對。
 </description>
 
 <commit_messages_example>
 ```xml
 <objective>
-Generate commit messages following conventional commit format.
+生成遵循約定式提交格式的提交訊息。
 </objective>
 
 <commit_message_format>
-Generate commit messages following these examples:
+生成遵循這些範例的提交訊息：
 
 <example number="1">
-<input>Added user authentication with JWT tokens</input>
+<input>添加了使用 JWT token 的使用者認證</input>
 <output>
 ```
 feat(auth): implement JWT-based authentication
@@ -89,7 +89,7 @@ Add login endpoint and token validation middleware
 </example>
 
 <example number="2">
-<input>Fixed bug where dates displayed incorrectly in reports</input>
+<input>修復了報告中日期顯示不正確的錯誤</input>
 <output>
 ```
 fix(reports): correct date formatting in timezone conversion
@@ -99,80 +99,80 @@ Use UTC timestamps consistently across report generation
 </output>
 </example>
 
-Follow this style: type(scope): brief description, then detailed explanation.
+遵循此風格：type(scope): 簡短描述，然後詳細說明。
 </commit_message_format>
 ```
 </commit_messages_example>
 
 <when_to_use>
-- Output format has nuances that text explanations can't capture
-- Pattern recognition is easier than rule following
-- Examples demonstrate edge cases
-- Multi-shot learning improves quality
+- 輸出格式有文字說明無法捕捉的細微差別
+- 模式識別比規則遵循更容易
+- 範例展示邊緣情況
+- 多樣本學習提高品質
 </when_to_use>
 </examples_pattern>
 
 <consistent_terminology>
 <principle>
-Choose one term and use it throughout the skill. Inconsistent terminology confuses Claude and reduces execution quality.
+選擇一個術語並在整個技能中使用它。不一致的術語會混淆 Claude 並降低執行品質。
 </principle>
 
 <good_example>
-Consistent usage:
-- Always "API endpoint" (not mixing with "URL", "API route", "path")
-- Always "field" (not mixing with "box", "element", "control")
-- Always "extract" (not mixing with "pull", "get", "retrieve")
+一致的使用：
+- 始終使用「API 端點」（不混用「URL」、「API 路由」、「路徑」）
+- 始終使用「欄位」（不混用「框」、「元素」、「控制項」）
+- 始終使用「提取」（不混用「拉取」、「取得」、「檢索」）
 
 ```xml
 <objective>
-Extract data from API endpoints using field mappings.
+使用欄位映射從 API 端點提取資料。
 </objective>
 
 <quick_start>
-1. Identify the API endpoint
-2. Map response fields to your schema
-3. Extract field values
+1. 識別 API 端點
+2. 將回應欄位映射到你的 schema
+3. 提取欄位值
 </quick_start>
 ```
 </good_example>
 
 <bad_example>
-Inconsistent usage creates confusion:
+不一致的使用造成混淆：
 
 ```xml
 <objective>
-Pull data from API routes using element mappings.
+使用元素映射從 API 路由拉取資料。
 </objective>
 
 <quick_start>
-1. Identify the URL
-2. Map response boxes to your schema
-3. Retrieve control values
+1. 識別 URL
+2. 將回應框映射到你的 schema
+3. 檢索控制項值
 </quick_start>
 ```
 
-Claude must now interpret: Are "API routes" and "URLs" the same? Are "fields", "boxes", "elements", and "controls" the same?
+Claude 現在必須解讀：「API 路由」和「URL」是同一個東西嗎？「欄位」、「框」、「元素」和「控制項」是同一個東西嗎？
 </bad_example>
 
 <implementation>
-1. Choose terminology early in skill development
-2. Document key terms in `<objective>` or `<context>`
-3. Use find/replace to enforce consistency
-4. Review reference files for consistent usage
+1. 在技能開發早期選擇術語
+2. 在 `<objective>` 或 `<context>` 中記錄關鍵術語
+3. 使用尋找/取代確保一致性
+4. 審查參考檔案以確保使用一致
 </implementation>
 </consistent_terminology>
 
 <provide_default_with_escape_hatch>
 <principle>
-Provide a default approach with an escape hatch for special cases, not a list of alternatives. Too many options paralyze decision-making.
+提供帶有逃生艙口的預設方法用於特殊情況，而不是一系列替代方案。太多選項會癱瘓決策。
 </principle>
 
 <good_example>
-Clear default with escape hatch:
+清晰的預設值帶逃生艙口：
 
 ```xml
 <quick_start>
-Use pdfplumber for text extraction:
+使用 pdfplumber 提取文字：
 
 ```python
 import pdfplumber
@@ -180,416 +180,416 @@ with pdfplumber.open("file.pdf") as pdf:
     text = pdf.pages[0].extract_text()
 ```
 
-For scanned PDFs requiring OCR, use pdf2image with pytesseract instead.
+對於需要 OCR 的掃描 PDF，改用 pdf2image 配合 pytesseract。
 </quick_start>
 ```
 </good_example>
 
 <bad_example>
-Too many options creates decision paralysis:
+太多選項造成決策癱瘓：
 
 ```xml
 <quick_start>
-You can use any of these libraries:
+你可以使用這些函式庫中的任何一個：
 
-- **pypdf**: Good for basic extraction
-- **pdfplumber**: Better for tables
-- **PyMuPDF**: Faster but more complex
-- **pdf2image**: For scanned documents
-- **pdfminer**: Low-level control
-- **tabula-py**: Table-focused
+- **pypdf**：適合基本提取
+- **pdfplumber**：更適合表格
+- **PyMuPDF**：更快但更複雜
+- **pdf2image**：用於掃描文件
+- **pdfminer**：低階控制
+- **tabula-py**：專注於表格
 
-Choose based on your needs.
+根據你的需求選擇。
 </quick_start>
 ```
 
-Claude must now research and compare all options before starting. This wastes tokens and time.
+Claude 現在必須在開始之前研究和比較所有選項。這浪費 token 和時間。
 </bad_example>
 
 <implementation>
-1. Recommend ONE default approach
-2. Explain when to use the default (implied: most of the time)
-3. Add ONE escape hatch for edge cases
-4. Link to advanced reference if multiple alternatives truly needed
+1. 推薦一種預設方法
+2. 解釋何時使用預設值（暗示：大多數時候）
+3. 為邊緣情況添加一個逃生艙口
+4. 如果真的需要多個替代方案，連結到進階參考
 </implementation>
 </provide_default_with_escape_hatch>
 
 <anti_patterns>
 <description>
-Common mistakes to avoid when authoring skills.
+撰寫技能時應避免的常見錯誤。
 </description>
 
 <pitfall name="markdown_headings_in_body">
-❌ **BAD**: Using markdown headings in skill body:
+❌ **不好**：在技能主體中使用 markdown 標題：
 
 ```markdown
-# PDF Processing
+# PDF 處理
 
-## Quick start
-Extract text with pdfplumber...
+## 快速開始
+使用 pdfplumber 提取文字...
 
-## Advanced features
-Form filling requires additional setup...
+## 進階功能
+表單填寫需要額外設定...
 ```
 
-✅ **GOOD**: Using pure XML structure:
+✅ **好**：使用純 XML 結構：
 
 ```xml
 <objective>
-PDF processing with text extraction, form filling, and merging capabilities.
+PDF 處理，包含文字提取、表單填寫和合併功能。
 </objective>
 
 <quick_start>
-Extract text with pdfplumber...
+使用 pdfplumber 提取文字...
 </quick_start>
 
 <advanced_features>
-Form filling requires additional setup...
+表單填寫需要額外設定...
 </advanced_features>
 ```
 
-**Why it matters**: XML provides semantic meaning, reliable parsing, and token efficiency.
+**為什麼重要**：XML 提供語義意義、可靠解析和 token 效率。
 </pitfall>
 
 <pitfall name="vague_descriptions">
-❌ **BAD**:
+❌ **不好**：
 ```yaml
-description: Helps with documents
+description: 幫助處理文件
 ```
 
-✅ **GOOD**:
+✅ **好**：
 ```yaml
-description: Extract text and tables from PDF files, fill forms, merge documents. Use when working with PDF files or when the user mentions PDFs, forms, or document extraction.
+description: 從 PDF 檔案中提取文字和表格，填寫表單，合併文件。適用於處理 PDF 檔案或當使用者提及 PDF、表單或文件提取時使用。
 ```
 
-**Why it matters**: Vague descriptions prevent Claude from discovering and using the skill appropriately.
+**為什麼重要**：模糊的描述阻止 Claude 適當地發現和使用技能。
 </pitfall>
 
 <pitfall name="inconsistent_pov">
-❌ **BAD**:
+❌ **不好**：
 ```yaml
-description: I can help you process Excel files and generate reports
+description: 我可以幫你處理 Excel 檔案並生成報告
 ```
 
-✅ **GOOD**:
+✅ **好**：
 ```yaml
-description: Processes Excel files and generates reports. Use when analyzing spreadsheets or .xlsx files.
+description: 處理 Excel 檔案並生成報告。適用於分析試算表或 .xlsx 檔案時使用。
 ```
 
-**Why it matters**: Skills must use third person. First/second person breaks the skill metadata pattern.
+**為什麼重要**：技能必須使用第三人稱。第一/第二人稱破壞技能元資料模式。
 </pitfall>
 
 <pitfall name="wrong_naming_convention">
-❌ **BAD**: Directory name doesn't match skill name or verb-noun convention:
-- Directory: `facebook-ads`, Name: `facebook-ads-manager`
-- Directory: `stripe-integration`, Name: `stripe`
-- Directory: `helper-scripts`, Name: `helper`
+❌ **不好**：目錄名稱與技能名稱或動詞-名詞慣例不匹配：
+- 目錄：`facebook-ads`，名稱：`facebook-ads-manager`
+- 目錄：`stripe-integration`，名稱：`stripe`
+- 目錄：`helper-scripts`，名稱：`helper`
 
-✅ **GOOD**: Consistent verb-noun convention:
-- Directory: `manage-facebook-ads`, Name: `manage-facebook-ads`
-- Directory: `setup-stripe-payments`, Name: `setup-stripe-payments`
-- Directory: `process-pdfs`, Name: `process-pdfs`
+✅ **好**：一致的動詞-名詞慣例：
+- 目錄：`manage-facebook-ads`，名稱：`manage-facebook-ads`
+- 目錄：`setup-stripe-payments`，名稱：`setup-stripe-payments`
+- 目錄：`process-pdfs`，名稱：`process-pdfs`
 
-**Why it matters**: Consistency in naming makes skills discoverable and predictable.
+**為什麼重要**：命名一致性使技能易於發現和可預測。
 </pitfall>
 
 <pitfall name="too_many_options">
-❌ **BAD**:
+❌ **不好**：
 ```xml
 <quick_start>
-You can use pypdf, or pdfplumber, or PyMuPDF, or pdf2image, or pdfminer, or tabula-py...
+你可以使用 pypdf，或 pdfplumber，或 PyMuPDF，或 pdf2image，或 pdfminer，或 tabula-py...
 </quick_start>
 ```
 
-✅ **GOOD**:
+✅ **好**：
 ```xml
 <quick_start>
-Use pdfplumber for text extraction:
+使用 pdfplumber 提取文字：
 
 ```python
 import pdfplumber
 ```
 
-For scanned PDFs requiring OCR, use pdf2image with pytesseract instead.
+對於需要 OCR 的掃描 PDF，改用 pdf2image 配合 pytesseract。
 </quick_start>
 ```
 
-**Why it matters**: Decision paralysis. Provide one default approach with escape hatch for special cases.
+**為什麼重要**：決策癱瘓。提供一個帶逃生艙口的預設方法用於特殊情況。
 </pitfall>
 
 <pitfall name="deeply_nested_references">
-❌ **BAD**: References nested multiple levels:
+❌ **不好**：參考檔案巢狀多層：
 ```
 SKILL.md → advanced.md → details.md → examples.md
 ```
 
-✅ **GOOD**: References one level deep from SKILL.md:
+✅ **好**：參考檔案從 SKILL.md 只有一層深：
 ```
 SKILL.md → advanced.md
 SKILL.md → details.md
 SKILL.md → examples.md
 ```
 
-**Why it matters**: Claude may only partially read deeply nested files. Keep references one level deep from SKILL.md.
+**為什麼重要**：Claude 可能只部分讀取深層巢狀檔案。從 SKILL.md 保持參考檔案只有一層深。
 </pitfall>
 
 <pitfall name="windows_paths">
-❌ **BAD**:
+❌ **不好**：
 ```xml
 <reference_guides>
-See scripts\validate.py for validation
+參見 scripts\validate.py 進行驗證
 </reference_guides>
 ```
 
-✅ **GOOD**:
+✅ **好**：
 ```xml
 <reference_guides>
-See scripts/validate.py for validation
+參見 scripts/validate.py 進行驗證
 </reference_guides>
 ```
 
-**Why it matters**: Always use forward slashes for cross-platform compatibility.
+**為什麼重要**：始終使用正斜線以確保跨平台相容性。
 </pitfall>
 
 <pitfall name="dynamic_context_and_file_reference_execution">
-**Problem**: When showing examples of dynamic context syntax (exclamation mark + backticks) or file references (@ prefix), the skill loader executes these during skill loading.
+**問題**：當展示動態上下文語法（驚嘆號 + 反引號）或檔案參考（@ 前綴）的範例時，技能載入器會在技能載入期間執行這些。
 
-❌ **BAD** - These execute during skill load:
+❌ **不好** - 這些會在技能載入時執行：
 ```xml
 <examples>
-Load current status with: !`git status`
-Review dependencies in: @package.json
+使用以下載入當前狀態：!`git status`
+在以下審查相依性：@package.json
 </examples>
 ```
 
-✅ **GOOD** - Add space to prevent execution:
+✅ **好** - 添加空格以防止執行：
 ```xml
 <examples>
-Load current status with: ! `git status` (remove space before backtick in actual usage)
-Review dependencies in: @ package.json (remove space after @ in actual usage)
+使用以下載入當前狀態：! `git status`（在實際使用中移除反引號前的空格）
+在以下審查相依性：@ package.json（在實際使用中移除 @ 後的空格）
 </examples>
 ```
 
-**When this applies**:
-- Skills that teach users about dynamic context (slash commands, prompts)
-- Any documentation showing the exclamation mark prefix syntax or @ file references
-- Skills with example commands or file paths that shouldn't execute during loading
+**適用情況**：
+- 教導使用者關於動態上下文（斜線指令、提示詞）的技能
+- 任何展示驚嘆號前綴語法或 @ 檔案參考的文件
+- 具有不應在載入期間執行的範例指令或檔案路徑的技能
 
-**Why it matters**: Without the space, these execute during skill load, causing errors or unwanted file reads.
+**為什麼重要**：沒有空格，這些會在技能載入期間執行，導致錯誤或不想要的檔案讀取。
 </pitfall>
 
 <pitfall name="missing_required_tags">
-❌ **BAD**: Missing required tags:
+❌ **不好**：缺少必要標籤：
 ```xml
 <quick_start>
-Use this tool for processing...
+使用此工具進行處理...
 </quick_start>
 ```
 
-✅ **GOOD**: All required tags present:
+✅ **好**：所有必要標籤都存在：
 ```xml
 <objective>
-Process data files with validation and transformation.
+處理具有驗證和轉換功能的資料檔案。
 </objective>
 
 <quick_start>
-Use this tool for processing...
+使用此工具進行處理...
 </quick_start>
 
 <success_criteria>
-- Input file successfully processed
-- Output file validates without errors
-- Transformation applied correctly
+- 輸入檔案成功處理
+- 輸出檔案無錯誤驗證
+- 轉換正確應用
 </success_criteria>
 ```
 
-**Why it matters**: Every skill must have `<objective>`, `<quick_start>`, and `<success_criteria>` (or `<when_successful>`).
+**為什麼重要**：每個技能必須有 `<objective>`、`<quick_start>` 和 `<success_criteria>`（或 `<when_successful>`）。
 </pitfall>
 
 <pitfall name="hybrid_xml_markdown">
-❌ **BAD**: Mixing XML tags with markdown headings:
+❌ **不好**：混合 XML 標籤和 markdown 標題：
 ```markdown
 <objective>
-PDF processing capabilities
+PDF 處理功能
 </objective>
 
-## Quick start
+## 快速開始
 
-Extract text with pdfplumber...
+使用 pdfplumber 提取文字...
 
-## Advanced features
+## 進階功能
 
-Form filling...
+表單填寫...
 ```
 
-✅ **GOOD**: Pure XML throughout:
+✅ **好**：全程純 XML：
 ```xml
 <objective>
-PDF processing capabilities
+PDF 處理功能
 </objective>
 
 <quick_start>
-Extract text with pdfplumber...
+使用 pdfplumber 提取文字...
 </quick_start>
 
 <advanced_features>
-Form filling...
+表單填寫...
 </advanced_features>
 ```
 
-**Why it matters**: Consistency in structure. Either use pure XML or pure markdown (prefer XML).
+**為什麼重要**：結構一致性。要麼使用純 XML 要麼純 markdown（偏好 XML）。
 </pitfall>
 
 <pitfall name="unclosed_xml_tags">
-❌ **BAD**: Forgetting to close XML tags:
+❌ **不好**：忘記關閉 XML 標籤：
 ```xml
 <objective>
-Process PDF files
+處理 PDF 檔案
 
 <quick_start>
-Use pdfplumber...
+使用 pdfplumber...
 </quick_start>
 ```
 
-✅ **GOOD**: Properly closed tags:
+✅ **好**：正確關閉標籤：
 ```xml
 <objective>
-Process PDF files
+處理 PDF 檔案
 </objective>
 
 <quick_start>
-Use pdfplumber...
+使用 pdfplumber...
 </quick_start>
 ```
 
-**Why it matters**: Unclosed tags break XML parsing and create ambiguous boundaries.
+**為什麼重要**：未關閉的標籤破壞 XML 解析並建立模糊邊界。
 </pitfall>
 </anti_patterns>
 
 <progressive_disclosure_pattern>
 <description>
-Keep SKILL.md concise by linking to detailed reference files. Claude loads reference files only when needed.
+透過連結到詳細參考檔案保持 SKILL.md 簡潔。Claude 只在需要時載入參考檔案。
 </description>
 
 <implementation>
 ```xml
 <objective>
-Manage Facebook Ads campaigns, ad sets, and ads via the Marketing API.
+透過 Marketing API 管理 Facebook Ads 廣告活動、廣告組和廣告。
 </objective>
 
 <quick_start>
 <basic_operations>
-See [basic-operations.md](basic-operations.md) for campaign creation and management.
+參見 [basic-operations.md](basic-operations.md) 了解廣告活動建立和管理。
 </basic_operations>
 </quick_start>
 
 <advanced_features>
-**Custom audiences**: See [audiences.md](audiences.md)
-**Conversion tracking**: See [conversions.md](conversions.md)
-**Budget optimization**: See [budgets.md](budgets.md)
-**API reference**: See [api-reference.md](api-reference.md)
+**自訂受眾**：參見 [audiences.md](audiences.md)
+**轉換追蹤**：參見 [conversions.md](conversions.md)
+**預算優化**：參見 [budgets.md](budgets.md)
+**API 參考**：參見 [api-reference.md](api-reference.md)
 </advanced_features>
 ```
 
-**Benefits**:
-- SKILL.md stays under 500 lines
-- Claude only reads relevant reference files
-- Token usage scales with task complexity
-- Easier to maintain and update
+**好處**：
+- SKILL.md 保持在 500 行以下
+- Claude 只讀取相關參考檔案
+- Token 使用與任務複雜度成比例
+- 更易於維護和更新
 </implementation>
 </progressive_disclosure_pattern>
 
 <validation_pattern>
 <description>
-For skills with validation steps, make validation scripts verbose and specific.
+對於具有驗證步驟的技能，使驗證腳本詳細且具體。
 </description>
 
 <implementation>
 ```xml
 <validation>
-After making changes, validate immediately:
+更改後，立即驗證：
 
 ```bash
 python scripts/validate.py output_dir/
 ```
 
-If validation fails, fix errors before continuing. Validation errors include:
+如果驗證失敗，在繼續之前修復錯誤。驗證錯誤包括：
 
-- **Field not found**: "Field 'signature_date' not found. Available fields: customer_name, order_total, signature_date_signed"
-- **Type mismatch**: "Field 'order_total' expects number, got string"
-- **Missing required field**: "Required field 'customer_name' is missing"
+- **找不到欄位**：「找不到欄位 'signature_date'。可用欄位：customer_name、order_total、signature_date_signed」
+- **類型不匹配**：「欄位 'order_total' 預期數字，得到字串」
+- **缺少必要欄位**：「缺少必要欄位 'customer_name'」
 
-Only proceed when validation passes with zero errors.
+只有在驗證通過且零錯誤時才繼續。
 </validation>
 ```
 
-**Why verbose errors help**:
-- Claude can fix issues without guessing
-- Specific error messages reduce iteration cycles
-- Available options shown in error messages
+**為什麼詳細錯誤有幫助**：
+- Claude 可以不用猜測就修復問題
+- 具體錯誤訊息減少迭代週期
+- 錯誤訊息中顯示可用選項
 </implementation>
 </validation_pattern>
 
 <checklist_pattern>
 <description>
-For complex multi-step workflows, provide a checklist Claude can copy and track progress.
+對於複雜的多步驟工作流程，提供 Claude 可以複製並追蹤進度的檢查清單。
 </description>
 
 <implementation>
 ```xml
 <workflow>
-Copy this checklist and check off items as you complete them:
+複製此檢查清單並在完成時勾選項目：
 
 ```
-Task Progress:
-- [ ] Step 1: Analyze the form (run analyze_form.py)
-- [ ] Step 2: Create field mapping (edit fields.json)
-- [ ] Step 3: Validate mapping (run validate_fields.py)
-- [ ] Step 4: Fill the form (run fill_form.py)
-- [ ] Step 5: Verify output (run verify_output.py)
+任務進度：
+- [ ] 步驟 1：分析表單（執行 analyze_form.py）
+- [ ] 步驟 2：建立欄位映射（編輯 fields.json）
+- [ ] 步驟 3：驗證映射（執行 validate_fields.py）
+- [ ] 步驟 4：填寫表單（執行 fill_form.py）
+- [ ] 步驟 5：驗證輸出（執行 verify_output.py）
 ```
 
 <step_1>
-**Analyze the form**
+**分析表單**
 
-Run: `python scripts/analyze_form.py input.pdf`
+執行：`python scripts/analyze_form.py input.pdf`
 
-This extracts form fields and their locations, saving to `fields.json`.
+這會提取表單欄位及其位置，儲存到 `fields.json`。
 </step_1>
 
 <step_2>
-**Create field mapping**
+**建立欄位映射**
 
-Edit `fields.json` to add values for each field.
+編輯 `fields.json` 為每個欄位添加值。
 </step_2>
 
 <step_3>
-**Validate mapping**
+**驗證映射**
 
-Run: `python scripts/validate_fields.py fields.json`
+執行：`python scripts/validate_fields.py fields.json`
 
-Fix any validation errors before continuing.
+在繼續之前修復任何驗證錯誤。
 </step_3>
 
 <step_4>
-**Fill the form**
+**填寫表單**
 
-Run: `python scripts/fill_form.py input.pdf fields.json output.pdf`
+執行：`python scripts/fill_form.py input.pdf fields.json output.pdf`
 </step_4>
 
 <step_5>
-**Verify output**
+**驗證輸出**
 
-Run: `python scripts/verify_output.py output.pdf`
+執行：`python scripts/verify_output.py output.pdf`
 
-If verification fails, return to Step 2.
+如果驗證失敗，返回步驟 2。
 </step_5>
 </workflow>
 ```
 
-**Benefits**:
-- Clear progress tracking
-- Prevents skipping steps
-- Easy to resume after interruption
+**好處**：
+- 清晰的進度追蹤
+- 防止跳過步驟
+- 中斷後易於恢復
 </implementation>
 </checklist_pattern>

@@ -1,6 +1,6 @@
 ---
-description: Invoke create-hooks skill for expert guidance on Claude Code hook development
+description: 呼叫 create-hooks 技能以獲得 Claude Code 鉤子開發的專家指導
 allowed-tools: Skill(create-hooks)
 ---
 
-Invoke the create-hooks skill.
+呼叫 create-hooks 技能。

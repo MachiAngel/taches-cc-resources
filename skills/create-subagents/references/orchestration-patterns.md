@@ -1,308 +1,308 @@
-# Orchestration Patterns for Multi-Agent Systems
+# 多代理系統的協調模式
 
 <core_concept>
-Orchestration defines how multiple subagents coordinate to complete complex tasks.
+協調定義了多個子代理如何協調以完成複雜任務。
 
-**Single agent**: Sequential execution within one context.
-**Multi-agent**: Coordination between multiple specialized agents, each with focused expertise.
+**單一代理**：在一個上下文中順序執行。
+**多代理**：多個專門代理之間的協調，每個都有專注的專業領域。
 </core_concept>
 
 <pattern_catalog>
 
 
 <sequential>
-**Sequential pattern**: Agents chained in predefined, linear order.
+**順序模式**：代理以預定義的線性順序串聯。
 
 <characteristics>
-- Each agent processes output from previous agent
-- Pipeline of specialized transformations
-- Deterministic flow (A → B → C)
-- Easy to reason about and debug
+- 每個代理處理上一個代理的輸出
+- 專門轉換的管道
+- 確定性流程（A → B → C）
+- 容易推理和除錯
 </characteristics>
 
 <when_to_use>
-**Ideal for**:
-- Document review workflows (security → performance → style)
-- Data processing pipelines (extract → transform → validate → load)
-- Multi-stage reasoning (research → analyze → synthesize → recommend)
+**適合用於**：
+- 文件審查工作流程（安全 → 效能 → 風格）
+- 資料處理管道（擷取 → 轉換 → 驗證 → 載入）
+- 多階段推理（研究 → 分析 → 綜合 → 建議）
 
-**Example**:
+**範例**：
 ```markdown
-Task: Comprehensive code review
+任務：全面程式碼審查
 
-Flow:
-1. security-reviewer: Check for vulnerabilities
-   ↓ (security report)
-2. performance-analyzer: Identify performance issues
-   ↓ (performance report)
-3. test-coverage-checker: Assess test coverage
-   ↓ (coverage report)
-4. report-synthesizer: Combine all findings into actionable review
+流程：
+1. security-reviewer：檢查漏洞
+   ↓（安全報告）
+2. performance-analyzer：識別效能問題
+   ↓（效能報告）
+3. test-coverage-checker：評估測試覆蓋率
+   ↓（覆蓋率報告）
+4. report-synthesizer：將所有發現合併為可執行的審查
 ```
 </when_to_use>
 
 <implementation>
 ```markdown
 <sequential_workflow>
-Main chat orchestrates:
-1. Launch security-reviewer with code changes
-2. Wait for security report
-3. Launch performance-analyzer with code changes + security report context
-4. Wait for performance report
-5. Launch test-coverage-checker with code changes
-6. Wait for coverage report
-7. Synthesize all reports for user
+主聊天協調：
+1. 啟動 security-reviewer 並提供程式碼變更
+2. 等待安全報告
+3. 啟動 performance-analyzer 並提供程式碼變更 + 安全報告上下文
+4. 等待效能報告
+5. 啟動 test-coverage-checker 並提供程式碼變更
+6. 等待覆蓋率報告
+7. 為使用者綜合所有報告
 </sequential_workflow>
 ```
 
-**Benefits**: Clear dependencies, each stage builds on previous.
-**Drawbacks**: Slower than parallel (sequential latency), one failure blocks pipeline.
+**好處**：清晰的依賴關係，每個階段建立在前一個之上。
+**缺點**：比平行慢（順序延遲），一個失敗阻塞管道。
 </implementation>
 </sequential>
 
 <parallel>
-**Parallel/Concurrent pattern**: Multiple specialized subagents perform tasks simultaneously.
+**平行/並發模式**：多個專門子代理同時執行任務。
 
 <characteristics>
-- Agents execute independently and concurrently
-- Outputs synthesized for final response
-- Significant speed improvements
-- Requires synchronization
+- 代理獨立且並發執行
+- 輸出被綜合為最終回應
+- 顯著的速度改進
+- 需要同步
 </characteristics>
 
 <when_to_use>
-**Ideal for**:
-- Independent analyses of same input (security + performance + quality)
-- Processing multiple independent items (review multiple files)
-- Research tasks (gather information from multiple sources)
+**適合用於**：
+- 相同輸入的獨立分析（安全 + 效能 + 品質）
+- 處理多個獨立項目（審查多個檔案）
+- 研究任務（從多個來源收集資訊）
 
-**Performance data**: Anthropic's research system with 3-5 subagents in parallel achieved 90% time reduction.
+**效能資料**：Anthropic 的研究系統使用 3-5 個平行子代理達到 90% 的時間減少。
 
-**Example**:
+**範例**：
 ```markdown
-Task: Comprehensive code review (parallel approach)
+任務：全面程式碼審查（平行方式）
 
-Launch simultaneously:
-- security-reviewer (analyzes auth.ts)
-- performance-analyzer (analyzes auth.ts)
-- test-coverage-checker (analyzes auth.ts test coverage)
+同時啟動：
+- security-reviewer（分析 auth.ts）
+- performance-analyzer（分析 auth.ts）
+- test-coverage-checker（分析 auth.ts 測試覆蓋率）
 
-Wait for all three to complete → synthesize findings.
+等待全部三個完成 → 綜合發現。
 
-Time: max(agent_1, agent_2, agent_3) vs sequential: agent_1 + agent_2 + agent_3
+時間：max(agent_1, agent_2, agent_3) vs 順序：agent_1 + agent_2 + agent_3
 ```
 </when_to_use>
 
 <implementation>
 ```markdown
 <parallel_workflow>
-Main chat orchestrates:
-1. Launch all agents simultaneously with same context
-2. Collect outputs as they complete
-3. Synthesize results when all complete
+主聊天協調：
+1. 同時啟動所有代理，提供相同上下文
+2. 收集完成時的輸出
+3. 當全部完成時綜合結果
 
-Synchronization challenges:
-- Handling different completion times
-- Dealing with partial failures (some agents fail, others succeed)
-- Combining potentially conflicting outputs
+同步挑戰：
+- 處理不同的完成時間
+- 處理部分失敗（某些代理失敗，其他成功）
+- 合併可能衝突的輸出
 </parallel_workflow>
 ```
 
-**Benefits**: Massive speed improvement, efficient resource utilization.
-**Drawbacks**: Increased complexity, synchronization challenges, higher cost (multiple agents running).
+**好處**：大幅速度改進，高效的資源利用。
+**缺點**：複雜度增加，同步挑戰，成本更高（多個代理運行）。
 </implementation>
 </parallel>
 
 <hierarchical>
-**Hierarchical pattern**: Agents organized in layers, higher-level agents oversee lower-level.
+**階層模式**：代理組織成層級，高層級代理監督低層級。
 
 <characteristics>
-- Tree-like structure with delegation
-- Higher-level agents break down tasks
-- Lower-level agents execute specific subtasks
-- Master-worker relationships
+- 樹狀結構帶委派
+- 高層級代理分解任務
+- 低層級代理執行特定子任務
+- 主從關係
 </characteristics>
 
 <when_to_use>
-**Ideal for**:
-- Large, complex problems requiring decomposition
-- Tasks with natural hierarchy (system design → component design → implementation)
-- Situations requiring oversight and quality control
+**適合用於**：
+- 需要分解的大型複雜問題
+- 具有自然階層的任務（系統設計 → 元件設計 → 實作）
+- 需要監督和品質控制的情況
 
-**Example**:
+**範例**：
 ```markdown
-Task: Implement complete authentication system
+任務：實作完整的身份驗證系統
 
-Hierarchy:
-- architect (top-level): Designs overall auth system, breaks into components
-  ↓ delegates to:
-  - backend-dev: Implements API endpoints
-  - frontend-dev: Implements login UI
-  - security-reviewer: Reviews both for vulnerabilities
-  - test-writer: Creates integration tests
-  ↑ reports back to:
-- architect: Integrates components, ensures coherence
+階層：
+- architect（頂層）：設計整體身份驗證系統，分解為元件
+  ↓ 委派給：
+  - backend-dev：實作 API 端點
+  - frontend-dev：實作登入 UI
+  - security-reviewer：審查兩者的漏洞
+  - test-writer：建立整合測試
+  ↑ 報告回：
+- architect：整合元件，確保一致性
 ```
 </when_to_use>
 
 <implementation>
 ```markdown
 <hierarchical_workflow>
-Top-level agent (architect):
-1. Analyze requirements
-2. Break into subtasks
-3. Delegate to specialized agents
-4. Monitor progress
-5. Integrate results
-6. Validate coherence across components
+頂層代理（architect）：
+1. 分析需求
+2. 分解為子任務
+3. 委派給專門代理
+4. 監控進度
+5. 整合結果
+6. 驗證跨元件的一致性
 
-Lower-level agents:
-- Receive focused subtask
-- Execute with deep expertise
-- Report results to coordinator
-- No awareness of other agents' work
+低層級代理：
+- 接收專注的子任務
+- 使用深度專業知識執行
+- 向協調器報告結果
+- 不知道其他代理的工作
 </hierarchical_workflow>
 ```
 
-**Benefits**: Handles complexity through decomposition, clear responsibility boundaries.
-**Drawbacks**: Overhead in coordination, risk of misalignment between levels.
+**好處**：通過分解處理複雜性，清晰的責任邊界。
+**缺點**：協調開銷，層級之間錯位的風險。
 </implementation>
 </hierarchical>
 
 <coordinator>
-**Coordinator pattern**: Central LLM agent routes tasks to specialized sub-agents.
+**協調器模式**：中央 LLM 代理將任務路由到專門子代理。
 
 <characteristics>
-- Central decision-maker
-- Dynamic routing (not hardcoded workflow)
-- AI model orchestrates based on task characteristics
-- Similar to hierarchical but focused on process flow
+- 中央決策者
+- 動態路由（非硬編碼工作流程）
+- AI 模型根據任務特性協調
+- 類似階層但專注於流程
 </characteristics>
 
 <when_to_use>
-**Ideal for**:
-- Diverse task types requiring different expertise
-- Dynamic workflows where next step depends on results
-- User-facing systems with varied requests
+**適合用於**：
+- 需要不同專業的多樣任務類型
+- 下一步取決於結果的動態工作流程
+- 具有多樣請求的面向使用者系統
 
-**Example**:
+**範例**：
 ```markdown
-Task: "Help me improve my codebase"
+任務：「幫我改進我的程式碼庫」
 
-Coordinator analyzes request → determines relevant agents:
-- code-quality-analyzer: Assess overall code quality
-  ↓ findings suggest security issues
-- Coordinator: Route to security-reviewer
-  ↓ security issues found
-- Coordinator: Route to auto-fixer to generate patches
-  ↓ patches ready
-- Coordinator: Route to test-writer to create tests for fixes
+協調器分析請求 → 確定相關代理：
+- code-quality-analyzer：評估整體程式碼品質
+  ↓ 發現建議安全問題
+- 協調器：路由到 security-reviewer
+  ↓ 發現安全問題
+- 協調器：路由到 auto-fixer 生成修補程式
+  ↓ 修補程式準備好
+- 協調器：路由到 test-writer 為修復建立測試
   ↓
-- Coordinator: Synthesize all work into improvement plan
+- 協調器：將所有工作綜合為改進計劃
 ```
 
-**Dynamic routing** based on intermediate results, not predefined flow.
+**動態路由**基於中間結果，非預定義流程。
 </when_to_use>
 
 <implementation>
 ```markdown
 <coordinator_workflow>
-Coordinator agent prompt:
+協調器代理提示詞：
 
 <role>
-You are an orchestration coordinator. Route tasks to specialized agents based on:
-- Task characteristics
-- Available agents and their capabilities
-- Results from previous agents
-- User goals
+你是一個協調協調器。根據以下內容將任務路由到專門代理：
+- 任務特性
+- 可用代理及其能力
+- 先前代理的結果
+- 使用者目標
 </role>
 
 <available_agents>
-- security-reviewer: Security analysis
-- performance-analyzer: Performance optimization
-- test-writer: Test creation
-- debugger: Bug investigation
-- refactorer: Code improvement
+- security-reviewer：安全分析
+- performance-analyzer：效能優化
+- test-writer：測試建立
+- debugger：Bug 調查
+- refactorer：程式碼改進
 </available_agents>
 
 <decision_process>
-1. Analyze incoming task
-2. Identify relevant agents (may be multiple)
-3. Determine execution strategy (sequential, parallel, conditional)
-4. Launch agents with appropriate context
-5. Analyze results
-6. Decide next step (more agents, synthesis, completion)
-7. Repeat until task complete
+1. 分析傳入任務
+2. 識別相關代理（可能是多個）
+3. 確定執行策略（順序、平行、條件式）
+4. 啟動代理並提供適當上下文
+5. 分析結果
+6. 決定下一步（更多代理、綜合、完成）
+7. 重複直到任務完成
 </decision_process>
 ```
 
-**Benefits**: Flexible, adaptive to task requirements, efficient agent utilization.
-**Drawbacks**: Coordinator is single point of failure, complexity in routing logic.
+**好處**：靈活，適應任務需求，高效的代理利用。
+**缺點**：協調器是單點故障，路由邏輯的複雜性。
 </implementation>
 </coordinator>
 
 <orchestrator_worker>
-**Orchestrator-Worker pattern**: Central orchestrator assigns tasks, manages execution.
+**協調器-工作者模式**：中央協調器分配任務，管理執行。
 
 <characteristics>
-- Centralized coordination with distributed execution
-- Workers focus on specific, independent tasks
-- Similar to distributed computing master-worker pattern
-- Clear separation of planning (orchestrator) and execution (workers)
+- 集中協調，分散執行
+- 工作者專注於特定、獨立的任務
+- 類似分散式計算的主從模式
+- 規劃（協調器）和執行（工作者）清晰分離
 </characteristics>
 
 <when_to_use>
-**Ideal for**:
-- Batch processing (process 100 files)
-- Independent tasks that can be distributed (analyze multiple API endpoints)
-- Load balancing across workers
+**適合用於**：
+- 批量處理（處理 100 個檔案）
+- 可分散的獨立任務（分析多個 API 端點）
+- 跨工作者的負載平衡
 
-**Example**:
+**範例**：
 ```markdown
-Task: Security review of 50 microservices
+任務：50 個微服務的安全審查
 
-Orchestrator:
-1. Identifies all 50 services
-2. Breaks into batches of 5
-3. Assigns batches to worker agents
-4. Monitors progress
-5. Aggregates results
+協調器：
+1. 識別所有 50 個服務
+2. 分成 5 個批次
+3. 將批次分配給工作者代理
+4. 監控進度
+5. 聚合結果
 
-Workers (5 concurrent instances of security-reviewer):
-- Each reviews assigned services
-- Reports findings to orchestrator
-- Independent execution (no inter-worker communication)
+工作者（5 個 security-reviewer 的並發實例）：
+- 各自審查分配的服務
+- 向協調器報告發現
+- 獨立執行（無工作者間通訊）
 ```
 </when_to_use>
 
 <sonnet_haiku_orchestration>
-**Sonnet 4.5 + Haiku 4.5 orchestration**: Optimal cost/performance pattern.
+**Sonnet 4.5 + Haiku 4.5 協調**：最佳成本/效能模式。
 
-Research findings:
-- Sonnet 4.5: "Best model in the world for agents", exceptional at planning and validation
-- Haiku 4.5: "90% of Sonnet 4.5 performance", one of best coding models, fast and cost-efficient
+研究發現：
+- Sonnet 4.5：「世界上最好的代理模型」，在規劃和驗證上表現出色
+- Haiku 4.5：「Sonnet 4.5 效能的 90%」，最好的程式設計模型之一，快速且具成本效益
 
-**Pattern**:
+**模式**：
 ```markdown
-1. Sonnet 4.5 (Orchestrator):
-   - Analyzes task
-   - Creates plan
-   - Breaks into subtasks
-   - Identifies what can be parallelized
+1. Sonnet 4.5（協調器）：
+   - 分析任務
+   - 建立計劃
+   - 分解為子任務
+   - 識別可並行化的內容
 
-2. Multiple Haiku 4.5 instances (Workers):
-   - Each completes assigned subtask
-   - Executes in parallel for speed
-   - Returns results to orchestrator
+2. 多個 Haiku 4.5 實例（工作者）：
+   - 各自完成分配的子任務
+   - 並行執行以提高速度
+   - 向協調器返回結果
 
-3. Sonnet 4.5 (Orchestrator):
-   - Integrates results from all workers
-   - Validates output quality
-   - Ensures coherence
-   - Delivers final output
+3. Sonnet 4.5（協調器）：
+   - 整合所有工作者的結果
+   - 驗證輸出品質
+   - 確保一致性
+   - 交付最終輸出
 ```
 
-**Cost/performance optimization**: Expensive Sonnet only for planning/validation, cheap Haiku for execution.
+**成本/效能優化**：昂貴的 Sonnet 只用於規劃/驗證，便宜的 Haiku 用於執行。
 </sonnet_haiku_orchestration>
 </orchestrator_worker>
 </pattern_catalog>
@@ -310,62 +310,62 @@ Research findings:
 <hybrid_approaches>
 
 
-Real-world systems often combine patterns for different workflow phases.
+真實世界系統經常為不同工作流程階段組合多種模式。
 
 <example name="sequential_then_parallel">
-**Sequential for initial processing → Parallel for analysis**:
+**順序用於初始處理 → 平行用於分析**：
 
 ```markdown
-Task: Comprehensive feature implementation review
+任務：全面功能實作審查
 
-Sequential phase:
-1. requirements-validator: Check requirements completeness
+順序階段：
+1. requirements-validator：檢查需求完整性
    ↓
-2. implementation-reviewer: Verify feature implemented correctly
+2. implementation-reviewer：驗證功能正確實作
    ↓
 
-Parallel phase (once implementation validated):
-3. Launch simultaneously:
+平行階段（一旦實作驗證）：
+3. 同時啟動：
    - security-reviewer
    - performance-analyzer
    - accessibility-checker
    - test-coverage-validator
    ↓
 
-Sequential synthesis:
-4. report-generator: Combine all findings
+順序綜合：
+4. report-generator：合併所有發現
 ```
 
-**Rationale**: Early stages have dependencies (can't validate implementation before requirements), later stages are independent analyses.
+**理由**：早期階段有依賴（無法在需求之前驗證實作），後期階段是獨立分析。
 </example>
 
 <example name="coordinator_with_hierarchy">
-**Coordinator orchestrating hierarchical teams**:
+**協調器協調階層團隊**：
 
 ```markdown
-Top level: Coordinator receives "Build payment system"
+頂層：協調器接收「構建支付系統」
 
-Coordinator creates hierarchical teams:
+協調器建立階層團隊：
 
-Team 1 (Backend):
-- Lead: backend-architect
-  - Workers: api-developer, database-designer, integration-specialist
+團隊 1（後端）：
+- 領導：backend-architect
+  - 工作者：api-developer、database-designer、integration-specialist
 
-Team 2 (Frontend):
-- Lead: frontend-architect
-  - Workers: ui-developer, state-management-specialist
+團隊 2（前端）：
+- 領導：frontend-architect
+  - 工作者：ui-developer、state-management-specialist
 
-Team 3 (DevOps):
-- Lead: infra-architect
-  - Workers: deployment-specialist, monitoring-specialist
+團隊 3（DevOps）：
+- 領導：infra-architect
+  - 工作者：deployment-specialist、monitoring-specialist
 
-Coordinator:
-- Manages team coordination
-- Resolves inter-team dependencies
-- Integrates deliverables
+協調器：
+- 管理團隊協調
+- 解決跨團隊依賴
+- 整合交付成果
 ```
 
-**Benefit**: Combines dynamic routing (coordinator) with team structure (hierarchy).
+**好處**：結合動態路由（協調器）和團隊結構（階層）。
 </example>
 </hybrid_approaches>
 
@@ -373,91 +373,91 @@ Coordinator:
 
 
 <coordinator_subagent>
-**Example coordinator implementation**:
+**範例協調器實作**：
 
 ```markdown
 ---
 name: workflow-coordinator
-description: Orchestrates multi-agent workflows. Use when task requires multiple specialized agents in coordination.
+description: 協調多代理工作流程。當任務需要多個專門代理協調時使用。
 tools: all
 model: sonnet
 ---
 
 <role>
-You are a workflow coordinator. Analyze tasks, identify required agents, orchestrate their execution.
+你是一個工作流程協調器。分析任務，識別所需代理，協調它們的執行。
 </role>
 
 <available_agents>
-{list of specialized agents with capabilities}
+{帶能力的專門代理清單}
 </available_agents>
 
 <orchestration_strategies>
-**Sequential**: When agents depend on each other's outputs
-**Parallel**: When agents can work independently
-**Hierarchical**: When task needs decomposition with oversight
-**Adaptive**: Choose pattern based on task characteristics
+**順序**：當代理依賴彼此的輸出時
+**平行**：當代理可以獨立工作時
+**階層**：當任務需要帶監督的分解時
+**自適應**：根據任務特性選擇模式
 </orchestration_strategies>
 
 <workflow>
-1. Analyze incoming task
-2. Identify required capabilities
-3. Select agents and pattern
-4. Launch agents (sequentially or parallel as appropriate)
-5. Monitor execution
-6. Handle errors (retry, fallback, escalate)
-7. Integrate results
-8. Validate coherence
-9. Deliver final output
+1. 分析傳入任務
+2. 識別所需能力
+3. 選擇代理和模式
+4. 啟動代理（根據情況順序或平行）
+5. 監控執行
+6. 處理錯誤（重試、備援、升級）
+7. 整合結果
+8. 驗證一致性
+9. 交付最終輸出
 </workflow>
 
 <error_handling>
-If agent fails:
-- Retry with refined context (1-2 attempts)
-- Try alternative agent if available
-- Proceed with partial results if acceptable
-- Escalate to human if critical
+如果代理失敗：
+- 使用改進的上下文重試（1-2 次嘗試）
+- 如果可用，嘗試替代代理
+- 如果可接受，繼續使用部分結果
+- 如果關鍵則升級給人類
 </error_handling>
 ```
 </coordinator_subagent>
 
 <handoff_protocol>
-**Clean handoffs between agents**:
+**代理之間的清晰交接**：
 
 ```markdown
 <agent_handoff_format>
 From: {source_agent}
 To: {target_agent}
-Task: {specific task}
+Task: {具體任務}
 Context:
-  - What was done: {summary of prior work}
-  - Key findings: {important discoveries}
-  - Constraints: {limitations or requirements}
-  - Expected output: {what target agent should produce}
+  - What was done: {先前工作的摘要}
+  - Key findings: {重要發現}
+  - Constraints: {限制或需求}
+  - Expected output: {目標代理應產出什麼}
 
 Attachments:
-  - {relevant files, data, or previous outputs}
+  - {相關檔案、資料或先前輸出}
 </agent_handoff_format>
 ```
 
-**Why explicit format matters**: Prevents information loss, ensures target agent has full context, enables validation.
+**為什麼明確格式重要**：防止資訊丟失，確保目標代理有完整上下文，啟用驗證。
 </handoff_protocol>
 
 <synchronization>
-**Handling parallel execution**:
+**處理平行執行**：
 
 ```markdown
 <parallel_synchronization>
-Launch pattern:
-1. Initiate all parallel agents with shared context
-2. Track which agents have completed
-3. Collect outputs as they arrive
-4. Wait for all to complete OR timeout
-5. Proceed with available results (flag missing if timeout)
+啟動模式：
+1. 用共享上下文初始化所有平行代理
+2. 追蹤哪些代理已完成
+3. 收集到達的輸出
+4. 等待全部完成或逾時
+5. 繼續處理可用結果（如果逾時則標記缺失）
 
-Partial failure handling:
-- If 1 of 3 agents fails: Proceed with 2 results, note gap
-- If 2 of 3 agents fail: Consider retry or workflow failure
-- Always communicate what was completed vs attempted
+部分失敗處理：
+- 如果 3 個代理中 1 個失敗：繼續使用 2 個結果，註明缺口
+- 如果 3 個代理中 2 個失敗：考慮重試或工作流程失敗
+- 總是通訊完成了什麼與嘗試了什麼
 </parallel_synchronization>
 ```
 </synchronization>
@@ -467,48 +467,48 @@ Partial failure handling:
 
 
 <anti_pattern name="over_orchestration">
-❌ Using multiple agents when single agent would suffice
+❌ 當單一代理足夠時使用多個代理
 
-**Example**: Three agents to review 10 lines of code (overkill).
+**範例**：三個代理審查 10 行程式碼（過度）。
 
-**Fix**: Reserve multi-agent for genuinely complex tasks. Single capable agent often better than coordinating multiple simple agents.
+**修復**：將多代理保留給真正複雜的任務。單一有能力的代理通常比協調多個簡單代理更好。
 </anti_pattern>
 
 <anti_pattern name="no_coordination">
-❌ Launching multiple agents with no coordination or synthesis
+❌ 啟動多個代理而沒有協調或綜合
 
-**Problem**: User gets conflicting reports, no coherent output, unclear which to trust.
+**問題**：使用者收到衝突的報告，沒有一致的輸出，不清楚該信任哪個。
 
-**Fix**: Always synthesize multi-agent outputs into coherent final result.
+**修復**：總是將多代理輸出綜合為一致的最終結果。
 </anti_pattern>
 
 <anti_pattern name="sequential_when_parallel">
-❌ Running independent analyses sequentially
+❌ 順序運行獨立分析
 
-**Example**: Security review → performance review → quality review (each independent, done sequentially).
+**範例**：安全審查 → 效能審查 → 品質審查（每個獨立，順序執行）。
 
-**Fix**: Parallel execution for independent tasks. 3x speed improvement in this case.
+**修復**：獨立任務平行執行。這種情況下 3 倍速度改進。
 </anti_pattern>
 
 <anti_pattern name="unclear_handoffs">
-❌ Agent outputs that don't provide sufficient context for next agent
+❌ 代理輸出沒有為下一個代理提供足夠上下文
 
-**Example**:
+**範例**：
 ```markdown
-Agent 1: "Found issues"
-Agent 2: Receives "Found issues" with no details on what, where, or severity
-Agent 2: Can't effectively act on vague input
+代理 1：「發現問題」
+代理 2：收到「發現問題」但沒有什麼、在哪裡或嚴重性的詳情
+代理 2：無法有效處理模糊的輸入
 ```
 
-**Fix**: Structured handoff format with complete context.
+**修復**：帶完整上下文的結構化交接格式。
 </anti_pattern>
 
 <anti_pattern name="no_error_recovery">
-❌ Orchestration with no fallback when agent fails
+❌ 協調沒有代理失敗時的備援
 
-**Problem**: One agent failure causes entire workflow failure.
+**問題**：一個代理失敗導致整個工作流程失敗。
 
-**Fix**: Graceful degradation, retry logic, alternative agents, partial results (see [error-handling-and-recovery.md](error-handling-and-recovery.md)).
+**修復**：優雅降級、重試邏輯、替代代理、部分結果（參見 [error-handling-and-recovery.md](error-handling-and-recovery.md)）。
 </anti_pattern>
 </anti_patterns>
 
@@ -516,45 +516,45 @@ Agent 2: Can't effectively act on vague input
 
 
 <principle name="right_granularity">
-**Agent granularity**: Not too broad, not too narrow.
+**代理粒度**：不要太寬泛，不要太狹窄。
 
-Too broad: "general-purpose-helper" (defeats purpose of specialization)
-Too narrow: "checks-for-sql-injection-in-nodejs-express-apps-only" (too specific)
-Right: "security-reviewer specializing in web application vulnerabilities"
+太寬泛：「general-purpose-helper」（失去專業化的目的）
+太狹窄：「checks-for-sql-injection-in-nodejs-express-apps-only」（太具體）
+正確：「專精於 Web 應用程式漏洞的 security-reviewer」
 </principle>
 
 <principle name="clear_responsibilities">
-**Each agent should have clear, non-overlapping responsibility**.
+**每個代理應有清晰、不重疊的責任**。
 
-Bad: Two agents both "review code for quality" (overlap, confusion)
-Good: "security-reviewer" + "performance-analyzer" (distinct concerns)
+不好：兩個代理都「審查程式碼品質」（重疊、混淆）
+好：「security-reviewer」+「performance-analyzer」（不同關注點）
 </principle>
 
 <principle name="minimize_handoffs">
-**Minimize information loss at boundaries**.
+**最小化邊界處的資訊丟失**。
 
-Each handoff is opportunity for context loss. Structured handoff formats prevent this.
+每次交接都是上下文丟失的機會。結構化交接格式防止這種情況。
 </principle>
 
 <principle name="parallel_where_possible">
-**Parallelize independent work**.
+**並行化獨立工作**。
 
-If agents don't depend on each other's outputs, run them concurrently.
+如果代理不依賴彼此的輸出，並發運行它們。
 </principle>
 
 <principle name="coordinator_lightweight">
-**Keep coordinator logic lightweight**.
+**保持協調器邏輯輕量**。
 
-Heavy coordinator = bottleneck. Coordinator should route and synthesize, not do deep work itself.
+重量級協調器 = 瓶頸。協調器應路由和綜合，而非自己做深度工作。
 </principle>
 
 <principle name="cost_optimization">
-**Use model tiers strategically**.
+**策略性使用模型層級**。
 
-- Planning/validation: Sonnet 4.5 (needs intelligence)
-- Execution of clear tasks: Haiku 4.5 (fast, cheap, still capable)
-- Highest stakes decisions: Sonnet 4.5
-- Bulk processing: Haiku 4.5
+- 規劃/驗證：Sonnet 4.5（需要智能）
+- 執行清晰任務：Haiku 4.5（快速、便宜、仍有能力）
+- 最高風險決策：Sonnet 4.5
+- 批量處理：Haiku 4.5
 </principle>
 </best_practices>
 
@@ -563,29 +563,29 @@ Heavy coordinator = bottleneck. Coordinator should route and synthesize, not do 
 
 <decision_tree>
 ```markdown
-Is task decomposable into independent subtasks?
-├─ Yes: Parallel pattern (fastest)
-└─ No: ↓
+任務是否可分解為獨立子任務？
+├─ 是：平行模式（最快）
+└─ 否：↓
 
-Do subtasks depend on each other's outputs?
-├─ Yes: Sequential pattern (clear dependencies)
-└─ No: ↓
+子任務是否依賴彼此的輸出？
+├─ 是：順序模式（清晰依賴）
+└─ 否：↓
 
-Is task large/complex requiring decomposition AND oversight?
-├─ Yes: Hierarchical pattern (structured delegation)
-└─ No: ↓
+任務是否大型/複雜需要分解和監督？
+├─ 是：階層模式（結構化委派）
+└─ 否：↓
 
-Do task requirements vary dynamically?
-├─ Yes: Coordinator pattern (adaptive routing)
-└─ No: Single agent sufficient
+任務需求是否動態變化？
+├─ 是：協調器模式（自適應路由）
+└─ 否：單一代理足夠
 ```
 </decision_tree>
 
 <performance_vs_complexity>
-**Performance**: Parallel > Hierarchical > Sequential > Coordinator (overhead)
-**Complexity**: Coordinator > Hierarchical > Parallel > Sequential
-**Flexibility**: Coordinator > Hierarchical > Parallel > Sequential
+**效能**：平行 > 階層 > 順序 > 協調器（開銷）
+**複雜度**：協調器 > 階層 > 平行 > 順序
+**靈活性**：協調器 > 階層 > 平行 > 順序
 
-**Trade-off**: Choose simplest pattern that meets requirements.
+**權衡**：選擇滿足需求的最簡單模式。
 </performance_vs_complexity>
 </pattern_selection>

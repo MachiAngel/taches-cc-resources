@@ -1,101 +1,101 @@
 <overview>
-Core principles guide skill authoring decisions. These principles ensure skills are efficient, effective, and maintainable across different models and use cases.
+核心原則指導技能撰寫決策。這些原則確保技能在不同模型和使用情境下高效、有效且易於維護。
 </overview>
 
 <xml_structure_principle>
 <description>
-Skills use pure XML structure for consistent parsing, efficient token usage, and improved Claude performance.
+技能使用純 XML 結構以確保一致的解析、高效的 token 使用和改進的 Claude 效能。
 </description>
 
 <why_xml>
 <consistency>
-XML enforces consistent structure across all skills. All skills use the same tag names for the same purposes:
-- `<objective>` always defines what the skill does
-- `<quick_start>` always provides immediate guidance
-- `<success_criteria>` always defines completion
+XML 在所有技能中強制執行一致的結構。所有技能對相同目的使用相同的標籤名稱：
+- `<objective>` 始終定義技能的功能
+- `<quick_start>` 始終提供即時指導
+- `<success_criteria>` 始終定義完成標準
 
-This consistency makes skills predictable and easier to maintain.
+這種一致性使技能可預測且易於維護。
 </consistency>
 
 <parseability>
-XML provides unambiguous boundaries and semantic meaning. Claude can reliably:
-- Identify section boundaries (where content starts and ends)
-- Understand content purpose (what role each section plays)
-- Skip irrelevant sections (progressive disclosure)
-- Parse programmatically (validation tools can check structure)
+XML 提供明確的邊界和語義意義。Claude 可以可靠地：
+- 識別區段邊界（內容開始和結束的位置）
+- 理解內容目的（每個區段扮演什麼角色）
+- 跳過無關區段（漸進式揭露）
+- 程式化解析（驗證工具可以檢查結構）
 
-Markdown headings are just visual formatting. Claude must infer meaning from heading text, which is less reliable.
+Markdown 標題只是視覺格式。Claude 必須從標題文字推斷意義，這不太可靠。
 </parseability>
 
 <token_efficiency>
-XML tags are more efficient than markdown headings:
+XML 標籤比 markdown 標題更高效：
 
-**Markdown headings**:
+**Markdown 標題**：
 ```markdown
 ## Quick start
 ## Workflow
 ## Advanced features
 ## Success criteria
 ```
-Total: ~20 tokens, no semantic meaning to Claude
+總計：約 20 個 token，對 Claude 沒有語義意義
 
-**XML tags**:
+**XML 標籤**：
 ```xml
 <quick_start>
 <workflow>
 <advanced_features>
 <success_criteria>
 ```
-Total: ~15 tokens, semantic meaning built-in
+總計：約 15 個 token，內建語義意義
 
-Savings compound across all skills in the ecosystem.
+節省在整個生態系統的所有技能中累積。
 </token_efficiency>
 
 <claude_performance>
-Claude performs better with pure XML because:
-- Unambiguous section boundaries reduce parsing errors
-- Semantic tags convey intent directly (no inference needed)
-- Nested tags create clear hierarchies
-- Consistent structure across skills reduces cognitive load
-- Progressive disclosure works more reliably
+Claude 使用純 XML 表現更好，因為：
+- 明確的區段邊界減少解析錯誤
+- 語義標籤直接傳達意圖（無需推斷）
+- 巢狀標籤建立清晰的層次結構
+- 技能間一致的結構減少認知負擔
+- 漸進式揭露更可靠地運作
 
-Pure XML structure is not just a style preference—it's a performance optimization.
+純 XML 結構不僅是風格偏好——它是效能優化。
 </claude_performance>
 </why_xml>
 
 <critical_rule>
-**Remove ALL markdown headings (#, ##, ###) from skill body content.** Replace with semantic XML tags. Keep markdown formatting WITHIN content (bold, italic, lists, code blocks, links).
+**從技能主體內容中移除所有 markdown 標題（#、##、###）。** 用語義 XML 標籤取代。保留內容中的 markdown 格式（粗體、斜體、列表、程式碼區塊、連結）。
 </critical_rule>
 
 <required_tags>
-Every skill MUST have:
-- `<objective>` - What the skill does and why it matters
-- `<quick_start>` - Immediate, actionable guidance
-- `<success_criteria>` or `<when_successful>` - How to know it worked
+每個技能必須有：
+- `<objective>` - 技能的功能和重要性
+- `<quick_start>` - 立即可行的指導
+- `<success_criteria>` 或 `<when_successful>` - 如何知道成功了
 
-See [use-xml-tags.md](use-xml-tags.md) for conditional tags and intelligence rules.
+參見 [use-xml-tags.md](use-xml-tags.md) 了解條件標籤和智慧規則。
 </required_tags>
 </xml_structure_principle>
 
 <conciseness_principle>
 <description>
-The context window is shared. Your skill shares it with the system prompt, conversation history, other skills' metadata, and the actual request.
+上下文視窗是共享的。你的技能與系統提示詞、對話歷史、其他技能的元資料和實際請求共享它。
 </description>
 
 <guidance>
-Only add context Claude doesn't already have. Challenge each piece of information:
-- "Does Claude really need this explanation?"
-- "Can I assume Claude knows this?"
-- "Does this paragraph justify its token cost?"
+只添加 Claude 沒有的上下文。質疑每條資訊：
+- 「Claude 真的需要這個解釋嗎？」
+- 「我可以假設 Claude 知道這個嗎？」
+- 「這段文字值得它的 token 成本嗎？」
 
-Assume Claude is smart. Don't explain obvious concepts.
+假設 Claude 很聰明。不要解釋顯而易見的概念。
 </guidance>
 
 <concise_example>
-**Concise** (~50 tokens):
+**簡潔**（約 50 個 token）：
 ```xml
 <quick_start>
-Extract PDF text with pdfplumber:
+使用 pdfplumber 提取 PDF 文字：
 
 ```python
 import pdfplumber
@@ -106,10 +106,10 @@ with pdfplumber.open("file.pdf") as pdf:
 </quick_start>
 ```
 
-**Verbose** (~150 tokens):
+**冗長**（約 150 個 token）：
 ```xml
 <quick_start>
-PDF files are a common file format used for documents. To extract text from them, we'll use a Python library called pdfplumber. First, you'll need to import the library, then open the PDF file using the open method, and finally extract the text from each page. Here's how to do it:
+PDF 檔案是用於文件的常見檔案格式。要從中提取文字，我們將使用一個名為 pdfplumber 的 Python 函式庫。首先，你需要導入函式庫，然後使用 open 方法開啟 PDF 檔案，最後從每頁提取文字。以下是如何做：
 
 ```python
 import pdfplumber
@@ -118,213 +118,213 @@ with pdfplumber.open("file.pdf") as pdf:
     text = pdf.pages[0].extract_text()
 ```
 
-This code opens the PDF and extracts text from the first page.
+這段程式碼開啟 PDF 並從第一頁提取文字。
 </quick_start>
 ```
 
-The concise version assumes Claude knows what PDFs are, understands Python imports, and can read code. All those assumptions are correct.
+簡潔版本假設 Claude 知道什麼是 PDF、理解 Python 導入，並能閱讀程式碼。所有這些假設都是正確的。
 </concise_example>
 
 <when_to_elaborate>
-Add explanation when:
-- Concept is domain-specific (not general programming knowledge)
-- Pattern is non-obvious or counterintuitive
-- Context affects behavior in subtle ways
-- Trade-offs require judgment
+在以下情況添加解釋：
+- 概念是領域特定的（不是一般程式設計知識）
+- 模式是非顯而易見或違反直覺的
+- 上下文以微妙的方式影響行為
+- 權衡需要判斷
 
-Don't add explanation for:
-- Common programming concepts (loops, functions, imports)
-- Standard library usage (reading files, making HTTP requests)
-- Well-known tools (git, npm, pip)
-- Obvious next steps
+不要為以下內容添加解釋：
+- 常見程式設計概念（迴圈、函式、導入）
+- 標準函式庫使用（讀取檔案、發出 HTTP 請求）
+- 眾所周知的工具（git、npm、pip）
+- 顯而易見的下一步
 </when_to_elaborate>
 </conciseness_principle>
 
 <degrees_of_freedom_principle>
 <description>
-Match the level of specificity to the task's fragility and variability. Give Claude more freedom for creative tasks, less freedom for fragile operations.
+將特定性等級匹配到任務的脆弱性和可變性。對創意任務給予 Claude 更多自由，對脆弱操作給予較少自由。
 </description>
 
 <high_freedom>
 <when>
-- Multiple approaches are valid
-- Decisions depend on context
-- Heuristics guide the approach
-- Creative solutions welcome
+- 多種方法都有效
+- 決策取決於上下文
+- 啟發式方法指導方法
+- 歡迎創意解決方案
 </when>
 
 <example>
 ```xml
 <objective>
-Review code for quality, bugs, and maintainability.
+審查程式碼的品質、錯誤和可維護性。
 </objective>
 
 <workflow>
-1. Analyze the code structure and organization
-2. Check for potential bugs or edge cases
-3. Suggest improvements for readability and maintainability
-4. Verify adherence to project conventions
+1. 分析程式碼結構和組織
+2. 檢查潛在錯誤或邊緣情況
+3. 建議改進可讀性和可維護性
+4. 驗證是否符合專案慣例
 </workflow>
 
 <success_criteria>
-- All major issues identified
-- Suggestions are actionable and specific
-- Review balances praise and criticism
+- 識別所有主要問題
+- 建議是可行動和具體的
+- 審查平衡讚揚和批評
 </success_criteria>
 ```
 
-Claude has freedom to adapt the review based on what the code needs.
+Claude 可以自由根據程式碼需要調整審查。
 </example>
 </high_freedom>
 
 <medium_freedom>
 <when>
-- A preferred pattern exists
-- Some variation is acceptable
-- Configuration affects behavior
-- Template can be adapted
+- 存在首選模式
+- 某些變化是可接受的
+- 配置影響行為
+- 模板可以調整
 </when>
 
 <example>
 ```xml
 <objective>
-Generate reports with customizable format and sections.
+生成具有可自訂格式和區段的報告。
 </objective>
 
 <report_template>
-Use this template and customize as needed:
+使用此模板並根據需要自訂：
 
 ```python
 def generate_report(data, format="markdown", include_charts=True):
-    # Process data
-    # Generate output in specified format
-    # Optionally include visualizations
+    # 處理資料
+    # 以指定格式生成輸出
+    # 可選擇性地包含視覺化
 ```
 </report_template>
 
 <success_criteria>
-- Report includes all required sections
-- Format matches user preference
-- Data accurately represented
+- 報告包含所有必要區段
+- 格式符合使用者偏好
+- 資料準確呈現
 </success_criteria>
 ```
 
-Claude can customize the template based on requirements.
+Claude 可以根據需求自訂模板。
 </example>
 </medium_freedom>
 
 <low_freedom>
 <when>
-- Operations are fragile and error-prone
-- Consistency is critical
-- A specific sequence must be followed
-- Deviation causes failures
+- 操作脆弱且容易出錯
+- 一致性至關重要
+- 必須遵循特定順序
+- 偏離會導致失敗
 </when>
 
 <example>
 ```xml
 <objective>
-Run database migration with exact sequence to prevent data loss.
+使用精確順序執行資料庫遷移以防止資料遺失。
 </objective>
 
 <workflow>
-Run exactly this script:
+精確執行此腳本：
 
 ```bash
 python scripts/migrate.py --verify --backup
 ```
 
-**Do not modify the command or add additional flags.**
+**不要修改指令或添加額外標誌。**
 </workflow>
 
 <success_criteria>
-- Migration completes without errors
-- Backup created before migration
-- Verification confirms data integrity
+- 遷移無錯誤完成
+- 遷移前已建立備份
+- 驗證確認資料完整性
 </success_criteria>
 ```
 
-Claude must follow the exact command with no variation.
+Claude 必須遵循精確指令，不做變動。
 </example>
 </low_freedom>
 
 <matching_specificity>
-The key is matching specificity to fragility:
+關鍵是將特定性匹配到脆弱性：
 
-- **Fragile operations** (database migrations, payment processing, security): Low freedom, exact instructions
-- **Standard operations** (API calls, file processing, data transformation): Medium freedom, preferred pattern with flexibility
-- **Creative operations** (code review, content generation, analysis): High freedom, heuristics and principles
+- **脆弱操作**（資料庫遷移、支付處理、安全性）：低自由度，精確指令
+- **標準操作**（API 呼叫、檔案處理、資料轉換）：中等自由度，首選模式但有彈性
+- **創意操作**（程式碼審查、內容生成、分析）：高自由度，啟發式和原則
 
-Mismatched specificity causes problems:
-- Too much freedom on fragile tasks → errors and failures
-- Too little freedom on creative tasks → rigid, suboptimal outputs
+不匹配的特定性會導致問題：
+- 脆弱任務上太多自由 → 錯誤和失敗
+- 創意任務上太少自由 → 僵化、次優輸出
 </matching_specificity>
 </degrees_of_freedom_principle>
 
 <model_testing_principle>
 <description>
-Skills act as additions to models, so effectiveness depends on the underlying model. What works for Opus might need more detail for Haiku.
+技能作為模型的增強，因此有效性取決於底層模型。對 Opus 有效的可能需要為 Haiku 提供更多細節。
 </description>
 
 <testing_across_models>
-Test your skill with all models you plan to use:
+用你計劃使用的所有模型測試你的技能：
 
 <haiku_testing>
-**Claude Haiku** (fast, economical)
+**Claude Haiku**（快速、經濟）
 
-Questions to ask:
-- Does the skill provide enough guidance?
-- Are examples clear and complete?
-- Do implicit assumptions become explicit?
-- Does Haiku need more structure?
+要問的問題：
+- 技能是否提供足夠的指導？
+- 範例是否清晰完整？
+- 隱含假設是否變得明確？
+- Haiku 是否需要更多結構？
 
-Haiku benefits from:
-- More explicit instructions
-- Complete examples (no partial code)
-- Clear success criteria
-- Step-by-step workflows
+Haiku 受益於：
+- 更明確的指令
+- 完整範例（沒有部分程式碼）
+- 清晰的成功標準
+- 逐步工作流程
 </haiku_testing>
 
 <sonnet_testing>
-**Claude Sonnet** (balanced)
+**Claude Sonnet**（平衡）
 
-Questions to ask:
-- Is the skill clear and efficient?
-- Does it avoid over-explanation?
-- Are workflows well-structured?
-- Does progressive disclosure work?
+要問的問題：
+- 技能是否清晰高效？
+- 是否避免過度解釋？
+- 工作流程是否結構良好？
+- 漸進式揭露是否有效？
 
-Sonnet benefits from:
-- Balanced detail level
-- XML structure for clarity
-- Progressive disclosure
-- Concise but complete guidance
+Sonnet 受益於：
+- 平衡的細節等級
+- 清晰的 XML 結構
+- 漸進式揭露
+- 簡潔但完整的指導
 </sonnet_testing>
 
 <opus_testing>
-**Claude Opus** (powerful reasoning)
+**Claude Opus**（強大推理）
 
-Questions to ask:
-- Does the skill avoid over-explaining?
-- Can Opus infer obvious steps?
-- Are constraints clear?
-- Is context minimal but sufficient?
+要問的問題：
+- 技能是否避免過度解釋？
+- Opus 能否推斷顯而易見的步驟？
+- 約束是否清晰？
+- 上下文是否最小但足夠？
 
-Opus benefits from:
-- Concise instructions
-- Principles over procedures
-- High degrees of freedom
-- Trust in reasoning capabilities
+Opus 受益於：
+- 簡潔指令
+- 原則優於程序
+- 高自由度
+- 信任推理能力
 </opus_testing>
 </testing_across_models>
 
 <balancing_across_models>
-Aim for instructions that work well across all target models:
+目標是讓指令在所有目標模型上都能良好運作：
 
-**Good balance**:
+**良好平衡**：
 ```xml
 <quick_start>
-Use pdfplumber for text extraction:
+使用 pdfplumber 提取文字：
 
 ```python
 import pdfplumber
@@ -332,106 +332,106 @@ with pdfplumber.open("file.pdf") as pdf:
     text = pdf.pages[0].extract_text()
 ```
 
-For scanned PDFs requiring OCR, use pdf2image with pytesseract instead.
+對於需要 OCR 的掃描 PDF，改用 pdf2image 配合 pytesseract。
 </quick_start>
 ```
 
-This works for all models:
-- Haiku gets complete working example
-- Sonnet gets clear default with escape hatch
-- Opus gets enough context without over-explanation
+這對所有模型都有效：
+- Haiku 得到完整可運作的範例
+- Sonnet 得到清晰的預設值和逃生艙口
+- Opus 得到足夠的上下文而不過度解釋
 
-**Too minimal for Haiku**:
+**對 Haiku 太簡略**：
 ```xml
 <quick_start>
-Use pdfplumber for text extraction.
+使用 pdfplumber 提取文字。
 </quick_start>
 ```
 
-**Too verbose for Opus**:
+**對 Opus 太冗長**：
 ```xml
 <quick_start>
-PDF files are documents that contain text. To extract that text, we use a library called pdfplumber. First, import the library at the top of your Python file. Then, open the PDF file using the pdfplumber.open() method. This returns a PDF object. Access the pages attribute to get a list of pages. Each page has an extract_text() method that returns the text content...
+PDF 檔案是包含文字的文件。要提取該文字，我們使用一個名為 pdfplumber 的函式庫。首先，在你的 Python 檔案頂部導入函式庫。然後，使用 pdfplumber.open() 方法開啟 PDF 檔案。這會返回一個 PDF 物件。存取 pages 屬性以獲取頁面列表。每個頁面都有一個 extract_text() 方法，返回文字內容...
 </quick_start>
 ```
 </balancing_across_models>
 
 <iterative_improvement>
-1. Start with medium detail level
-2. Test with target models
-3. Observe where models struggle or succeed
-4. Adjust based on actual performance
-5. Re-test and iterate
+1. 從中等細節等級開始
+2. 用目標模型測試
+3. 觀察模型在哪裡掙扎或成功
+4. 根據實際效能調整
+5. 重新測試並迭代
 
-Don't optimize for one model. Find the balance that works across your target models.
+不要為單一模型優化。找到在你的目標模型間都有效的平衡。
 </iterative_improvement>
 </model_testing_principle>
 
 <progressive_disclosure_principle>
 <description>
-SKILL.md serves as an overview. Reference files contain details. Claude loads reference files only when needed.
+SKILL.md 作為概覽。參考檔案包含細節。Claude 只在需要時載入參考檔案。
 </description>
 
 <token_efficiency>
-Progressive disclosure keeps token usage proportional to task complexity:
+漸進式揭露保持 token 使用與任務複雜度成比例：
 
-- Simple task: Load SKILL.md only (~500 tokens)
-- Medium task: Load SKILL.md + one reference (~1000 tokens)
-- Complex task: Load SKILL.md + multiple references (~2000 tokens)
+- 簡單任務：只載入 SKILL.md（約 500 個 token）
+- 中等任務：載入 SKILL.md + 一個參考檔案（約 1000 個 token）
+- 複雜任務：載入 SKILL.md + 多個參考檔案（約 2000 個 token）
 
-Without progressive disclosure, every task loads all content regardless of need.
+沒有漸進式揭露，每個任務都會載入所有內容，不管是否需要。
 </token_efficiency>
 
 <implementation>
-- Keep SKILL.md under 500 lines
-- Split detailed content into reference files
-- Keep references one level deep from SKILL.md
-- Link to references from relevant sections
-- Use descriptive reference file names
+- 保持 SKILL.md 在 500 行以下
+- 將詳細內容分割到參考檔案
+- 從 SKILL.md 保持參考檔案只有一層深
+- 從相關區段連結到參考檔案
+- 使用描述性的參考檔案名稱
 
-See [skill-structure.md](skill-structure.md) for progressive disclosure patterns.
+參見 [skill-structure.md](skill-structure.md) 了解漸進式揭露模式。
 </implementation>
 </progressive_disclosure_principle>
 
 <validation_principle>
 <description>
-Validation scripts are force multipliers. They catch errors that Claude might miss and provide actionable feedback.
+驗證腳本是力量倍增器。它們捕捉 Claude 可能遺漏的錯誤並提供可行動的回饋。
 </description>
 
 <characteristics>
-Good validation scripts:
-- Provide verbose, specific error messages
-- Show available valid options when something is invalid
-- Pinpoint exact location of problems
-- Suggest actionable fixes
-- Are deterministic and reliable
+好的驗證腳本：
+- 提供詳細、具體的錯誤訊息
+- 當某些東西無效時顯示可用的有效選項
+- 精確定位問題的確切位置
+- 建議可行動的修正
+- 是確定性且可靠的
 
-See [workflows-and-validation.md](workflows-and-validation.md) for validation patterns.
+參見 [workflows-and-validation.md](workflows-and-validation.md) 了解驗證模式。
 </characteristics>
 </validation_principle>
 
 <principle_summary>
 <xml_structure>
-Use pure XML structure for consistency, parseability, and Claude performance. Required tags: objective, quick_start, success_criteria.
+使用純 XML 結構以確保一致性、可解析性和 Claude 效能。必要標籤：objective、quick_start、success_criteria。
 </xml_structure>
 
 <conciseness>
-Only add context Claude doesn't have. Assume Claude is smart. Challenge every piece of content.
+只添加 Claude 沒有的上下文。假設 Claude 很聰明。質疑每條內容。
 </conciseness>
 
 <degrees_of_freedom>
-Match specificity to fragility. High freedom for creative tasks, low freedom for fragile operations, medium for standard work.
+將特定性匹配到脆弱性。創意任務高自由度，脆弱操作低自由度，標準工作中等自由度。
 </degrees_of_freedom>
 
 <model_testing>
-Test with all target models. Balance detail level to work across Haiku, Sonnet, and Opus.
+用所有目標模型測試。平衡細節等級以在 Haiku、Sonnet 和 Opus 間都有效。
 </model_testing>
 
 <progressive_disclosure>
-Keep SKILL.md concise. Split details into reference files. Load reference files only when needed.
+保持 SKILL.md 簡潔。將細節分割到參考檔案。只在需要時載入參考檔案。
 </progressive_disclosure>
 
 <validation>
-Make validation scripts verbose and specific. Catch errors early with actionable feedback.
+使驗證腳本詳細且具體。用可行動的回饋及早捕捉錯誤。
 </validation>
 </principle_summary>

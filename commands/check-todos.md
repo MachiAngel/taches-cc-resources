@@ -1,56 +1,56 @@
 ---
-description: List outstanding todos and select one to work on
+description: 列出待辦事項並選擇一個來處理
 allowed-tools:
   - Read
   - Edit
   - Glob
 ---
 
-# Check Todos
+# 檢視待辦事項
 
-## Instructions
+## 指示
 
-1. Read TO-DOS.md in the working directory (if doesn't exist, say "No outstanding todos" and exit)
+1. 讀取工作目錄中的 TO-DOS.md（如果不存在，說「沒有待辦事項」並結束）
 
-2. Parse and display todos:
-   - Extract all list items starting with `- **` (active todos)
-   - If none exist, say "No outstanding todos" and exit
-   - Display compact numbered list showing:
-     - Number (for selection)
-     - Bold title only (part between `**` markers)
-     - Date from h2 heading above it
-   - Prompt: "Reply with the number of the todo you'd like to work on."
-   - Wait for user to reply with a number
+2. 解析並顯示待辦事項：
+   - 提取所有以 `- **` 開頭的列表項目（活躍的待辦事項）
+   - 如果沒有，說「沒有待辦事項」並結束
+   - 顯示精簡的編號列表，包含：
+     - 編號（供選擇用）
+     - 僅顯示粗體標題（`**` 標記之間的部分）
+     - 上方 h2 標題中的日期
+   - 提示：「請回覆您想處理的待辦事項編號。」
+   - 等待使用者回覆編號
 
-3. Load full context for selected todo:
-   - Display complete line with all fields (Problem, Files, Solution)
-   - Display h2 heading (topic + date) for additional context
-   - Read and briefly summarize relevant files mentioned
+3. 載入選定待辦事項的完整上下文：
+   - 顯示包含所有欄位的完整行（問題、檔案、解決方案）
+   - 顯示 h2 標題（主題 + 日期）作為額外上下文
+   - 讀取並簡要摘要提到的相關檔案
 
-4. Check for established workflows:
-   - Read CLAUDE.md (if exists) to understand project-specific workflows and rules
-   - Look for `.claude/skills/` directory
-   - Match file paths in todo to domain patterns (`plugins/` → plugin workflow, `mcp-servers/` → MCP workflow)
-   - Check CLAUDE.md for explicit workflow requirements for this type of work
+4. 檢查已建立的工作流程：
+   - 讀取 CLAUDE.md（如果存在）以了解專案特定的工作流程和規則
+   - 尋找 `.claude/skills/` 目錄
+   - 將待辦事項中的檔案路徑與領域模式配對（`plugins/` → 外掛工作流程、`mcp-servers/` → MCP 工作流程）
+   - 檢查 CLAUDE.md 中是否有針對此類工作的明確工作流程要求
 
-5. Present action options to user:
-   - **If matching skill/workflow found**: "This looks like [domain] work. Would you like to:\n\n1. Invoke [skill-name] skill and start\n2. Work on it directly\n3. Brainstorm approach first\n4. Put it back and browse other todos\n\nReply with the number of your choice."
-   - **If no workflow match**: "Would you like to:\n\n1. Start working on it\n2. Brainstorm approach first\n3. Put it back and browse other todos\n\nReply with the number of your choice."
-   - Wait for user response
+5. 向使用者呈現操作選項：
+   - **如果找到匹配的技能/工作流程**：「這看起來像是 [領域] 工作。您想要：\n\n1. 呼叫 [skill-name] 技能並開始\n2. 直接處理\n3. 先腦力激盪方法\n4. 放回去並瀏覽其他待辦事項\n\n請回覆數字選擇。」
+   - **如果沒有工作流程匹配**：「您想要：\n\n1. 開始處理\n2. 先腦力激盪方法\n3. 放回去並瀏覽其他待辦事項\n\n請回覆數字選擇。」
+   - 等待使用者回應
 
-6. Handle user choice:
-   - **Option "Invoke skill" or "Start working"**: Remove todo from TO-DOS.md (and h2 heading if section becomes empty), then begin work (invoke skill if applicable, or proceed directly)
-   - **Option "Brainstorm approach"**: Keep todo in file, invoke `/brainstorm` with the todo description as argument
-   - **Option "Put it back"**: Keep todo in file, return to step 2 to display the full list again
+6. 處理使用者選擇：
+   - **選項「呼叫技能」或「開始處理」**：從 TO-DOS.md 移除待辦事項（如果區段變空則移除 h2 標題），然後開始工作（如適用則呼叫技能，否則直接進行）
+   - **選項「腦力激盪方法」**：保留待辦事項在檔案中，以待辦描述作為參數呼叫 `/brainstorm`
+   - **選項「放回去」**：保留待辦事項在檔案中，返回步驟 2 再次顯示完整列表
 
-## Display Format
+## 顯示格式
 
 ```
-Outstanding Todos:
+待辦事項：
 
-1. Add structured format to add-to-todos (2025-11-15 14:23)
-2. Create check-todos command (2025-11-15 14:23)
-3. Fix cookie-extractor MCP workflow (2025-11-14 09:15)
+1. 為 add-to-todos 新增結構化格式 (2025-11-15 14:23)
+2. 建立 check-todos 命令 (2025-11-15 14:23)
+3. 修復 cookie-extractor MCP 工作流程 (2025-11-14 09:15)
 
-Reply with the number of the todo you'd like to work on.
+請回覆您想處理的待辦事項編號。
 ```

@@ -1,286 +1,286 @@
 
 <overview>
-Debugging requires both reasoning about code and researching external knowledge. The skill is knowing when to use each. This guide helps you recognize signals that indicate you need external knowledge vs when you can reason through the problem with the code in front of you.
+除錯需要兼顧程式碼推理和外部知識研究。技巧在於知道何時使用哪個。本指南幫助你識別需要外部知識的信號，以及何時可以用眼前的程式碼推理解決問題。
 </overview>
 
 
 <research_signals>
 
-**1. Error messages you don't recognize**
-- Stack traces from libraries you haven't used
-- Cryptic system errors
-- Framework-specific error codes
+**1. 你不認識的錯誤訊息**
+- 來自你沒用過的函式庫的堆疊追蹤
+- 神秘的系統錯誤
+- 框架特定的錯誤碼
 
-**Action**: Web search the exact error message in quotes
-- Often leads to GitHub issues, Stack Overflow, or official docs
-- Others have likely encountered this
-
-<example>
-Error: `EADDRINUSE: address already in use :::3000`
-
-This is a system-level error. Research it:
-- Web search: "EADDRINUSE address already in use"
-- Learn: Port is already occupied by another process
-- Solution: Find and kill the process, or use different port
-</example>
-
-**2. Library/framework behavior doesn't match expectations**
-- You're using a library correctly (you think) but it's not working
-- Documentation seems to contradict behavior
-- Version-specific quirks
-
-**Action**: Check official documentation and recent issues
-- Use Context7 MCP for library docs
-- Search GitHub issues for the library
-- Check if there are breaking changes in recent versions
+**行動**：網路搜尋加引號的確切錯誤訊息
+- 通常會找到 GitHub issues、Stack Overflow 或官方文件
+- 其他人很可能遇到過這個
 
 <example>
-You're using `useEffect` in React but it's running on every render despite empty dependency array.
+錯誤：`EADDRINUSE: address already in use :::3000`
 
-Research needed:
-- Check React docs for useEffect rules
-- Search: "useEffect running on every render"
-- Discover: React 18 StrictMode runs effects twice in dev mode
+這是系統層級的錯誤。研究它：
+- 網路搜尋：「EADDRINUSE address already in use」
+- 學到：Port 已經被另一個程序佔用
+- 解決方案：找到並結束那個程序，或使用不同的 port
 </example>
 
-**3. Domain knowledge gaps**
-- Debugging authentication: need to understand OAuth flow
-- Debugging database: need to understand indexes, query optimization
-- Debugging networking: need to understand HTTP caching, CORS
+**2. 函式庫/框架行為不符合預期**
+- 你正確使用函式庫（你認為）但它不運作
+- 文件似乎與行為矛盾
+- 版本特定的怪異行為
 
-**Action**: Research the domain concept, not just the specific bug
-- Use MCP servers for domain knowledge
-- Read official specifications
-- Find authoritative guides
+**行動**：查閱官方文件和最近的 issues
+- 使用 Context7 MCP 查詢函式庫文件
+- 搜尋該函式庫的 GitHub issues
+- 檢查最近版本是否有重大變更
 
-**4. Platform-specific behavior**
-- "Works in Chrome but not Safari"
-- "Works on Mac but not Windows"
-- "Works in Node 16 but not Node 18"
+<example>
+你在 React 中使用 `useEffect`，但儘管有空的 dependency array 它還是在每次渲染時執行。
 
-**Action**: Research platform differences
-- Browser compatibility tables
-- Platform-specific documentation
-- Known platform bugs
+需要研究：
+- 查閱 React 文件關於 useEffect 規則
+- 搜尋：「useEffect running on every render」
+- 發現：React 18 的 StrictMode 在開發模式會執行 effects 兩次
+</example>
 
-**5. Recent changes in ecosystem**
-- Package update broke something
-- New framework version behaves differently
-- Deprecated API
+**3. 領域知識空白**
+- 除錯認證：需要理解 OAuth 流程
+- 除錯資料庫：需要理解索引、查詢優化
+- 除錯網路：需要理解 HTTP 快取、CORS
 
-**Action**: Check changelogs and migration guides
-- Library CHANGELOG.md
-- Migration guides
-- "Breaking changes" documentation
+**行動**：研究領域概念，而非只是特定的錯誤
+- 使用 MCP 伺服器獲取領域知識
+- 閱讀官方規範
+- 尋找權威指南
+
+**4. 平台特定行為**
+- 「在 Chrome 可以但 Safari 不行」
+- 「在 Mac 可以但 Windows 不行」
+- 「在 Node 16 可以但 Node 18 不行」
+
+**行動**：研究平台差異
+- 瀏覽器相容性表
+- 平台特定文件
+- 已知的平台錯誤
+
+**5. 生態系統的最近變更**
+- 套件更新破壞了某些東西
+- 新框架版本行為不同
+- 已棄用的 API
+
+**行動**：查閱 changelog 和遷移指南
+- 函式庫的 CHANGELOG.md
+- 遷移指南
+- 「重大變更」文件
 
 </research_signals>
 
 
 <reasoning_signals>
 
-**1. The bug is in YOUR code**
-- Not library behavior, not system issues
-- Your business logic, your data structures
-- Code you or your team wrote
+**1. 錯誤在你的程式碼中**
+- 不是函式庫行為，不是系統問題
+- 你的業務邏輯，你的資料結構
+- 你或你的團隊寫的程式碼
 
-**Approach**: Read the code, trace execution, add logging
-- You have full access to the code
-- You can modify it to add observability
-- No external documentation will help
+**方法**：閱讀程式碼，追蹤執行，加入日誌
+- 你有完整的程式碼存取權
+- 你可以修改它來增加可觀測性
+- 沒有外部文件會有幫助
 
 <example>
-Bug: Shopping cart total calculates incorrectly
+錯誤：購物車總計計算錯誤
 
-This is your logic:
+這是你的邏輯：
 ```javascript
 function calculateTotal(items) {
   return items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 ```
 
-Don't research "shopping cart calculation bugs"
-DO reason through it:
-- Log each item's price and quantity
-- Log the running sum
-- Trace the logic step by step
+不要研究「購物車計算錯誤」
+要推理：
+- 記錄每個項目的價格和數量
+- 記錄累計總和
+- 逐步追蹤邏輯
 </example>
 
-**2. You have all the information needed**
-- The bug is reproducible
-- You can read all relevant code
-- No external dependencies involved
+**2. 你有需要的所有資訊**
+- 錯誤可以重現
+- 你可以閱讀所有相關程式碼
+- 沒有涉及外部相依性
 
-**Approach**: Use investigation techniques
-- Binary search to narrow down
-- Minimal reproduction
-- Working backwards
-- Add observability
+**方法**：使用調查技術
+- 二分搜尋來縮小範圍
+- 最小重現
+- 反向推導
+- 增加可觀測性
 
-**3. It's a logic error, not a knowledge gap**
-- Off-by-one errors
-- Wrong conditional
-- State management issue
-- Data transformation bug
+**3. 這是邏輯錯誤，不是知識空白**
+- 差一錯誤
+- 錯誤的條件判斷
+- 狀態管理問題
+- 資料轉換錯誤
 
-**Approach**: Trace the logic carefully
-- Print intermediate values
-- Check assumptions
-- Verify each step
+**方法**：仔細追蹤邏輯
+- 印出中間值
+- 檢查假設
+- 驗證每個步驟
 
-**4. The answer is in the behavior, not the documentation**
-- "What is this function actually doing?"
-- "Why is this value null?"
-- "When does this code execute?"
+**4. 答案在行為中，不是文件中**
+- 「這個函式實際上在做什麼？」
+- 「為什麼這個值是 null？」
+- 「這段程式碼何時執行？」
 
-**Approach**: Observe the actual behavior
-- Add logging
-- Use a debugger
-- Test with different inputs
+**方法**：觀察實際行為
+- 加入日誌
+- 使用除錯器
+- 用不同的輸入測試
 
 </reasoning_signals>
 
 
 <research_how>
 
-**Web Search - When and How**
+**網路搜尋——何時及如何使用**
 
-**When**:
-- Error messages
-- Library-specific questions
-- "How to X in framework Y"
-- Troubleshooting platform issues
+**何時**：
+- 錯誤訊息
+- 函式庫特定問題
+- 「如何在框架 Y 中做 X」
+- 平台問題排查
 
-**How**:
-- Use exact error messages in quotes: `"Cannot read property 'map' of undefined"`
-- Include framework/library version: `"react 18 useEffect behavior"`
-- Add "github issue" for known bugs: `"prisma connection pool github issue"`
-- Add year for recent changes: `"nextjs 14 middleware 2024"`
+**如何**：
+- 用引號搜尋確切錯誤訊息：`"Cannot read property 'map' of undefined"`
+- 包含框架/函式庫版本：`"react 18 useEffect behavior"`
+- 對已知錯誤加入「github issue」：`"prisma connection pool github issue"`
+- 對最近變更加入年份：`"nextjs 14 middleware 2024"`
 
-**Good search queries**:
+**好的搜尋查詢**：
 - `"ECONNREFUSED" node.js postgres`
 - `"Maximum update depth exceeded" react hooks`
 - `typescript generic constraints examples`
 
-**Bad search queries**:
-- `my code doesn't work` (too vague)
-- `bug in react` (too broad)
-- `help` (useless)
+**壞的搜尋查詢**：
+- `my code doesn't work`（太模糊）
+- `bug in react`（太廣泛）
+- `help`（沒用）
 
-**Context7 MCP - When and How**
+**Context7 MCP——何時及如何使用**
 
-**When**:
-- Need API reference
-- Understanding library concepts
-- Finding specific function signatures
-- Learning correct usage patterns
+**何時**：
+- 需要 API 參考
+- 理解函式庫概念
+- 尋找特定函式簽名
+- 學習正確的使用模式
 
-**How**:
+**如何**：
 ```
-Use mcp__context7__resolve-library-id with library name
-Then mcp__context7__get-library-docs with library ID
-Ask specific questions about the library
+使用 mcp__context7__resolve-library-id 搭配函式庫名稱
+然後使用 mcp__context7__get-library-docs 搭配函式庫 ID
+問關於函式庫的具體問題
 ```
 
-**Good uses**:
-- "How do I use Prisma transactions?"
-- "What are the parameters for stripe.customers.create?"
-- "How does Express middleware error handling work?"
+**好的用法**：
+- 「如何使用 Prisma transactions？」
+- 「stripe.customers.create 的參數是什麼？」
+- 「Express middleware 錯誤處理如何運作？」
 
-**Bad uses**:
-- "Fix my bug" (too vague, Context7 provides docs not debugging)
-- "Why isn't my code working?" (need to research specific concepts, not general debugging)
+**壞的用法**：
+- 「修復我的錯誤」（太模糊，Context7 提供文件不是除錯）
+- 「為什麼我的程式碼不運作？」（需要研究具體概念，不是一般除錯）
 
-**GitHub Issues Search**
+**GitHub Issues 搜尋**
 
-**When**:
-- Experiencing behavior that seems like a bug
-- Library not working as documented
-- Looking for workarounds
+**何時**：
+- 遇到似乎是錯誤的行為
+- 函式庫不像文件說的那樣運作
+- 尋找變通方法
 
-**How**:
-- Search in the library's GitHub repo
-- Include relevant keywords
-- Check both open and closed issues
-- Look for issues with "bug" or "regression" labels
+**如何**：
+- 在函式庫的 GitHub repo 中搜尋
+- 包含相關關鍵字
+- 檢查開放和關閉的 issues
+- 尋找有「bug」或「regression」標籤的 issues
 
-**Official Documentation**
+**官方文件**
 
-**When**:
-- Learning how something should work
-- Checking if you're using API correctly
-- Understanding configuration options
-- Finding migration guides
+**何時**：
+- 學習某些東西應該如何運作
+- 檢查你是否正確使用 API
+- 理解設定選項
+- 尋找遷移指南
 
-**How**:
-- Start with official docs, not blog posts
-- Check version-specific docs
-- Read examples and guides, not just API reference
-- Look for "Common Pitfalls" or "Troubleshooting" sections
+**如何**：
+- 從官方文件開始，不是部落格文章
+- 查閱版本特定文件
+- 閱讀範例和指南，不只是 API 參考
+- 尋找「常見陷阱」或「疑難排解」章節
 
 </research_how>
 
 
 <balance>
 
-**The research trap**: Spending hours reading docs about topics tangential to your bug
-- You think it's a caching issue, so you read all about cache invalidation
-- But the actual bug is a typo in a variable name
+**研究陷阱**：花數小時閱讀與你的錯誤無關的主題文件
+- 你認為是快取問題，所以你讀了所有關於快取失效的資料
+- 但實際的錯誤是變數名稱的拼寫錯誤
 
-**The reasoning trap**: Spending hours reading code when the answer is well-documented
-- You're debugging why auth doesn't work
-- The docs clearly explain the setup you missed
-- You could have found it in 5 minutes of reading
+**推理陷阱**：花數小時閱讀程式碼，但答案有良好的文件
+- 你在除錯為什麼認證不運作
+- 文件清楚解釋了你遺漏的設置
+- 你本可以在 5 分鐘的閱讀中找到它
 
-**The balance**:
+**平衡**：
 
-1. **Start with quick research** (5-10 minutes)
-   - Search the error message
-   - Check official docs for the feature you're using
-   - Skim recent issues
+1. **從快速研究開始**（5-10 分鐘）
+   - 搜尋錯誤訊息
+   - 查閱你使用的功能的官方文件
+   - 瀏覽最近的 issues
 
-2. **If research doesn't yield answers, switch to reasoning**
-   - Add logging
-   - Trace execution
-   - Form hypotheses
+2. **如果研究沒有答案，切換到推理**
+   - 加入日誌
+   - 追蹤執行
+   - 形成假設
 
-3. **If reasoning reveals knowledge gaps, research those specific gaps**
-   - "I need to understand how WebSocket reconnection works"
-   - "I need to know if this library supports transactions"
+3. **如果推理揭示知識空白，研究那些具體的空白**
+   - 「我需要理解 WebSocket 重連如何運作」
+   - 「我需要知道這個函式庫是否支援 transactions」
 
-4. **Alternate as needed**
-   - Research → reveals what to investigate
-   - Reasoning → reveals what to research
-   - Keep switching based on what you learn
+4. **按需要交替**
+   - 研究 → 揭示要調查什麼
+   - 推理 → 揭示要研究什麼
+   - 根據你學到的持續切換
 
 <example>
-**Bug**: Real-time updates stop working after 1 hour
+**錯誤**：即時更新在 1 小時後停止運作
 
-**Start with research** (5 min):
-- Search: "websocket connection drops after 1 hour"
-- Find: Common issue with load balancers having connection timeouts
+**從研究開始**（5 分鐘）：
+- 搜尋：「websocket connection drops after 1 hour」
+- 發現：負載平衡器有連線逾時是常見問題
 
-**Switch to reasoning**:
-- Check if you're using a load balancer: YES
-- Check load balancer timeout setting: 3600 seconds (1 hour)
-- Hypothesis: Load balancer is killing the connection
+**切換到推理**：
+- 檢查是否使用負載平衡器：是
+- 檢查負載平衡器逾時設定：3600 秒（1 小時）
+- 假設：負載平衡器正在終止連線
 
-**Quick research**:
-- Search: "websocket load balancer timeout fix"
-- Find: Implement heartbeat/ping to keep connection alive
+**快速研究**：
+- 搜尋：「websocket load balancer timeout fix」
+- 發現：實作心跳/ping 來保持連線活躍
 
-**Reasoning**:
-- Check if library supports heartbeat: YES
-- Implement ping every 30 seconds
-- Test: Connection stays alive for 3+ hours
+**推理**：
+- 檢查函式庫是否支援心跳：是
+- 實作每 30 秒 ping
+- 測試：連線保持活躍超過 3 小時
 
-**Total time**: 20 minutes (research: 10 min, reasoning: 10 min)
-**Success**: Found and fixed the issue
+**總時間**：20 分鐘（研究：10 分鐘，推理：10 分鐘）
+**成功**：找到並修復了問題
 
 vs
 
-**Wrong approach**: Spend 2 hours reading WebSocket spec
-- Learned a lot about WebSocket protocol
-- Didn't solve the problem (it was a config issue)
+**錯誤方法**：花 2 小時閱讀 WebSocket 規範
+- 學了很多關於 WebSocket 協議
+- 沒解決問題（它是設定問題）
 </example>
 
 </balance>
@@ -288,74 +288,74 @@ vs
 
 <decision_tree>
 ```
-Is this a error message I don't recognize?
-├─ YES → Web search the error message
-└─ NO ↓
+這是我不認識的錯誤訊息嗎？
+├─ 是 → 網路搜尋錯誤訊息
+└─ 否 ↓
 
-Is this library/framework behavior I don't understand?
-├─ YES → Check docs (Context7 or official docs)
-└─ NO ↓
+這是我不理解的函式庫/框架行為嗎？
+├─ 是 → 查閱文件（Context7 或官方文件）
+└─ 否 ↓
 
-Is this code I/my team wrote?
-├─ YES → Reason through it (logging, tracing, hypothesis testing)
-└─ NO ↓
+這是我/我團隊寫的程式碼嗎？
+├─ 是 → 推理（日誌、追蹤、假設測試）
+└─ 否 ↓
 
-Is this a platform/environment difference?
-├─ YES → Research platform-specific behavior
-└─ NO ↓
+這是平台/環境差異嗎？
+├─ 是 → 研究平台特定行為
+└─ 否 ↓
 
-Can I observe the behavior directly?
-├─ YES → Add observability and reason through it
-└─ NO → Research the domain/concept first, then reason
+我能直接觀察行為嗎？
+├─ 是 → 增加可觀測性並推理
+└─ 否 → 先研究領域/概念，然後推理
 ```
 </decision_tree>
 
 
 <red_flags>
 
-**You're researching too much if**:
-- You've read 20 blog posts but haven't looked at your code
-- You understand the theory but haven't traced your actual execution
-- You're learning about edge cases that don't apply to your situation
-- You've been reading for 30+ minutes without testing anything
+**你研究太多如果**：
+- 你讀了 20 篇部落格文章但沒看你的程式碼
+- 你理解理論但沒追蹤你實際的執行
+- 你在學習不適用於你情況的邊界情況
+- 你已經閱讀了 30 分鐘以上卻沒測試任何東西
 
-**You're reasoning too much if**:
-- You've been staring at code for an hour without progress
-- You keep finding things you don't understand and guessing
-- You're debugging library internals (that's research territory)
-- The error message is clearly from a library you don't know
+**你推理太多如果**：
+- 你盯著程式碼一小時沒有進展
+- 你不斷發現你不理解的東西然後猜測
+- 你在除錯函式庫內部（那是研究領域）
+- 錯誤訊息明顯來自你不認識的函式庫
 
-**You're doing it right if**:
-- You alternate between research and reasoning
-- Each research session answers a specific question
-- Each reasoning session tests a specific hypothesis
-- You're making steady progress toward understanding
+**你做對了如果**：
+- 你在研究和推理之間交替
+- 每次研究會話回答一個具體問題
+- 每次推理會話測試一個具體假設
+- 你朝著理解穩定前進
 
 </red_flags>
 
 
 <mindset>
 
-**Good researchers ask**:
-- "What specific question do I need answered?"
-- "Where is the authoritative source for this?"
-- "Is this a known issue or unique to my code?"
-- "What version-specific information do I need?"
+**好的研究者問**：
+- 「我需要回答什麼具體問題？」
+- 「這個的權威來源在哪裡？」
+- 「這是已知問題還是我的程式碼獨有的？」
+- 「我需要什麼版本特定資訊？」
 
-**Good reasoners ask**:
-- "What is actually happening in my code?"
-- "What am I assuming that might be wrong?"
-- "How can I observe this behavior directly?"
-- "What experiment would test my hypothesis?"
+**好的推理者問**：
+- 「我的程式碼中實際發生了什麼？」
+- 「我假設了什麼可能是錯的？」
+- 「我如何直接觀察這個行為？」
+- 「什麼實驗能測試我的假設？」
 
-**Great debuggers do both**:
-- Research to fill knowledge gaps
-- Reason to understand actual behavior
-- Switch fluidly based on what they learn
-- Never stuck in one mode
+**優秀的除錯者兩者兼顧**：
+- 研究來填補知識空白
+- 推理來理解實際行為
+- 根據他們學到的流暢切換
+- 永不卡在一種模式
 
-**The goal**: Minimum time to maximum understanding.
-- Research what you don't know
-- Reason through what you can observe
-- Fix what you understand
+**目標**：最短時間達到最大理解。
+- 研究你不知道的
+- 推理你能觀察的
+- 修復你理解的
 </mindset>

@@ -1,57 +1,57 @@
 <golden_rule>
-Show your skill to someone with minimal context and ask them to follow the instructions. If they're confused, Claude will likely be too.
+將你的技能展示給缺乏上下文的人，請他們遵循指令。如果他們感到困惑，Claude 很可能也會。
 </golden_rule>
 
 <overview>
-Clarity and directness are fundamental to effective skill authoring. Clear instructions reduce errors, improve execution quality, and minimize token waste.
+清晰和直接是有效技能撰寫的基礎。清晰的指令減少錯誤、提高執行品質並最小化 token 浪費。
 </overview>
 
 <guidelines>
 <contextual_information>
-Give Claude contextual information that frames the task:
+給 Claude 框架任務的上下文資訊：
 
-- What the task results will be used for
-- What audience the output is meant for
-- What workflow the task is part of
-- The end goal or what successful completion looks like
+- 任務結果將用於什麼
+- 輸出的目標受眾是誰
+- 任務是哪個工作流程的一部分
+- 最終目標或成功完成的樣子
 
-Context helps Claude make better decisions and produce more appropriate outputs.
+上下文幫助 Claude 做出更好的決策並產生更適當的輸出。
 
 <example>
 ```xml
 <context>
-This analysis will be presented to investors who value transparency and actionable insights. Focus on financial metrics and clear recommendations.
+此分析將呈現給重視透明度和可行動洞察的投資者。聚焦於財務指標和清晰的建議。
 </context>
 ```
 </example>
 </contextual_information>
 
 <specificity>
-Be specific about what you want Claude to do. If you want code only and nothing else, say so.
+具體說明你希望 Claude 做什麼。如果你只想要程式碼而不要其他東西，就這樣說。
 
-**Vague**: "Help with the report"
-**Specific**: "Generate a markdown report with three sections: Executive Summary, Key Findings, Recommendations"
+**模糊**：「幫助處理報告」
+**具體**：「生成一份包含三個區段的 markdown 報告：執行摘要、主要發現、建議」
 
-**Vague**: "Process the data"
-**Specific**: "Extract customer names and email addresses from the CSV file, removing duplicates, and save to JSON format"
+**模糊**：「處理資料」
+**具體**：「從 CSV 檔案中提取客戶名稱和電子郵件地址，移除重複項，並儲存為 JSON 格式」
 
-Specificity eliminates ambiguity and reduces iteration cycles.
+具體性消除歧義並減少迭代週期。
 </specificity>
 
 <sequential_steps>
-Provide instructions as sequential steps. Use numbered lists or bullet points.
+將指令作為順序步驟提供。使用編號列表或項目符號。
 
 ```xml
 <workflow>
-1. Extract data from source file
-2. Transform to target format
-3. Validate transformation
-4. Save to output file
-5. Verify output correctness
+1. 從來源檔案提取資料
+2. 轉換為目標格式
+3. 驗證轉換
+4. 儲存到輸出檔案
+5. 驗證輸出正確性
 </workflow>
 ```
 
-Sequential steps create clear expectations and reduce the chance Claude skips important operations.
+順序步驟建立清晰的期望並減少 Claude 跳過重要操作的機會。
 </sequential_steps>
 </guidelines>
 
@@ -59,74 +59,74 @@ Sequential steps create clear expectations and reduce the chance Claude skips im
 <unclear_example>
 ```xml
 <quick_start>
-Please remove all personally identifiable information from these customer feedback messages: {{FEEDBACK_DATA}}
+請從這些客戶回饋訊息中移除所有個人可識別資訊：{{FEEDBACK_DATA}}
 </quick_start>
 ```
 
-**Problems**:
-- What counts as PII?
-- What should replace PII?
-- What format should the output be?
-- What if no PII is found?
-- Should product names be redacted?
+**問題**：
+- 什麼算是 PII？
+- 應該用什麼取代 PII？
+- 輸出應該是什麼格式？
+- 如果沒有找到 PII 怎麼辦？
+- 產品名稱應該被編輯嗎？
 </unclear_example>
 
 <clear_example>
 ```xml
 <objective>
-Anonymize customer feedback for quarterly review presentation.
+為季度審查簡報匿名化客戶回饋。
 </objective>
 
 <quick_start>
 <instructions>
-1. Replace all customer names with "CUSTOMER_[ID]" (e.g., "Jane Doe" → "CUSTOMER_001")
-2. Replace email addresses with "EMAIL_[ID]@example.com"
-3. Redact phone numbers as "PHONE_[ID]"
-4. If a message mentions a specific product (e.g., "AcmeCloud"), leave it intact
-5. If no PII is found, copy the message verbatim
-6. Output only the processed messages, separated by "---"
+1. 將所有客戶名稱替換為「CUSTOMER_[ID]」（例如，「Jane Doe」→「CUSTOMER_001」）
+2. 將電子郵件地址替換為「EMAIL_[ID]@example.com」
+3. 將電話號碼編輯為「PHONE_[ID]」
+4. 如果訊息提及特定產品（例如「AcmeCloud」），保持原樣
+5. 如果沒有找到 PII，逐字複製訊息
+6. 只輸出處理後的訊息，以「---」分隔
 </instructions>
 
-Data to process: {{FEEDBACK_DATA}}
+要處理的資料：{{FEEDBACK_DATA}}
 </quick_start>
 
 <success_criteria>
-- All customer names replaced with IDs
-- All emails and phones redacted
-- Product names preserved
-- Output format matches specification
+- 所有客戶名稱替換為 ID
+- 所有電子郵件和電話已編輯
+- 產品名稱保留
+- 輸出格式符合規格
 </success_criteria>
 ```
 
-**Why this is better**:
-- States the purpose (quarterly review)
-- Provides explicit step-by-step rules
-- Defines output format clearly
-- Specifies edge cases (product names, no PII found)
-- Defines success criteria
+**為什麼這樣更好**：
+- 陳述目的（季度審查）
+- 提供明確的逐步規則
+- 清楚定義輸出格式
+- 指定邊緣情況（產品名稱、沒有找到 PII）
+- 定義成功標準
 </clear_example>
 </example_comparison>
 
 <key_differences>
-The clear version:
-- States the purpose (quarterly review)
-- Provides explicit step-by-step rules
-- Defines output format
-- Specifies edge cases (product names, no PII found)
-- Includes success criteria
+清晰版本：
+- 陳述目的（季度審查）
+- 提供明確的逐步規則
+- 定義輸出格式
+- 指定邊緣情況（產品名稱、沒有找到 PII）
+- 包含成功標準
 
-The unclear version leaves all these decisions to Claude, increasing the chance of misalignment with expectations.
+不清晰版本將所有這些決策留給 Claude，增加了與期望不一致的機會。
 </key_differences>
 
 <show_dont_just_tell>
 <principle>
-When format matters, show an example rather than just describing it.
+當格式重要時，展示範例而不只是描述它。
 </principle>
 
 <telling_example>
 ```xml
 <commit_messages>
-Generate commit messages in conventional format with type, scope, and description.
+以約定格式生成包含類型、範圍和描述的提交訊息。
 </commit_messages>
 ```
 </telling_example>
@@ -134,10 +134,10 @@ Generate commit messages in conventional format with type, scope, and descriptio
 <showing_example>
 ```xml
 <commit_message_format>
-Generate commit messages following these examples:
+生成遵循這些範例的提交訊息：
 
 <example number="1">
-<input>Added user authentication with JWT tokens</input>
+<input>添加了使用 JWT token 的使用者認證</input>
 <output>
 ```
 feat(auth): implement JWT-based authentication
@@ -148,7 +148,7 @@ Add login endpoint and token validation middleware
 </example>
 
 <example number="2">
-<input>Fixed bug where dates displayed incorrectly in reports</input>
+<input>修復了報告中日期顯示不正確的錯誤</input>
 <output>
 ```
 fix(reports): correct date formatting in timezone conversion
@@ -158,59 +158,59 @@ Use UTC timestamps consistently across report generation
 </output>
 </example>
 
-Follow this style: type(scope): brief description, then detailed explanation.
+遵循此風格：type(scope): 簡短描述，然後詳細說明。
 </commit_message_format>
 ```
 </showing_example>
 
 <why_showing_works>
-Examples communicate nuances that text descriptions can't:
-- Exact formatting (spacing, capitalization, punctuation)
-- Tone and style
-- Level of detail
-- Pattern across multiple cases
+範例傳達文字描述無法傳達的細微差別：
+- 精確格式（間距、大小寫、標點符號）
+- 語氣和風格
+- 細節程度
+- 跨多個案例的模式
 
-Claude learns patterns from examples more reliably than from descriptions.
+Claude 從範例學習模式比從描述更可靠。
 </why_showing_works>
 </show_dont_just_tell>
 
 <avoid_ambiguity>
 <principle>
-Eliminate words and phrases that create ambiguity or leave decisions open.
+消除造成歧義或留下開放決策的詞語和短語。
 </principle>
 
 <ambiguous_phrases>
-❌ **"Try to..."** - Implies optional
-✅ **"Always..."** or **"Never..."** - Clear requirement
+❌ **「嘗試...」** - 暗示是可選的
+✅ **「始終...」** 或 **「永遠不要...」** - 清晰的要求
 
-❌ **"Should probably..."** - Unclear obligation
-✅ **"Must..."** or **"May optionally..."** - Clear obligation level
+❌ **「應該可能...」** - 不清楚的義務
+✅ **「必須...」** 或 **「可以選擇性地...」** - 清晰的義務等級
 
-❌ **"Generally..."** - When are exceptions allowed?
-✅ **"Always... except when..."** - Clear rule with explicit exceptions
+❌ **「一般來說...」** - 什麼時候允許例外？
+✅ **「始終... 除非...」** - 帶明確例外的清晰規則
 
-❌ **"Consider..."** - Should Claude always do this or only sometimes?
-✅ **"If X, then Y"** or **"Always..."** - Clear conditions
+❌ **「考慮...」** - Claude 應該總是這樣做還是只有時候？
+✅ **「如果 X，則 Y」** 或 **「始終...」** - 清晰的條件
 </ambiguous_phrases>
 
 <example>
-❌ **Ambiguous**:
+❌ **模糊**：
 ```xml
 <validation>
-You should probably validate the output and try to fix any errors.
+你應該可能驗證輸出並嘗試修復任何錯誤。
 </validation>
 ```
 
-✅ **Clear**:
+✅ **清晰**：
 ```xml
 <validation>
-Always validate output before proceeding:
+在繼續之前始終驗證輸出：
 
 ```bash
 python scripts/validate.py output_dir/
 ```
 
-If validation fails, fix errors and re-validate. Only proceed when validation passes with zero errors.
+如果驗證失敗，修復錯誤並重新驗證。只有在驗證通過且零錯誤時才繼續。
 </validation>
 ```
 </example>
@@ -218,33 +218,33 @@ If validation fails, fix errors and re-validate. Only proceed when validation pa
 
 <define_edge_cases>
 <principle>
-Anticipate edge cases and define how to handle them. Don't leave Claude guessing.
+預期邊緣情況並定義如何處理它們。不要讓 Claude 猜測。
 </principle>
 
 <without_edge_cases>
 ```xml
 <quick_start>
-Extract email addresses from the text file and save to a JSON array.
+從文字檔案中提取電子郵件地址並儲存到 JSON 陣列。
 </quick_start>
 ```
 
-**Questions left unanswered**:
-- What if no emails are found?
-- What if the same email appears multiple times?
-- What if emails are malformed?
-- What JSON format exactly?
+**未回答的問題**：
+- 如果沒有找到電子郵件怎麼辦？
+- 如果同一個電子郵件出現多次怎麼辦？
+- 如果電子郵件格式不正確怎麼辦？
+- 確切的 JSON 格式是什麼？
 </without_edge_cases>
 
 <with_edge_cases>
 ```xml
 <quick_start>
-Extract email addresses from the text file and save to a JSON array.
+從文字檔案中提取電子郵件地址並儲存到 JSON 陣列。
 
 <edge_cases>
-- **No emails found**: Save empty array `[]`
-- **Duplicate emails**: Keep only unique emails
-- **Malformed emails**: Skip invalid formats, log to stderr
-- **Output format**: Array of strings, one email per element
+- **沒有找到電子郵件**：儲存空陣列 `[]`
+- **重複電子郵件**：只保留唯一電子郵件
+- **格式不正確的電子郵件**：跳過無效格式，記錄到 stderr
+- **輸出格式**：字串陣列，每個元素一個電子郵件
 </edge_cases>
 
 <example_output>
@@ -262,13 +262,13 @@ Extract email addresses from the text file and save to a JSON array.
 
 <output_format_specification>
 <principle>
-When output format matters, specify it precisely. Show examples.
+當輸出格式重要時，精確指定它。展示範例。
 </principle>
 
 <vague_format>
 ```xml
 <output>
-Generate a report with the analysis results.
+生成一份包含分析結果的報告。
 </output>
 ```
 </vague_format>
@@ -276,33 +276,33 @@ Generate a report with the analysis results.
 <specific_format>
 ```xml
 <output_format>
-Generate a markdown report with this exact structure:
+生成一份具有此精確結構的 markdown 報告：
 
 ```markdown
-# Analysis Report: [Title]
+# 分析報告：[標題]
 
-## Executive Summary
-[1-2 paragraphs summarizing key findings]
+## 執行摘要
+[1-2 段總結主要發現]
 
-## Key Findings
-- Finding 1 with supporting data
-- Finding 2 with supporting data
-- Finding 3 with supporting data
+## 主要發現
+- 發現 1 及支持資料
+- 發現 2 及支持資料
+- 發現 3 及支持資料
 
-## Recommendations
-1. Specific actionable recommendation
-2. Specific actionable recommendation
+## 建議
+1. 具體可行動的建議
+2. 具體可行動的建議
 
-## Appendix
-[Raw data and detailed calculations]
+## 附錄
+[原始資料和詳細計算]
 ```
 
-**Requirements**:
-- Use exactly these section headings
-- Executive summary must be 1-2 paragraphs
-- List 3-5 key findings
-- Provide 2-4 recommendations
-- Include appendix with source data
+**要求**：
+- 使用完全這些區段標題
+- 執行摘要必須是 1-2 段
+- 列出 3-5 個主要發現
+- 提供 2-4 個建議
+- 包含帶來源資料的附錄
 </output_format>
 ```
 </specific_format>
@@ -310,220 +310,220 @@ Generate a markdown report with this exact structure:
 
 <decision_criteria>
 <principle>
-When Claude must make decisions, provide clear criteria.
+當 Claude 必須做決定時，提供清晰的標準。
 </principle>
 
 <no_criteria>
 ```xml
 <workflow>
-Analyze the data and decide which visualization to use.
+分析資料並決定使用哪種視覺化。
 </workflow>
 ```
 
-**Problem**: What factors should guide this decision?
+**問題**：什麼因素應該指導這個決定？
 </no_criteria>
 
 <with_criteria>
 ```xml
 <workflow>
-Analyze the data and select appropriate visualization:
+分析資料並選擇適當的視覺化：
 
 <decision_criteria>
-**Use bar chart when**:
-- Comparing quantities across categories
-- Fewer than 10 categories
-- Exact values matter
+**使用長條圖當**：
+- 比較類別間的數量
+- 少於 10 個類別
+- 精確值很重要
 
-**Use line chart when**:
-- Showing trends over time
-- Continuous data
-- Pattern recognition matters more than exact values
+**使用折線圖當**：
+- 顯示隨時間的趨勢
+- 連續資料
+- 模式識別比精確值更重要
 
-**Use scatter plot when**:
-- Showing relationship between two variables
-- Looking for correlations
-- Individual data points matter
+**使用散佈圖當**：
+- 顯示兩個變數之間的關係
+- 尋找相關性
+- 個別資料點很重要
 </decision_criteria>
 </workflow>
 ```
 
-**Benefits**: Claude has objective criteria for making the decision rather than guessing.
+**好處**：Claude 有客觀標準來做決定，而不是猜測。
 </with_criteria>
 </decision_criteria>
 
 <constraints_and_requirements>
 <principle>
-Clearly separate "must do" from "nice to have" from "must not do".
+清楚區分「必須做」、「最好有」和「必須不做」。
 </principle>
 
 <unclear_requirements>
 ```xml
 <requirements>
-The report should include financial data, customer metrics, and market analysis. It would be good to have visualizations. Don't make it too long.
+報告應該包含財務資料、客戶指標和市場分析。如果有視覺化會很好。不要弄得太長。
 </requirements>
 ```
 
-**Problems**:
-- Are all three content types required?
-- Are visualizations optional or required?
-- How long is "too long"?
+**問題**：
+- 三種內容類型都是必要的嗎？
+- 視覺化是可選還是必要的？
+- 多長算「太長」？
 </unclear_requirements>
 
 <clear_requirements>
 ```xml
 <requirements>
 <must_have>
-- Financial data (revenue, costs, profit margins)
-- Customer metrics (acquisition, retention, lifetime value)
-- Market analysis (competition, trends, opportunities)
-- Maximum 5 pages
+- 財務資料（收入、成本、利潤率）
+- 客戶指標（獲取、留存、終身價值）
+- 市場分析（競爭、趨勢、機會）
+- 最多 5 頁
 </must_have>
 
 <nice_to_have>
-- Charts and visualizations
-- Industry benchmarks
-- Future projections
+- 圖表和視覺化
+- 產業基準
+- 未來預測
 </nice_to_have>
 
 <must_not>
-- Include confidential customer names
-- Exceed 5 pages
-- Use technical jargon without definitions
+- 包含機密客戶名稱
+- 超過 5 頁
+- 使用未定義的技術術語
 </must_not>
 </requirements>
 ```
 
-**Benefits**: Clear priorities and constraints prevent misalignment.
+**好處**：清晰的優先順序和約束防止不一致。
 </clear_requirements>
 </constraints_and_requirements>
 
 <success_criteria>
 <principle>
-Define what success looks like. How will Claude know it succeeded?
+定義成功的樣子。Claude 如何知道它成功了？
 </principle>
 
 <without_success_criteria>
 ```xml
 <objective>
-Process the CSV file and generate a report.
+處理 CSV 檔案並生成報告。
 </objective>
 ```
 
-**Problem**: When is this task complete? What defines success?
+**問題**：這個任務什麼時候完成？什麼定義成功？
 </without_success_criteria>
 
 <with_success_criteria>
 ```xml
 <objective>
-Process the CSV file and generate a summary report.
+處理 CSV 檔案並生成摘要報告。
 </objective>
 
 <success_criteria>
-- All rows in CSV successfully parsed
-- No data validation errors
-- Report generated with all required sections
-- Report saved to output/report.md
-- Output file is valid markdown
-- Process completes without errors
+- CSV 中所有行成功解析
+- 無資料驗證錯誤
+- 生成包含所有必要區段的報告
+- 報告儲存到 output/report.md
+- 輸出檔案是有效的 markdown
+- 過程無錯誤完成
 </success_criteria>
 ```
 
-**Benefits**: Clear completion criteria eliminate ambiguity about when the task is done.
+**好處**：清晰的完成標準消除任務何時完成的歧義。
 </with_success_criteria>
 </success_criteria>
 
 <testing_clarity>
 <principle>
-Test your instructions by asking: "Could I hand these instructions to a junior developer and expect correct results?"
+透過問自己測試你的指令：「我能把這些指令交給初級開發人員並期待正確的結果嗎？」
 </principle>
 
 <testing_process>
-1. Read your skill instructions
-2. Remove context only you have (project knowledge, unstated assumptions)
-3. Identify ambiguous terms or vague requirements
-4. Add specificity where needed
-5. Test with someone who doesn't have your context
-6. Iterate based on their questions and confusion
+1. 閱讀你的技能指令
+2. 移除只有你有的上下文（專案知識、未陳述的假設）
+3. 識別模糊的術語或模糊的要求
+4. 在需要的地方添加具體性
+5. 與缺乏你的上下文的人測試
+6. 根據他們的問題和困惑迭代
 
-If a human with minimal context struggles, Claude will too.
+如果缺乏上下文的人有困難，Claude 也會。
 </testing_process>
 </testing_clarity>
 
 <practical_examples>
 <example domain="data_processing">
-❌ **Unclear**:
+❌ **不清晰**：
 ```xml
 <quick_start>
-Clean the data and remove bad entries.
+清理資料並移除壞條目。
 </quick_start>
 ```
 
-✅ **Clear**:
+✅ **清晰**：
 ```xml
 <quick_start>
 <data_cleaning>
-1. Remove rows where required fields (name, email, date) are empty
-2. Standardize date format to YYYY-MM-DD
-3. Remove duplicate entries based on email address
-4. Validate email format (must contain @ and domain)
-5. Save cleaned data to output/cleaned_data.csv
+1. 移除必要欄位（name、email、date）為空的行
+2. 將日期格式標準化為 YYYY-MM-DD
+3. 根據電子郵件地址移除重複條目
+4. 驗證電子郵件格式（必須包含 @ 和網域）
+5. 將清理後的資料儲存到 output/cleaned_data.csv
 </data_cleaning>
 
 <success_criteria>
-- No empty required fields
-- All dates in YYYY-MM-DD format
-- No duplicate emails
-- All emails valid format
-- Output file created successfully
+- 無空的必要欄位
+- 所有日期為 YYYY-MM-DD 格式
+- 無重複電子郵件
+- 所有電子郵件格式有效
+- 輸出檔案成功建立
 </success_criteria>
 </quick_start>
 ```
 </example>
 
 <example domain="code_generation">
-❌ **Unclear**:
+❌ **不清晰**：
 ```xml
 <quick_start>
-Write a function to process user input.
+撰寫一個處理使用者輸入的函式。
 </quick_start>
 ```
 
-✅ **Clear**:
+✅ **清晰**：
 ```xml
 <quick_start>
 <function_specification>
-Write a Python function with this signature:
+撰寫一個具有此簽名的 Python 函式：
 
 ```python
 def process_user_input(raw_input: str) -> dict:
     """
-    Validate and parse user input.
+    驗證並解析使用者輸入。
 
     Args:
-        raw_input: Raw string from user (format: "name:email:age")
+        raw_input: 來自使用者的原始字串（格式：「name:email:age」）
 
     Returns:
-        dict with keys: name (str), email (str), age (int)
+        具有 keys 的 dict：name (str)、email (str)、age (int)
 
     Raises:
-        ValueError: If input format is invalid
+        ValueError: 如果輸入格式無效
     """
 ```
 
-**Requirements**:
-- Split input on colon delimiter
-- Validate email contains @ and domain
-- Convert age to integer, raise ValueError if not numeric
-- Return dictionary with specified keys
-- Include docstring and type hints
+**要求**：
+- 使用冒號分隔符分割輸入
+- 驗證電子郵件包含 @ 和網域
+- 將年齡轉換為整數，如果不是數字則引發 ValueError
+- 返回具有指定 keys 的字典
+- 包含 docstring 和類型提示
 </function_specification>
 
 <success_criteria>
-- Function signature matches specification
-- All validation checks implemented
-- Proper error handling for invalid input
-- Type hints included
-- Docstring included
+- 函式簽名符合規格
+- 所有驗證檢查已實作
+- 對無效輸入有正確的錯誤處理
+- 包含類型提示
+- 包含 docstring
 </success_criteria>
 </quick_start>
 ```

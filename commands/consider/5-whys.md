@@ -1,41 +1,41 @@
 ---
-description: Drill to root cause by asking why repeatedly
-argument-hint: [problem or leave blank for current context]
+description: 透過反覆追問「為什麼」來挖掘根本原因
+argument-hint: [問題或留空使用當前上下文]
 ---
 
 <objective>
-Apply the 5 Whys technique to $ARGUMENTS (or the current discussion if no arguments provided).
+將五個為什麼技術應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Keep asking "why" until you hit the root cause, not just symptoms.
+持續追問「為什麼」直到找到根本原因，而不只是表面症狀。
 </objective>
 
 <process>
-1. State the problem clearly
-2. Ask "Why does this happen?" - Answer 1
-3. Ask "Why?" about Answer 1 - Answer 2
-4. Ask "Why?" about Answer 2 - Answer 3
-5. Continue until you hit a root cause (usually 5 iterations, sometimes fewer)
-6. Identify actionable intervention at the root
+1. 清楚陳述問題
+2. 問「為什麼會發生這個情況？」- 答案 1
+3. 針對答案 1 問「為什麼？」- 答案 2
+4. 針對答案 2 問「為什麼？」- 答案 3
+5. 持續直到找到根本原因（通常是 5 次迭代，有時更少）
+6. 找出可在根本層面採取的行動
 </process>
 
 <output_format>
-**Problem:** [clear statement]
+**問題：**[清楚陳述]
 
-**Why 1:** [surface cause]
-**Why 2:** [deeper cause]
-**Why 3:** [even deeper]
-**Why 4:** [approaching root]
-**Why 5:** [root cause]
+**為什麼 1：**[表面原因]
+**為什麼 2：**[更深層原因]
+**為什麼 3：**[再更深層]
+**為什麼 4：**[接近根本]
+**為什麼 5：**[根本原因]
 
-**Root Cause:** [the actual thing to fix]
+**根本原因：**[真正需要修正的事情]
 
-**Intervention:** [specific action at the root level]
+**介入措施：**[在根本層面的具體行動]
 </output_format>
 
 <success_criteria>
-- Moves past symptoms to actual cause
-- Each "why" digs genuinely deeper
-- Stops when hitting actionable root (not infinite regress)
-- Intervention addresses root, not surface
-- Prevents same problem from recurring
+- 超越症狀找到實際原因
+- 每個「為什麼」都真正地更深入挖掘
+- 在找到可行動的根本原因時停止（而非無限回溯）
+- 介入措施針對根本，而非表面
+- 防止同樣的問題再次發生
 </success_criteria>

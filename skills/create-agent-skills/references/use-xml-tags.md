@@ -1,36 +1,36 @@
 <overview>
-Skills use pure XML structure for consistent parsing, efficient token usage, and improved Claude performance. This reference defines the required and conditional XML tags for skill authoring, along with intelligence rules for tag selection.
+技能使用純 XML 結構以確保一致的解析、高效的 token 使用和改進的 Claude 效能。本參考定義技能撰寫所需和條件性的 XML 標籤，以及標籤選擇的智慧規則。
 </overview>
 
 <critical_rule>
-**Remove ALL markdown headings (#, ##, ###) from skill body content.** Replace with semantic XML tags. Keep markdown formatting WITHIN content (bold, italic, lists, code blocks, links).
+**從技能主體內容中移除所有 markdown 標題（#、##、###）。** 用語義 XML 標籤取代。保留內容中的 markdown 格式（粗體、斜體、列表、程式碼區塊、連結）。
 </critical_rule>
 
 <required_tags>
-Every skill MUST have these three tags:
+每個技能必須有這三個標籤：
 
 <tag name="objective">
-**Purpose**: What the skill does and why it matters. Sets context and scope.
+**目的**：技能的功能和重要性。設定上下文和範圍。
 
-**Content**: 1-3 paragraphs explaining the skill's purpose, domain, and value proposition.
+**內容**：1-3 段解釋技能的目的、領域和價值主張。
 
-**Example**:
+**範例**：
 ```xml
 <objective>
-Extract text and tables from PDF files, fill forms, and merge documents using Python libraries. This skill provides patterns for common PDF operations without requiring external services or APIs.
+使用 Python 函式庫從 PDF 檔案中提取文字和表格、填寫表單並合併文件。本技能提供常見 PDF 操作的模式，無需外部服務或 API。
 </objective>
 ```
 </tag>
 
 <tag name="quick_start">
-**Purpose**: Immediate, actionable guidance. Gets Claude started quickly without reading advanced sections.
+**目的**：立即可行的指導。讓 Claude 快速開始而不需閱讀進階區段。
 
-**Content**: Minimal working example, essential commands, or basic usage pattern.
+**內容**：最小可運作的範例、基本指令或基本使用模式。
 
-**Example**:
+**範例**：
 ```xml
 <quick_start>
-Extract text with pdfplumber:
+使用 pdfplumber 提取文字：
 
 ```python
 import pdfplumber
@@ -42,101 +42,101 @@ with pdfplumber.open("file.pdf") as pdf:
 </tag>
 
 <tag name="success_criteria">
-**Purpose**: How to know the task worked. Defines completion criteria.
+**目的**：如何知道任務成功了。定義完成標準。
 
-**Alternative name**: `<when_successful>` (use whichever fits better)
+**替代名稱**：`<when_successful>`（使用較適合的那個）
 
-**Content**: Clear criteria for successful execution, validation steps, or expected outputs.
+**內容**：成功執行的清晰標準、驗證步驟或預期輸出。
 
-**Example**:
+**範例**：
 ```xml
 <success_criteria>
-A well-structured skill has:
+結構良好的技能具有：
 
-- Valid YAML frontmatter with descriptive name and description
-- Pure XML structure with no markdown headings in body
-- Required tags: objective, quick_start, success_criteria
-- Progressive disclosure (SKILL.md < 500 lines, details in reference files)
-- Real-world testing and iteration based on observed behavior
+- 有效的 YAML frontmatter，包含描述性名稱和描述
+- 純 XML 結構，主體中無 markdown 標題
+- 必要標籤：objective、quick_start、success_criteria
+- 漸進式揭露（SKILL.md < 500 行，細節在參考檔案中）
+- 基於觀察到的行為進行真實世界測試和迭代
 </success_criteria>
 ```
 </tag>
 </required_tags>
 
 <conditional_tags>
-Add these tags based on skill complexity and domain requirements:
+根據技能複雜度和領域需求添加這些標籤：
 
 <tag name="context">
-**When to use**: Background or situational information that Claude needs before starting.
+**何時使用**：Claude 在開始之前需要的背景或情境資訊。
 
-**Example**:
+**範例**：
 ```xml
 <context>
-The Facebook Marketing API uses a hierarchy: Account → Campaign → Ad Set → Ad. Each level has different configuration options and requires specific permissions. Always verify API access before making changes.
+Facebook Marketing API 使用層次結構：Account → Campaign → Ad Set → Ad。每個層級有不同的配置選項並需要特定權限。在進行變更之前始終驗證 API 存取權限。
 </context>
 ```
 </tag>
 
 <tag name="workflow">
-**When to use**: Step-by-step procedures, sequential operations, multi-step processes.
+**何時使用**：逐步程序、順序操作、多步驟流程。
 
-**Alternative name**: `<process>`
+**替代名稱**：`<process>`
 
-**Example**:
+**範例**：
 ```xml
 <workflow>
-1. **Analyze the form**: Run analyze_form.py to extract field definitions
-2. **Create field mapping**: Edit fields.json with values
-3. **Validate mapping**: Run validate_fields.py
-4. **Fill the form**: Run fill_form.py
-5. **Verify output**: Check generated PDF
+1. **分析表單**：執行 analyze_form.py 提取欄位定義
+2. **建立欄位映射**：編輯 fields.json 並填入值
+3. **驗證映射**：執行 validate_fields.py
+4. **填寫表單**：執行 fill_form.py
+5. **驗證輸出**：檢查生成的 PDF
 </workflow>
 ```
 </tag>
 
 <tag name="advanced_features">
-**When to use**: Deep-dive topics that most users won't need (progressive disclosure).
+**何時使用**：大多數使用者不需要的深入主題（漸進式揭露）。
 
-**Example**:
+**範例**：
 ```xml
 <advanced_features>
-**Custom styling**: See [styling.md](styling.md)
-**Template inheritance**: See [templates.md](templates.md)
-**API reference**: See [reference.md](reference.md)
+**自訂樣式**：參見 [styling.md](styling.md)
+**模板繼承**：參見 [templates.md](templates.md)
+**API 參考**：參見 [reference.md](reference.md)
 </advanced_features>
 ```
 </tag>
 
 <tag name="validation">
-**When to use**: Skills with verification steps, quality checks, or validation scripts.
+**何時使用**：具有驗證步驟、品質檢查或驗證腳本的技能。
 
-**Example**:
+**範例**：
 ```xml
 <validation>
-After making changes, validate immediately:
+更改後，立即驗證：
 
 ```bash
 python scripts/validate.py output_dir/
 ```
 
-Only proceed when validation passes. If errors occur, review and fix before continuing.
+只有在驗證通過時才繼續。如果發生錯誤，在繼續之前審查並修復。
 </validation>
 ```
 </tag>
 
 <tag name="examples">
-**When to use**: Multi-shot learning, input/output pairs, demonstrating patterns.
+**何時使用**：多樣本學習、輸入/輸出配對、展示模式。
 
-**Example**:
+**範例**：
 ```xml
 <examples>
 <example number="1">
-<input>User clicked signup button</input>
+<input>使用者點擊註冊按鈕</input>
 <output>track('signup_initiated', { source: 'homepage' })</output>
 </example>
 
 <example number="2">
-<input>Purchase completed</input>
+<input>購買完成</input>
 <output>track('purchase', { value: 49.99, currency: 'USD' })</output>
 </example>
 </examples>
@@ -144,59 +144,59 @@ Only proceed when validation passes. If errors occur, review and fix before cont
 </tag>
 
 <tag name="anti_patterns">
-**When to use**: Common mistakes that Claude should avoid.
+**何時使用**：Claude 應該避免的常見錯誤。
 
-**Example**:
+**範例**：
 ```xml
 <anti_patterns>
 <pitfall name="vague_descriptions">
-- ❌ "Helps with documents"
-- ✅ "Extract text and tables from PDF files"
+- ❌ 「幫助處理文件」
+- ✅ 「從 PDF 檔案中提取文字和表格」
 </pitfall>
 
 <pitfall name="too_many_options">
-- ❌ "You can use pypdf, or pdfplumber, or PyMuPDF..."
-- ✅ "Use pdfplumber for text extraction. For OCR, use pytesseract instead."
+- ❌ 「你可以使用 pypdf，或 pdfplumber，或 PyMuPDF...」
+- ✅ 「使用 pdfplumber 提取文字。對於 OCR，改用 pytesseract。」
 </pitfall>
 </anti_patterns>
 ```
 </tag>
 
 <tag name="security_checklist">
-**When to use**: Skills with security implications (API keys, payments, authentication).
+**何時使用**：具有安全影響的技能（API 金鑰、支付、認證）。
 
-**Example**:
+**範例**：
 ```xml
 <security_checklist>
-- Never log API keys or tokens
-- Always use environment variables for credentials
-- Validate all user input before API calls
-- Use HTTPS for all external requests
-- Check API response status before proceeding
+- 永遠不要記錄 API 金鑰或 token
+- 始終使用環境變數儲存憑證
+- 在 API 呼叫之前驗證所有使用者輸入
+- 對所有外部請求使用 HTTPS
+- 在繼續之前檢查 API 回應狀態
 </security_checklist>
 ```
 </tag>
 
 <tag name="testing">
-**When to use**: Testing workflows, test patterns, or validation steps.
+**何時使用**：測試工作流程、測試模式或驗證步驟。
 
-**Example**:
+**範例**：
 ```xml
 <testing>
-Test with all target models (Haiku, Sonnet, Opus):
+用所有目標模型測試（Haiku、Sonnet、Opus）：
 
-1. Run skill on representative tasks
-2. Observe where Claude struggles or succeeds
-3. Iterate based on actual behavior
-4. Validate XML structure after changes
+1. 在代表性任務上執行技能
+2. 觀察 Claude 在哪裡掙扎或成功
+3. 根據實際行為迭代
+4. 更改後驗證 XML 結構
 </testing>
 ```
 </tag>
 
 <tag name="common_patterns">
-**When to use**: Code examples, recipes, or reusable patterns.
+**何時使用**：程式碼範例、配方或可重複使用的模式。
 
-**Example**:
+**範例**：
 ```xml
 <common_patterns>
 <pattern name="error_handling">
@@ -214,18 +214,18 @@ except Exception as e:
 </tag>
 
 <tag name="reference_guides">
-**When to use**: Links to detailed reference files (progressive disclosure).
+**何時使用**：詳細參考檔案的連結（漸進式揭露）。
 
-**Alternative name**: `<detailed_references>`
+**替代名稱**：`<detailed_references>`
 
-**Example**:
+**範例**：
 ```xml
 <reference_guides>
-For deeper topics, see reference files:
+更深入的主題，請參見參考檔案：
 
-**API operations**: [references/api-operations.md](references/api-operations.md)
-**Security patterns**: [references/security.md](references/security.md)
-**Troubleshooting**: [references/troubleshooting.md](references/troubleshooting.md)
+**API 操作**：[references/api-operations.md](references/api-operations.md)
+**安全模式**：[references/security.md](references/security.md)
+**疑難排解**：[references/troubleshooting.md](references/troubleshooting.md)
 </reference_guides>
 ```
 </tag>
@@ -233,188 +233,188 @@ For deeper topics, see reference files:
 
 <intelligence_rules>
 <decision_tree>
-**Simple skills** (single domain, straightforward):
-- Required tags only: objective, quick_start, success_criteria
-- Example: Text extraction, file format conversion, simple calculations
+**簡單技能**（單一領域、簡單）：
+- 只使用必要標籤：objective、quick_start、success_criteria
+- 範例：文字提取、檔案格式轉換、簡單計算
 
-**Medium skills** (multiple patterns, some complexity):
-- Required tags + workflow/examples as needed
-- Example: Document processing with steps, API integration with configuration
+**中等技能**（多種模式、有些複雜度）：
+- 必要標籤 + 按需添加工作流程/範例
+- 範例：帶步驟的文件處理、帶配置的 API 整合
 
-**Complex skills** (multiple domains, security, APIs):
-- Required tags + conditional tags as appropriate
-- Example: Payment processing, authentication systems, multi-step workflows with validation
+**複雜技能**（多個領域、安全性、API）：
+- 必要標籤 + 適當的條件標籤
+- 範例：支付處理、認證系統、帶驗證的多步驟工作流程
 </decision_tree>
 
 <principle>
-Don't over-engineer simple skills. Don't under-specify complex skills. Match tag selection to actual complexity and user needs.
+不要過度設計簡單技能。不要低估複雜技能的規格。根據實際複雜度和使用者需求匹配標籤選擇。
 </principle>
 
 <when_to_add_conditional>
-Ask these questions:
+問這些問題：
 
-- **Context needed?** → Add `<context>`
-- **Multi-step process?** → Add `<workflow>` or `<process>`
-- **Advanced topics to hide?** → Add `<advanced_features>` + reference files
-- **Validation required?** → Add `<validation>`
-- **Pattern demonstration?** → Add `<examples>`
-- **Common mistakes?** → Add `<anti_patterns>`
-- **Security concerns?** → Add `<security_checklist>`
-- **Testing guidance?** → Add `<testing>`
-- **Code recipes?** → Add `<common_patterns>`
-- **Deep references?** → Add `<reference_guides>`
+- **需要上下文？** → 添加 `<context>`
+- **多步驟流程？** → 添加 `<workflow>` 或 `<process>`
+- **要隱藏的進階主題？** → 添加 `<advanced_features>` + 參考檔案
+- **需要驗證？** → 添加 `<validation>`
+- **需要模式展示？** → 添加 `<examples>`
+- **常見錯誤？** → 添加 `<anti_patterns>`
+- **安全考量？** → 添加 `<security_checklist>`
+- **測試指導？** → 添加 `<testing>`
+- **程式碼配方？** → 添加 `<common_patterns>`
+- **深入參考？** → 添加 `<reference_guides>`
 </when_to_add_conditional>
 </intelligence_rules>
 
 <xml_vs_markdown_headings>
 <token_efficiency>
-XML tags are more efficient than markdown headings:
+XML 標籤比 markdown 標題更高效：
 
-**Markdown headings**:
+**Markdown 標題**：
 ```markdown
 ## Quick start
 ## Workflow
 ## Advanced features
 ## Success criteria
 ```
-Total: ~20 tokens, no semantic meaning to Claude
+總計：約 20 個 token，對 Claude 沒有語義意義
 
-**XML tags**:
+**XML 標籤**：
 ```xml
 <quick_start>
 <workflow>
 <advanced_features>
 <success_criteria>
 ```
-Total: ~15 tokens, semantic meaning built-in
+總計：約 15 個 token，內建語義意義
 </token_efficiency>
 
 <parsing_accuracy>
-XML provides unambiguous boundaries and semantic meaning. Claude can reliably:
-- Identify section boundaries
-- Understand content purpose
-- Skip irrelevant sections
-- Parse programmatically
+XML 提供明確的邊界和語義意義。Claude 可以可靠地：
+- 識別區段邊界
+- 理解內容目的
+- 跳過無關區段
+- 程式化解析
 
-Markdown headings are just visual formatting. Claude must infer meaning from heading text.
+Markdown 標題只是視覺格式。Claude 必須從標題文字推斷意義。
 </parsing_accuracy>
 
 <consistency>
-XML enforces consistent structure across all skills. All skills use the same tag names for the same purposes. Makes it easier to:
-- Validate skill structure programmatically
-- Learn patterns across skills
-- Maintain consistent quality
+XML 在所有技能中強制執行一致的結構。所有技能對相同目的使用相同的標籤名稱。使以下更容易：
+- 程式化驗證技能結構
+- 跨技能學習模式
+- 維持一致的品質
 </consistency>
 </xml_vs_markdown_headings>
 
 <nesting_guidelines>
 <proper_nesting>
-XML tags can nest for hierarchical content:
+XML 標籤可以巢狀用於層次結構內容：
 
 ```xml
 <examples>
 <example number="1">
-<input>User input here</input>
-<output>Expected output here</output>
+<input>使用者輸入在這裡</input>
+<output>預期輸出在這裡</output>
 </example>
 
 <example number="2">
-<input>Another input</input>
-<output>Another output</output>
+<input>另一個輸入</input>
+<output>另一個輸出</output>
 </example>
 </examples>
 ```
 </proper_nesting>
 
 <closing_tags>
-Always close tags properly:
+始終正確關閉標籤：
 
-✅ Good:
+✅ 好：
 ```xml
 <objective>
-Content here
+內容在這裡
 </objective>
 ```
 
-❌ Bad:
+❌ 不好：
 ```xml
 <objective>
-Content here
+內容在這裡
 ```
 </closing_tags>
 
 <tag_naming>
-Use descriptive, semantic names:
-- `<workflow>` not `<steps>`
-- `<success_criteria>` not `<done>`
-- `<anti_patterns>` not `<dont_do>`
+使用描述性、語義化的名稱：
+- `<workflow>` 而不是 `<steps>`
+- `<success_criteria>` 而不是 `<done>`
+- `<anti_patterns>` 而不是 `<dont_do>`
 
-Be consistent within your skill. If you use `<workflow>`, don't also use `<process>` for the same purpose.
+在你的技能中保持一致。如果你使用 `<workflow>`，不要也對相同目的使用 `<process>`。
 </tag_naming>
 </nesting_guidelines>
 
 <anti_pattern>
-**DO NOT use markdown headings in skill body content.**
+**不要在技能主體內容中使用 markdown 標題。**
 
-❌ Bad (hybrid approach):
+❌ 不好（混合方法）：
 ```markdown
-# PDF Processing
+# PDF 處理
 
-## Quick start
+## 快速開始
 
-Extract text with pdfplumber...
+使用 pdfplumber 提取文字...
 
-## Advanced features
+## 進階功能
 
-Form filling...
+表單填寫...
 ```
 
-✅ Good (pure XML):
+✅ 好（純 XML）：
 ```markdown
 <objective>
-PDF processing with text extraction, form filling, and merging.
+PDF 處理，包含文字提取、表單填寫和合併。
 </objective>
 
 <quick_start>
-Extract text with pdfplumber...
+使用 pdfplumber 提取文字...
 </quick_start>
 
 <advanced_features>
-Form filling...
+表單填寫...
 </advanced_features>
 ```
 </anti_pattern>
 
 <benefits>
 <benefit type="clarity">
-Clearly separate different sections with unambiguous boundaries
+用明確的邊界清楚分離不同區段
 </benefit>
 
 <benefit type="accuracy">
-Reduce parsing errors. Claude knows exactly where sections begin and end.
+減少解析錯誤。Claude 確切知道區段開始和結束的位置。
 </benefit>
 
 <benefit type="flexibility">
-Easily find, add, remove, or modify sections without rewriting
+不需重寫即可輕鬆尋找、添加、移除或修改區段
 </benefit>
 
 <benefit type="parseability">
-Programmatically extract specific sections for validation or analysis
+程式化提取特定區段用於驗證或分析
 </benefit>
 
 <benefit type="efficiency">
-Lower token usage compared to markdown headings
+與 markdown 標題相比較低的 token 使用
 </benefit>
 
 <benefit type="consistency">
-Standardized structure across all skills in the ecosystem
+整個生態系統中所有技能的標準化結構
 </benefit>
 </benefits>
 
 <combining_with_other_techniques>
-XML tags work well with other prompting techniques:
+XML 標籤與其他提示詞技術配合良好：
 
-**Multi-shot learning**:
+**多樣本學習**：
 ```xml
 <examples>
 <example number="1">...</example>
@@ -422,30 +422,30 @@ XML tags work well with other prompting techniques:
 </examples>
 ```
 
-**Chain of thought**:
+**思維鏈**：
 ```xml
 <thinking>
-Analyze the problem...
+分析問題...
 </thinking>
 
 <answer>
-Based on the analysis...
+基於分析...
 </answer>
 ```
 
-**Template provision**:
+**模板提供**：
 ```xml
 <template>
 ```markdown
-# Report Title
+# 報告標題
 
-## Summary
+## 摘要
 ...
 ```
 </template>
 ```
 
-**Reference material**:
+**參考資料**：
 ```xml
 <schema>
 {
@@ -456,11 +456,11 @@ Based on the analysis...
 </combining_with_other_techniques>
 
 <tag_reference_pattern>
-When referencing content in tags, use the tag name:
+當參考標籤中的內容時，使用標籤名稱：
 
-"Using the schema in `<schema>` tags..."
-"Follow the workflow in `<workflow>`..."
-"See examples in `<examples>`..."
+「使用 `<schema>` 標籤中的 schema...」
+「遵循 `<workflow>` 中的工作流程...」
+「參見 `<examples>` 中的範例...」
 
-This makes the structure self-documenting.
+這使結構自我記錄。
 </tag_reference_pattern>

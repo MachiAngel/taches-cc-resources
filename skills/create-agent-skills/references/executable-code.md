@@ -1,29 +1,29 @@
 <when_to_use_scripts>
-Even if Claude could write a script, pre-made scripts offer advantages:
-- More reliable than generated code
-- Save tokens (no need to include code in context)
-- Save time (no code generation required)
-- Ensure consistency across uses
+即使 Claude 可以撰寫腳本，預製腳本也有優勢：
+- 比生成的程式碼更可靠
+- 節省 token（不需要在上下文中包含程式碼）
+- 節省時間（不需要程式碼生成）
+- 確保跨使用的一致性
 
 <execution_vs_reference>
-Make clear whether Claude should:
-- **Execute the script** (most common): "Run `analyze_form.py` to extract fields"
-- **Read it as reference** (for complex logic): "See `analyze_form.py` for the extraction algorithm"
+明確說明 Claude 應該：
+- **執行腳本**（最常見）：「執行 `analyze_form.py` 來提取欄位」
+- **作為參考閱讀**（用於複雜邏輯）：「參見 `analyze_form.py` 了解提取演算法」
 
-For most utility scripts, execution is preferred.
+對於大多數工具腳本，執行是首選。
 </execution_vs_reference>
 
 <how_scripts_work>
-When Claude executes a script via bash:
-1. Script code never enters context window
-2. Only script output consumes tokens
-3. Far more efficient than having Claude generate equivalent code
+當 Claude 透過 bash 執行腳本時：
+1. 腳本程式碼永遠不會進入上下文視窗
+2. 只有腳本輸出消耗 token
+3. 比讓 Claude 生成等效程式碼高效得多
 </how_scripts_work>
 </when_to_use_scripts>
 
 <file_organization>
 <scripts_directory>
-**Best practice**: Place all executable scripts in a `scripts/` subdirectory within the skill folder.
+**最佳實踐**：將所有可執行腳本放在技能資料夾內的 `scripts/` 子目錄中。
 
 ```
 skill-name/
@@ -36,13 +36,13 @@ skill-name/
     └── api-docs.md
 ```
 
-**Benefits**:
-- Keeps skill root clean and organized
-- Clear separation between documentation and executable code
-- Consistent pattern across all skills
-- Easy to reference: `python scripts/script_name.py`
+**好處**：
+- 保持技能根目錄乾淨有組織
+- 文件和可執行程式碼之間有清晰的分離
+- 跨所有技能的一致模式
+- 易於參考：`python scripts/script_name.py`
 
-**Reference pattern**: In SKILL.md, reference scripts using the `scripts/` path:
+**參考模式**：在 SKILL.md 中，使用 `scripts/` 路徑參考腳本：
 
 ```bash
 python ~/.claude/skills/skill-name/scripts/analyze.py input.har
@@ -52,15 +52,15 @@ python ~/.claude/skills/skill-name/scripts/analyze.py input.har
 
 <utility_scripts_pattern>
 <example>
-## Utility scripts
+## 工具腳本
 
-**analyze_form.py**: Extract all form fields from PDF
+**analyze_form.py**：從 PDF 提取所有表單欄位
 
 ```bash
 python scripts/analyze_form.py input.pdf > fields.json
 ```
 
-Output format:
+輸出格式：
 ```json
 {
   "field_name": { "type": "text", "x": 100, "y": 200 },
@@ -68,14 +68,14 @@ Output format:
 }
 ```
 
-**validate_boxes.py**: Check for overlapping bounding boxes
+**validate_boxes.py**：檢查重疊的邊界框
 
 ```bash
 python scripts/validate_boxes.py fields.json
-# Returns: "OK" or lists conflicts
+# 返回：「OK」或列出衝突
 ```
 
-**fill_form.py**: Apply field values to PDF
+**fill_form.py**：將欄位值應用到 PDF
 
 ```bash
 python scripts/fill_form.py input.pdf fields.json output.pdf
@@ -84,12 +84,12 @@ python scripts/fill_form.py input.pdf fields.json output.pdf
 </utility_scripts_pattern>
 
 <solve_dont_punt>
-Handle error conditions rather than punting to Claude.
+處理錯誤條件而不是推給 Claude。
 
 <example type="good">
 ```python
 def process_file(path):
-    """Process a file, creating it if it doesn't exist."""
+    """處理檔案，如果不存在則建立。"""
     try:
         with open(path) as f:
             return f.read()
@@ -107,28 +107,28 @@ def process_file(path):
 <example type="bad">
 ```python
 def process_file(path):
-    # Just fail and let Claude figure it out
+    # 只是失敗讓 Claude 自己弄清楚
     return open(path).read()
 ```
 </example>
 
 <configuration_values>
-Document configuration parameters to avoid "voodoo constants":
+記錄配置參數以避免「巫毒常數」：
 
 <example type="good">
 ```python
-# HTTP requests typically complete within 30 seconds
+# HTTP 請求通常在 30 秒內完成
 REQUEST_TIMEOUT = 30
 
-# Three retries balances reliability vs speed
+# 三次重試平衡可靠性和速度
 MAX_RETRIES = 3
 ```
 </example>
 
 <example type="bad">
 ```python
-TIMEOUT = 47  # Why 47?
-RETRIES = 5   # Why 5?
+TIMEOUT = 47  # 為什麼是 47？
+RETRIES = 5   # 為什麼是 5？
 ```
 </example>
 </configuration_values>
@@ -136,18 +136,18 @@ RETRIES = 5   # Why 5?
 
 <package_dependencies>
 <runtime_constraints>
-Skills run in code execution environment with platform-specific limitations:
-- **claude.ai**: Can install packages from npm and PyPI
-- **Anthropic API**: No network access and no runtime package installation
+技能在具有平台特定限制的程式碼執行環境中運行：
+- **claude.ai**：可以從 npm 和 PyPI 安裝套件
+- **Anthropic API**：無網路存取且無執行時套件安裝
 </runtime_constraints>
 
 <guidance>
-List required packages in your SKILL.md and verify they're available.
+在你的 SKILL.md 中列出必要的套件並驗證它們可用。
 
 <example type="good">
-Install required package: `pip install pypdf`
+安裝必要的套件：`pip install pypdf`
 
-Then use it:
+然後使用它：
 
 ```python
 from pypdf import PdfReader
@@ -156,20 +156,20 @@ reader = PdfReader("file.pdf")
 </example>
 
 <example type="bad">
-"Use the pdf library to process the file."
+「使用 pdf 函式庫來處理檔案。」
 </example>
 </guidance>
 </package_dependencies>
 
 <mcp_tool_references>
-If your Skill uses MCP (Model Context Protocol) tools, always use fully qualified tool names.
+如果你的技能使用 MCP（Model Context Protocol）工具，始終使用完全限定的工具名稱。
 
 <format>ServerName:tool_name</format>
 
 <examples>
-- Use the BigQuery:bigquery_schema tool to retrieve table schemas.
-- Use the GitHub:create_issue tool to create issues.
+- 使用 BigQuery:bigquery_schema 工具來檢索表格 schema。
+- 使用 GitHub:create_issue 工具來建立 issue。
 </examples>
 
-Without the server prefix, Claude may fail to locate the tool, especially when multiple MCP servers are available.
+沒有伺服器前綴，Claude 可能無法定位工具，特別是當有多個 MCP 伺服器可用時。
 </mcp_tool_references>

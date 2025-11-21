@@ -1,510 +1,510 @@
 <overview>
-This reference covers patterns for complex workflows, validation loops, and feedback cycles in skill authoring. All patterns use pure XML structure.
+本參考涵蓋技能撰寫中複雜工作流程、驗證循環和回饋週期的模式。所有模式使用純 XML 結構。
 </overview>
 
 <complex_workflows>
 <principle>
-Break complex operations into clear, sequential steps. For particularly complex workflows, provide a checklist.
+將複雜操作分解為清晰的順序步驟。對於特別複雜的工作流程，提供檢查清單。
 </principle>
 
 <pdf_forms_example>
 ```xml
 <objective>
-Fill PDF forms with validated data from JSON field mappings.
+用來自 JSON 欄位映射的驗證資料填寫 PDF 表單。
 </objective>
 
 <workflow>
-Copy this checklist and check off items as you complete them:
+複製此檢查清單並在完成時勾選項目：
 
 ```
-Task Progress:
-- [ ] Step 1: Analyze the form (run analyze_form.py)
-- [ ] Step 2: Create field mapping (edit fields.json)
-- [ ] Step 3: Validate mapping (run validate_fields.py)
-- [ ] Step 4: Fill the form (run fill_form.py)
-- [ ] Step 5: Verify output (run verify_output.py)
+任務進度：
+- [ ] 步驟 1：分析表單（執行 analyze_form.py）
+- [ ] 步驟 2：建立欄位映射（編輯 fields.json）
+- [ ] 步驟 3：驗證映射（執行 validate_fields.py）
+- [ ] 步驟 4：填寫表單（執行 fill_form.py）
+- [ ] 步驟 5：驗證輸出（執行 verify_output.py）
 ```
 
 <step_1>
-**Analyze the form**
+**分析表單**
 
-Run: `python scripts/analyze_form.py input.pdf`
+執行：`python scripts/analyze_form.py input.pdf`
 
-This extracts form fields and their locations, saving to `fields.json`.
+這會提取表單欄位及其位置，儲存到 `fields.json`。
 </step_1>
 
 <step_2>
-**Create field mapping**
+**建立欄位映射**
 
-Edit `fields.json` to add values for each field.
+編輯 `fields.json` 為每個欄位添加值。
 </step_2>
 
 <step_3>
-**Validate mapping**
+**驗證映射**
 
-Run: `python scripts/validate_fields.py fields.json`
+執行：`python scripts/validate_fields.py fields.json`
 
-Fix any validation errors before continuing.
+在繼續之前修復任何驗證錯誤。
 </step_3>
 
 <step_4>
-**Fill the form**
+**填寫表單**
 
-Run: `python scripts/fill_form.py input.pdf fields.json output.pdf`
+執行：`python scripts/fill_form.py input.pdf fields.json output.pdf`
 </step_4>
 
 <step_5>
-**Verify output**
+**驗證輸出**
 
-Run: `python scripts/verify_output.py output.pdf`
+執行：`python scripts/verify_output.py output.pdf`
 
-If verification fails, return to Step 2.
+如果驗證失敗，返回步驟 2。
 </step_5>
 </workflow>
 ```
 </pdf_forms_example>
 
 <when_to_use>
-Use checklist pattern when:
-- Workflow has 5+ sequential steps
-- Steps must be completed in order
-- Progress tracking helps prevent errors
-- Easy resumption after interruption is valuable
+在以下情況使用檢查清單模式：
+- 工作流程有 5 個以上順序步驟
+- 步驟必須按順序完成
+- 進度追蹤有助於防止錯誤
+- 中斷後易於恢復很有價值
 </when_to_use>
 </complex_workflows>
 
 <feedback_loops>
 <validate_fix_repeat_pattern>
 <principle>
-Run validator → fix errors → repeat. This pattern greatly improves output quality.
+執行驗證器 → 修復錯誤 → 重複。這個模式大大提高輸出品質。
 </principle>
 
 <document_editing_example>
 ```xml
 <objective>
-Edit OOXML documents with XML validation at each step.
+編輯 OOXML 文件，每步都進行 XML 驗證。
 </objective>
 
 <editing_process>
 <step_1>
-Make your edits to `word/document.xml`
+對 `word/document.xml` 進行編輯
 </step_1>
 
 <step_2>
-**Validate immediately**: `python ooxml/scripts/validate.py unpacked_dir/`
+**立即驗證**：`python ooxml/scripts/validate.py unpacked_dir/`
 </step_2>
 
 <step_3>
-If validation fails:
-- Review the error message carefully
-- Fix the issues in the XML
-- Run validation again
+如果驗證失敗：
+- 仔細審查錯誤訊息
+- 修復 XML 中的問題
+- 再次執行驗證
 </step_3>
 
 <step_4>
-**Only proceed when validation passes**
+**只有在驗證通過時才繼續**
 </step_4>
 
 <step_5>
-Rebuild: `python ooxml/scripts/pack.py unpacked_dir/ output.docx`
+重建：`python ooxml/scripts/pack.py unpacked_dir/ output.docx`
 </step_5>
 
 <step_6>
-Test the output document
+測試輸出文件
 </step_6>
 </editing_process>
 
 <validation>
-Never skip validation. Catching errors early prevents corrupted output files.
+永遠不要跳過驗證。及早捕捉錯誤可以防止損壞的輸出檔案。
 </validation>
 ```
 </document_editing_example>
 
 <why_it_works>
-- Catches errors early before changes are applied
-- Machine-verifiable with objective verification
-- Plan can be iterated without touching originals
-- Reduces total iteration cycles
+- 在套用變更之前及早捕捉錯誤
+- 機器可驗證，客觀驗證
+- 計畫可以在不觸碰原始檔案的情況下迭代
+- 減少總迭代週期
 </why_it_works>
 </validate_fix_repeat_pattern>
 
 <plan_validate_execute_pattern>
 <principle>
-When Claude performs complex, open-ended tasks, create a plan in a structured format, validate it, then execute.
+當 Claude 執行複雜、開放式任務時，以結構化格式建立計畫，驗證它，然後執行。
 
-Workflow: analyze → **create plan file** → **validate plan** → execute → verify
+工作流程：分析 → **建立計畫檔案** → **驗證計畫** → 執行 → 驗證
 </principle>
 
 <batch_update_example>
 ```xml
 <objective>
-Apply batch updates to spreadsheet with plan validation.
+對試算表應用批次更新並進行計畫驗證。
 </objective>
 
 <workflow>
 <plan_phase>
 <step_1>
-Analyze the spreadsheet and requirements
+分析試算表和需求
 </step_1>
 
 <step_2>
-Create `changes.json` with all planned updates
+建立 `changes.json` 包含所有計畫的更新
 </step_2>
 </plan_phase>
 
 <validation_phase>
 <step_3>
-Validate the plan: `python scripts/validate_changes.py changes.json`
+驗證計畫：`python scripts/validate_changes.py changes.json`
 </step_3>
 
 <step_4>
-If validation fails:
-- Review error messages
-- Fix issues in changes.json
-- Validate again
+如果驗證失敗：
+- 審查錯誤訊息
+- 修復 changes.json 中的問題
+- 再次驗證
 </step_4>
 
 <step_5>
-Only proceed when validation passes
+只有在驗證通過時才繼續
 </step_5>
 </validation_phase>
 
 <execution_phase>
 <step_6>
-Apply changes: `python scripts/apply_changes.py changes.json`
+套用變更：`python scripts/apply_changes.py changes.json`
 </step_6>
 
 <step_7>
-Verify output
+驗證輸出
 </step_7>
 </execution_phase>
 </workflow>
 
 <success_criteria>
-- Plan validation passes with zero errors
-- All changes applied successfully
-- Output verification confirms expected results
+- 計畫驗證通過且零錯誤
+- 所有變更成功套用
+- 輸出驗證確認預期結果
 </success_criteria>
 ```
 </batch_update_example>
 
 <implementation_tip>
-Make validation scripts verbose with specific error messages:
+使驗證腳本詳細且具有具體錯誤訊息：
 
-**Good error message**:
-"Field 'signature_date' not found. Available fields: customer_name, order_total, signature_date_signed"
+**好的錯誤訊息**：
+「找不到欄位 'signature_date'。可用欄位：customer_name、order_total、signature_date_signed」
 
-**Bad error message**:
-"Invalid field"
+**不好的錯誤訊息**：
+「無效欄位」
 
-Specific errors help Claude fix issues without guessing.
+具體錯誤幫助 Claude 不用猜測就能修復問題。
 </implementation_tip>
 
 <when_to_use>
-Use plan-validate-execute when:
-- Operations are complex and error-prone
-- Changes are irreversible or difficult to undo
-- Planning can be validated independently
-- Catching errors early saves significant time
+在以下情況使用計畫-驗證-執行：
+- 操作複雜且容易出錯
+- 變更是不可逆的或難以撤銷
+- 計畫可以獨立驗證
+- 及早捕捉錯誤節省大量時間
 </when_to_use>
 </plan_validate_execute_pattern>
 </feedback_loops>
 
 <conditional_workflows>
 <principle>
-Guide Claude through decision points with clear branching logic.
+用清晰的分支邏輯引導 Claude 通過決策點。
 </principle>
 
 <document_modification_example>
 ```xml
 <objective>
-Modify DOCX files using appropriate method based on task type.
+根據任務類型使用適當方法修改 DOCX 檔案。
 </objective>
 
 <workflow>
 <decision_point_1>
-Determine the modification type:
+確定修改類型：
 
-**Creating new content?** → Follow "Creation workflow"
-**Editing existing content?** → Follow "Editing workflow"
+**建立新內容？** → 遵循「建立工作流程」
+**編輯現有內容？** → 遵循「編輯工作流程」
 </decision_point_1>
 
 <creation_workflow>
-<objective>Build documents from scratch</objective>
+<objective>從頭建立文件</objective>
 
 <steps>
-1. Use docx-js library
-2. Build document from scratch
-3. Export to .docx format
+1. 使用 docx-js 函式庫
+2. 從頭建立文件
+3. 匯出為 .docx 格式
 </steps>
 </creation_workflow>
 
 <editing_workflow>
-<objective>Modify existing documents</objective>
+<objective>修改現有文件</objective>
 
 <steps>
-1. Unpack existing document
-2. Modify XML directly
-3. Validate after each change
-4. Repack when complete
+1. 解壓現有文件
+2. 直接修改 XML
+3. 每次更改後驗證
+4. 完成時重新打包
 </steps>
 </editing_workflow>
 </workflow>
 
 <success_criteria>
-- Correct workflow chosen based on task type
-- All steps in chosen workflow completed
-- Output file validated and verified
+- 根據任務類型選擇正確的工作流程
+- 所選工作流程中的所有步驟完成
+- 輸出檔案已驗證和確認
 </success_criteria>
 ```
 </document_modification_example>
 
 <when_to_use>
-Use conditional workflows when:
-- Different task types require different approaches
-- Decision points are clear and well-defined
-- Workflows are mutually exclusive
-- Guiding Claude to correct path improves outcomes
+在以下情況使用條件工作流程：
+- 不同任務類型需要不同方法
+- 決策點是清晰且定義明確的
+- 工作流程是互斥的
+- 引導 Claude 到正確路徑改善結果
 </when_to_use>
 </conditional_workflows>
 
 <validation_scripts>
 <principles>
-Validation scripts are force multipliers. They catch errors that Claude might miss and provide actionable feedback for fixing issues.
+驗證腳本是力量倍增器。它們捕捉 Claude 可能遺漏的錯誤並提供可行動的回饋來修復問題。
 </principles>
 
 <characteristics_of_good_validation>
 <verbose_errors>
-**Good**: "Field 'signature_date' not found. Available fields: customer_name, order_total, signature_date_signed"
+**好**：「找不到欄位 'signature_date'。可用欄位：customer_name、order_total、signature_date_signed」
 
-**Bad**: "Invalid field"
+**不好**：「無效欄位」
 
-Verbose errors help Claude fix issues in one iteration instead of multiple rounds of guessing.
+詳細錯誤幫助 Claude 在一次迭代中修復問題，而不是多輪猜測。
 </verbose_errors>
 
 <specific_feedback>
-**Good**: "Line 47: Expected closing tag `</paragraph>` but found `</section>`"
+**好**：「第 47 行：預期關閉標籤 `</paragraph>` 但找到 `</section>`」
 
-**Bad**: "XML syntax error"
+**不好**：「XML 語法錯誤」
 
-Specific feedback pinpoints exact location and nature of the problem.
+具體回饋精確定位問題的確切位置和性質。
 </specific_feedback>
 
 <actionable_suggestions>
-**Good**: "Required field 'customer_name' is missing. Add: {\"customer_name\": \"value\"}"
+**好**：「缺少必要欄位 'customer_name'。添加：{\"customer_name\": \"value\"}」
 
-**Bad**: "Missing required field"
+**不好**：「缺少必要欄位」
 
-Actionable suggestions show Claude exactly what to fix.
+可行動的建議向 Claude 展示確切要修復什麼。
 </actionable_suggestions>
 
 <available_options>
-When validation fails, show available valid options:
+當驗證失敗時，顯示可用的有效選項：
 
-**Good**: "Invalid status 'pending_review'. Valid statuses: active, paused, archived"
+**好**：「無效狀態 'pending_review'。有效狀態：active、paused、archived」
 
-**Bad**: "Invalid status"
+**不好**：「無效狀態」
 
-Showing valid options eliminates guesswork.
+顯示有效選項消除猜測。
 </available_options>
 </characteristics_of_good_validation>
 
 <implementation_pattern>
 ```xml
 <validation>
-After making changes, validate immediately:
+更改後，立即驗證：
 
 ```bash
 python scripts/validate.py output_dir/
 ```
 
-If validation fails, fix errors before continuing. Validation errors include:
+如果驗證失敗，在繼續之前修復錯誤。驗證錯誤包括：
 
-- **Field not found**: "Field 'signature_date' not found. Available fields: customer_name, order_total, signature_date_signed"
-- **Type mismatch**: "Field 'order_total' expects number, got string"
-- **Missing required field**: "Required field 'customer_name' is missing"
-- **Invalid value**: "Invalid status 'pending_review'. Valid statuses: active, paused, archived"
+- **找不到欄位**：「找不到欄位 'signature_date'。可用欄位：customer_name、order_total、signature_date_signed」
+- **類型不匹配**：「欄位 'order_total' 預期數字，得到字串」
+- **缺少必要欄位**：「缺少必要欄位 'customer_name'」
+- **無效值**：「無效狀態 'pending_review'。有效狀態：active、paused、archived」
 
-Only proceed when validation passes with zero errors.
+只有在驗證通過且零錯誤時才繼續。
 </validation>
 ```
 </implementation_pattern>
 
 <benefits>
-- Catches errors before they propagate
-- Reduces iteration cycles
-- Provides learning feedback
-- Makes debugging deterministic
-- Enables confident execution
+- 在錯誤傳播之前捕捉
+- 減少迭代週期
+- 提供學習回饋
+- 使除錯變得確定性
+- 能夠自信地執行
 </benefits>
 </validation_scripts>
 
 <iterative_refinement>
 <principle>
-Many workflows benefit from iteration: generate → validate → refine → validate → finalize.
+許多工作流程受益於迭代：生成 → 驗證 → 改進 → 驗證 → 最終化。
 </principle>
 
 <implementation_example>
 ```xml
 <objective>
-Generate reports with iterative quality improvement.
+生成具有迭代品質改進的報告。
 </objective>
 
 <workflow>
 <iteration_1>
-**Generate initial draft**
+**生成初始草稿**
 
-Create report based on data and requirements.
+根據資料和需求建立報告。
 </iteration_1>
 
 <iteration_2>
-**Validate draft**
+**驗證草稿**
 
-Run: `python scripts/validate_report.py draft.md`
+執行：`python scripts/validate_report.py draft.md`
 
-Fix any structural issues, missing sections, or data errors.
+修復任何結構問題、缺少區段或資料錯誤。
 </iteration_2>
 
 <iteration_3>
-**Refine content**
+**改進內容**
 
-Improve clarity, add supporting data, enhance visualizations.
+提高清晰度、添加支持資料、增強視覺化。
 </iteration_3>
 
 <iteration_4>
-**Final validation**
+**最終驗證**
 
-Run: `python scripts/validate_report.py final.md`
+執行：`python scripts/validate_report.py final.md`
 
-Ensure all quality criteria met.
+確保所有品質標準都達到。
 </iteration_4>
 
 <iteration_5>
-**Finalize**
+**最終化**
 
-Export to final format and deliver.
+匯出為最終格式並交付。
 </iteration_5>
 </workflow>
 
 <success_criteria>
-- Final validation passes with zero errors
-- All quality criteria met
-- Report ready for delivery
+- 最終驗證通過且零錯誤
+- 所有品質標準達到
+- 報告準備好交付
 </success_criteria>
 ```
 </implementation_example>
 
 <when_to_use>
-Use iterative refinement when:
-- Quality improves with multiple passes
-- Validation provides actionable feedback
-- Time permits iteration
-- Perfect output matters more than speed
+在以下情況使用迭代改進：
+- 品質透過多次通過改進
+- 驗證提供可行動的回饋
+- 時間允許迭代
+- 完美輸出比速度更重要
 </when_to_use>
 </iterative_refinement>
 
 <checkpoint_pattern>
 <principle>
-For long workflows, add checkpoints where Claude can pause and verify progress before continuing.
+對於長工作流程，添加檢查點讓 Claude 可以暫停並在繼續之前驗證進度。
 </principle>
 
 <implementation_example>
 ```xml
 <workflow>
 <phase_1>
-**Data collection** (Steps 1-3)
+**資料收集**（步驟 1-3）
 
-1. Extract data from source
-2. Transform to target format
-3. **CHECKPOINT**: Verify data completeness
+1. 從來源提取資料
+2. 轉換為目標格式
+3. **檢查點**：驗證資料完整性
 
-Only continue if checkpoint passes.
+只有在檢查點通過時才繼續。
 </phase_1>
 
 <phase_2>
-**Data processing** (Steps 4-6)
+**資料處理**（步驟 4-6）
 
-4. Apply business rules
-5. Validate transformations
-6. **CHECKPOINT**: Verify processing accuracy
+4. 應用業務規則
+5. 驗證轉換
+6. **檢查點**：驗證處理準確性
 
-Only continue if checkpoint passes.
+只有在檢查點通過時才繼續。
 </phase_2>
 
 <phase_3>
-**Output generation** (Steps 7-9)
+**輸出生成**（步驟 7-9）
 
-7. Generate output files
-8. Validate output format
-9. **CHECKPOINT**: Verify final output
+7. 生成輸出檔案
+8. 驗證輸出格式
+9. **檢查點**：驗證最終輸出
 
-Proceed to delivery only if checkpoint passes.
+只有在檢查點通過時才繼續交付。
 </phase_3>
 </workflow>
 
 <checkpoint_validation>
-At each checkpoint:
-1. Run validation script
-2. Review output for correctness
-3. Verify no errors or warnings
-4. Only proceed when validation passes
+在每個檢查點：
+1. 執行驗證腳本
+2. 審查輸出的正確性
+3. 驗證沒有錯誤或警告
+4. 只有在驗證通過時才繼續
 </checkpoint_validation>
 ```
 </implementation_example>
 
 <benefits>
-- Prevents cascading errors
-- Easier to diagnose issues
-- Clear progress indicators
-- Natural pause points for review
-- Reduces wasted work from early errors
+- 防止級聯錯誤
+- 更容易診斷問題
+- 清晰的進度指標
+- 自然的審查暫停點
+- 減少因早期錯誤而浪費的工作
 </benefits>
 </checkpoint_pattern>
 
 <error_recovery>
 <principle>
-Design workflows with clear error recovery paths. Claude should know what to do when things go wrong.
+設計具有清晰錯誤恢復路徑的工作流程。Claude 應該知道出錯時該做什麼。
 </principle>
 
 <implementation_example>
 ```xml
 <workflow>
 <normal_path>
-1. Process input file
-2. Validate output
-3. Save results
+1. 處理輸入檔案
+2. 驗證輸出
+3. 儲存結果
 </normal_path>
 
 <error_recovery>
-**If validation fails in step 2:**
-- Review validation errors
-- Check if input file is corrupted → Return to step 1 with different input
-- Check if processing logic failed → Fix logic, return to step 1
-- Check if output format wrong → Fix format, return to step 2
+**如果步驟 2 驗證失敗：**
+- 審查驗證錯誤
+- 檢查輸入檔案是否損壞 → 用不同輸入返回步驟 1
+- 檢查處理邏輯是否失敗 → 修復邏輯，返回步驟 1
+- 檢查輸出格式是否錯誤 → 修復格式，返回步驟 2
 
-**If save fails in step 3:**
-- Check disk space
-- Check file permissions
-- Check file path validity
-- Retry save with corrected conditions
+**如果步驟 3 儲存失敗：**
+- 檢查磁碟空間
+- 檢查檔案權限
+- 檢查檔案路徑有效性
+- 用修正的條件重試儲存
 </error_recovery>
 
 <escalation>
-**If error persists after 3 attempts:**
-- Document the error with full context
-- Save partial results if available
-- Report issue to user with diagnostic information
+**如果錯誤在 3 次嘗試後持續存在：**
+- 記錄錯誤及完整上下文
+- 如果可用則儲存部分結果
+- 向使用者報告問題及診斷資訊
 </escalation>
 </workflow>
 ```
 </implementation_example>
 
 <when_to_use>
-Include error recovery when:
-- Workflows interact with external systems
-- File operations could fail
-- Network calls could timeout
-- User input could be invalid
-- Errors are recoverable
+在以下情況包含錯誤恢復：
+- 工作流程與外部系統互動
+- 檔案操作可能失敗
+- 網路呼叫可能逾時
+- 使用者輸入可能無效
+- 錯誤是可恢復的
 </when_to_use>
 </error_recovery>

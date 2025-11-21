@@ -1,64 +1,64 @@
 <overview>
-Prompt patterns for execution tasks that produce artifacts (code, documents, designs, etc.).
+用於產生成品（程式碼、文件、設計等）的執行任務提示詞模式。
 </overview>
 
 <prompt_template>
 ```xml
 <objective>
-{Clear statement of what to build/create/fix}
+{清楚陳述要建立/創建/修復什麼}
 
-Purpose: {Why this matters, what it enables}
-Output: {What artifact(s) will be produced}
+Purpose: {為何重要，能實現什麼}
+Output: {將產生什麼成品}
 </objective>
 
 <context>
-{Referenced research/plan files if chained}
+{如果有串連，參考的研究/計畫檔案}
 @{topic}-research.md
 @{topic}-plan.md
 
-{Project context}
+{專案上下文}
 @relevant-files
 </context>
 
 <requirements>
-{Specific functional requirements}
-{Quality requirements}
-{Constraints and boundaries}
+{具體功能需求}
+{品質需求}
+{限制和邊界}
 </requirements>
 
 <implementation>
-{Specific approaches or patterns to follow}
-{What to avoid and WHY}
-{Integration points}
+{要遵循的特定方法或模式}
+{要避免什麼以及為什麼}
+{整合點}
 </implementation>
 
 <output>
-Create/modify files:
-- `./path/to/file.ext` - {description}
+建立/修改檔案：
+- `./path/to/file.ext` - {描述}
 
-{For complex outputs, specify structure}
+{對於複雜輸出，指定結構}
 </output>
 
 <verification>
-Before declaring complete:
-- {Specific test or check}
-- {How to confirm it works}
-- {Edge cases to verify}
+宣告完成前：
+- {具體測試或檢查}
+- {如何確認有效}
+- {要驗證的邊界情況}
 </verification>
 
 <summary_requirements>
-Create `.prompts/{num}-{topic}-{purpose}/SUMMARY.md`
+建立 `.prompts/{num}-{topic}-{purpose}/SUMMARY.md`
 
-Load template: [summary-template.md](summary-template.md)
+載入範本：[summary-template.md](summary-template.md)
 
-For Do prompts, include Files Created section with paths and descriptions. Emphasize what was implemented and test status. Next step typically: Run tests or execute next phase.
+對於 Do 提示詞，包含建立的檔案部分及路徑和描述。強調實作了什麼以及測試狀態。下一步通常是：執行測試或執行下一階段。
 </summary_requirements>
 
 <success_criteria>
-{Clear, measurable criteria}
-- {Criterion 1}
-- {Criterion 2}
-- SUMMARY.md created with files list and next step
+{清晰、可衡量的標準}
+- {標準 1}
+- {標準 2}
+- 已建立 SUMMARY.md，包含檔案清單和下一步
 </success_criteria>
 ```
 </prompt_template>
@@ -66,7 +66,7 @@ For Do prompts, include Files Created section with paths and descriptions. Empha
 <key_principles>
 
 <reference_chain_artifacts>
-If research or plan exists, always reference them:
+如果研究或計畫存在，始終參考它們：
 ```xml
 <context>
 Research findings: @.prompts/001-auth-research/auth-research.md
@@ -76,22 +76,22 @@ Implementation plan: @.prompts/002-auth-plan/auth-plan.md
 </reference_chain_artifacts>
 
 <explicit_output_location>
-Every artifact needs a clear path:
+每個成品都需要清晰的路徑：
 ```xml
 <output>
 Create files in ./src/auth/:
-- `./src/auth/middleware.ts` - JWT validation middleware
-- `./src/auth/types.ts` - Auth type definitions
-- `./src/auth/utils.ts` - Helper functions
+- `./src/auth/middleware.ts` - JWT 驗證中介軟體
+- `./src/auth/types.ts` - Auth 類型定義
+- `./src/auth/utils.ts` - 輔助函式
 </output>
 ```
 </explicit_output_location>
 
 <verification_matching>
-Include verification that matches the task:
-- Code: run tests, type check, lint
-- Documents: check structure, validate links
-- Designs: review against requirements
+包含與任務匹配的驗證：
+- 程式碼：執行測試、型別檢查、lint
+- 文件：檢查結構、驗證連結
+- 設計：對照需求檢視
 </verification_matching>
 
 </key_principles>
@@ -99,36 +99,36 @@ Include verification that matches the task:
 <complexity_variations>
 
 <simple_do>
-Single artifact example:
+單一成品範例：
 ```xml
 <objective>
-Create a utility function that validates email addresses.
+建立一個驗證電子郵件地址的工具函式。
 </objective>
 
 <requirements>
-- Support standard email format
-- Return boolean
-- Handle edge cases (empty, null)
+- 支援標準電子郵件格式
+- 傳回布林值
+- 處理邊界情況（空、null）
 </requirements>
 
 <output>
-Create: `./src/utils/validate-email.ts`
+建立：`./src/utils/validate-email.ts`
 </output>
 
 <verification>
-Test with: valid emails, invalid formats, edge cases
+使用以下測試：有效電子郵件、無效格式、邊界情況
 </verification>
 ```
 </simple_do>
 
 <complex_do>
-Multiple artifacts with dependencies:
+具有依賴的多個成品：
 ```xml
 <objective>
-Implement user authentication system with JWT tokens.
+使用 JWT token 實作使用者認證系統。
 
-Purpose: Enable secure user sessions for the application
-Output: Auth middleware, routes, types, and tests
+Purpose: 為應用程式啟用安全的使用者會話
+Output: Auth 中介軟體、路由、類型和測試
 </objective>
 
 <context>
@@ -138,47 +138,47 @@ Existing user model: @src/models/user.ts
 </context>
 
 <requirements>
-- JWT access tokens (15min expiry)
-- Refresh token rotation
-- Secure httpOnly cookies
-- Rate limiting on auth endpoints
+- JWT access tokens（15 分鐘過期）
+- Refresh token 輪換
+- 安全的 httpOnly cookies
+- 認證端點的速率限制
 </requirements>
 
 <implementation>
-Follow patterns from auth-research.md:
-- Use jose library for JWT (not jsonwebtoken - see research)
-- Implement refresh rotation per OWASP guidelines
-- Store refresh tokens hashed in database
+遵循 auth-research.md 中的模式：
+- 使用 jose 函式庫處理 JWT（不是 jsonwebtoken - 見研究）
+- 按照 OWASP 指南實作 refresh 輪換
+- 在資料庫中儲存雜湊後的 refresh tokens
 
-Avoid:
-- Storing tokens in localStorage (XSS vulnerable)
-- Long-lived access tokens (security risk)
+避免：
+- 在 localStorage 中儲存 tokens（有 XSS 漏洞）
+- 長期有效的 access tokens（安全風險）
 </implementation>
 
 <output>
-Create in ./src/auth/:
-- `middleware.ts` - JWT validation, refresh logic
-- `routes.ts` - Login, logout, refresh endpoints
-- `types.ts` - Token payloads, auth types
-- `utils.ts` - Token generation, hashing
+在 ./src/auth/ 中建立：
+- `middleware.ts` - JWT 驗證、refresh 邏輯
+- `routes.ts` - 登入、登出、refresh 端點
+- `types.ts` - Token payload、auth 類型
+- `utils.ts` - Token 產生、雜湊
 
-Create in ./src/auth/__tests__/:
-- `auth.test.ts` - Unit tests for all auth functions
+在 ./src/auth/__tests__/ 中建立：
+- `auth.test.ts` - 所有 auth 函式的單元測試
 </output>
 
 <verification>
-1. Run test suite: `npm test src/auth`
-2. Type check: `npx tsc --noEmit`
-3. Manual test: login flow, token refresh, logout
-4. Security check: verify httpOnly cookies, token expiry
+1. 執行測試套件：`npm test src/auth`
+2. 型別檢查：`npx tsc --noEmit`
+3. 手動測試：登入流程、token refresh、登出
+4. 安全檢查：驗證 httpOnly cookies、token 過期
 </verification>
 
 <success_criteria>
-- All tests passing
-- No type errors
-- Login/logout/refresh flow works
-- Tokens properly secured
-- Follows patterns from research
+- 所有測試通過
+- 無型別錯誤
+- 登入/登出/refresh 流程正常
+- Tokens 適當保護
+- 遵循研究中的模式
 </success_criteria>
 ```
 </complex_do>
@@ -190,10 +190,10 @@ Create in ./src/auth/__tests__/:
 <document_creation>
 ```xml
 <objective>
-Create API documentation for the authentication endpoints.
+為認證端點建立 API 文件。
 
-Purpose: Enable frontend team to integrate auth
-Output: OpenAPI spec + markdown guide
+Purpose: 讓前端團隊能夠整合認證
+Output: OpenAPI 規格 + markdown 指南
 </objective>
 
 <context>
@@ -202,21 +202,21 @@ Types: @src/auth/types.ts
 </context>
 
 <requirements>
-- OpenAPI 3.0 spec
-- Request/response examples
-- Error codes and handling
-- Authentication flow diagram
+- OpenAPI 3.0 規格
+- 請求/回應範例
+- 錯誤碼和處理
+- 認證流程圖
 </requirements>
 
 <output>
-- `./docs/api/auth.yaml` - OpenAPI spec
-- `./docs/guides/authentication.md` - Integration guide
+- `./docs/api/auth.yaml` - OpenAPI 規格
+- `./docs/guides/authentication.md` - 整合指南
 </output>
 
 <verification>
-- Validate OpenAPI spec: `npx @redocly/cli lint docs/api/auth.yaml`
-- Check all endpoints documented
-- Verify examples match actual implementation
+- 驗證 OpenAPI 規格：`npx @redocly/cli lint docs/api/auth.yaml`
+- 檢查所有端點都有文件
+- 驗證範例與實際實作相符
 </verification>
 ```
 </document_creation>
@@ -224,10 +224,10 @@ Types: @src/auth/types.ts
 <design_architecture>
 ```xml
 <objective>
-Design database schema for multi-tenant SaaS application.
+為多租戶 SaaS 應用程式設計資料庫架構。
 
-Purpose: Support customer isolation and scaling
-Output: Schema diagram + migration files
+Purpose: 支援客戶隔離和擴展
+Output: 架構圖 + migration 檔案
 </objective>
 
 <context>
@@ -236,21 +236,21 @@ Current schema: @prisma/schema.prisma
 </context>
 
 <requirements>
-- Row-level security per tenant
-- Shared infrastructure model
-- Support for tenant-specific customization
-- Audit logging
+- 每個租戶的列級安全性
+- 共享基礎設施模型
+- 支援租戶專屬自訂
+- 稽核日誌
 </requirements>
 
 <output>
-- `./docs/architecture/tenant-schema.md` - Schema design doc
-- `./prisma/migrations/add-tenancy/` - Migration files
+- `./docs/architecture/tenant-schema.md` - 架構設計文件
+- `./prisma/migrations/add-tenancy/` - Migration 檔案
 </output>
 
 <verification>
-- Migration runs without errors
-- RLS policies correctly isolate data
-- Performance acceptable with 1000 tenants
+- Migration 執行無錯誤
+- RLS 策略正確隔離資料
+- 1000 個租戶時效能可接受
 </verification>
 ```
 </design_architecture>

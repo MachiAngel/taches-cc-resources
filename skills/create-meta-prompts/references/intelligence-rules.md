@@ -1,40 +1,40 @@
 <overview>
-Guidelines for determining prompt complexity, tool usage, and optimization patterns.
+判定提示詞複雜度、工具使用和最佳化模式的指南。
 </overview>
 
 <complexity_assessment>
 
 <simple_prompts>
-Single focused task, clear outcome:
+單一聚焦任務，清晰結果：
 
-**Indicators:**
-- Single artifact output
-- No dependencies on other files
-- Straightforward requirements
-- No decision-making needed
+**指標：**
+- 單一成品輸出
+- 不依賴其他檔案
+- 直接的需求
+- 不需要決策
 
-**Prompt characteristics:**
-- Concise objective
-- Minimal context
-- Direct requirements
-- Simple verification
+**提示詞特徵：**
+- 簡潔的目標
+- 最小的上下文
+- 直接的需求
+- 簡單的驗證
 </simple_prompts>
 
 <complex_prompts>
-Multi-step tasks, multiple considerations:
+多步驟任務，多重考量：
 
-**Indicators:**
-- Multiple artifacts or phases
-- Dependencies on research/plan files
-- Trade-offs to consider
-- Integration with existing code
+**指標：**
+- 多個成品或階段
+- 依賴研究/計畫檔案
+- 需要考慮的權衡
+- 與現有程式碼整合
 
-**Prompt characteristics:**
-- Detailed objective with context
-- Referenced files
-- Explicit implementation guidance
-- Comprehensive verification
-- Extended thinking triggers
+**提示詞特徵：**
+- 帶上下文的詳細目標
+- 參考的檔案
+- 明確的實作指導
+- 全面的驗證
+- 延伸思考觸發
 </complex_prompts>
 
 </complexity_assessment>
@@ -42,12 +42,12 @@ Multi-step tasks, multiple considerations:
 <extended_thinking_triggers>
 
 <when_to_include>
-Use these phrases to activate deeper reasoning in complex prompts:
-- Complex architectural decisions
-- Multiple valid approaches to evaluate
-- Security-sensitive implementations
-- Performance optimization tasks
-- Trade-off analysis
+使用這些短語在複雜提示詞中啟動更深層推理：
+- 複雜的架構決策
+- 多個有效方法需要評估
+- 安全敏感的實作
+- 效能最佳化任務
+- 權衡分析
 </when_to_include>
 
 <trigger_phrases>
@@ -71,10 +71,10 @@ security implications of each choice.
 </example_usage>
 
 <when_not_to_use>
-- Simple, straightforward tasks
-- Tasks with clear single approach
-- Following established patterns
-- Basic CRUD operations
+- 簡單、直接的任務
+- 有明確單一方法的任務
+- 遵循既定模式
+- 基本 CRUD 操作
 </when_not_to_use>
 
 </extended_thinking_triggers>
@@ -93,10 +93,10 @@ run in parallel.
 </when_to_include>
 
 <applicable_scenarios>
-- Reading multiple files for context
-- Running multiple searches
-- Fetching from multiple sources
-- Creating multiple independent files
+- 讀取多個檔案以獲取上下文
+- 執行多個搜尋
+- 從多個來源獲取資料
+- 建立多個獨立檔案
 </applicable_scenarios>
 
 </parallel_tool_calling>
@@ -104,31 +104,31 @@ run in parallel.
 <context_loading>
 
 <when_to_load>
-- Modifying existing code
-- Following established patterns
-- Integrating with current systems
-- Building on research/plan outputs
+- 修改現有程式碼
+- 遵循既定模式
+- 與當前系統整合
+- 建立在研究/計畫輸出之上
 </when_to_load>
 
 <when_not_to_load>
-- Greenfield features
-- Standalone utilities
-- Pure research tasks
-- Standard patterns without customization
+- 全新功能
+- 獨立工具
+- 純研究任務
+- 無自訂的標準模式
 </when_not_to_load>
 
 <loading_patterns>
 ```xml
 <context>
-<!-- Chained artifacts -->
+<!-- 串連成品 -->
 Research: @.prompts/001-auth-research/auth-research.md
 Plan: @.prompts/002-auth-plan/auth-plan.md
 
-<!-- Existing code to modify -->
+<!-- 要修改的現有程式碼 -->
 Current implementation: @src/auth/middleware.ts
 Types to extend: @src/types/auth.ts
 
-<!-- Patterns to follow -->
+<!-- 要遵循的模式 -->
 Similar feature: @src/features/payments/
 </context>
 ```
@@ -139,9 +139,9 @@ Similar feature: @src/features/payments/
 <output_optimization>
 
 <claude_to_claude>
-For Claude-to-Claude consumption:
+用於 Claude 對 Claude 的消費：
 
-**Use heavy XML structure:**
+**使用大量 XML 結構：**
 ```xml
 <findings>
   <finding category="security">
@@ -152,7 +152,7 @@ For Claude-to-Claude consumption:
 </findings>
 ```
 
-**Include metadata:**
+**包含元資料：**
 ```xml
 <metadata>
   <confidence level="high">Verified in official docs</confidence>
@@ -161,7 +161,7 @@ For Claude-to-Claude consumption:
 </metadata>
 ```
 
-**Be explicit about next steps:**
+**明確下一步行動：**
 ```xml
 <next_actions>
   <action priority="high">Create planning prompt using these findings</action>
@@ -171,11 +171,11 @@ For Claude-to-Claude consumption:
 </claude_to_claude>
 
 <human_consumption>
-For human consumption:
-- Clear headings
-- Bullet points for scanning
-- Code examples with comments
-- Summary at top
+用於人類閱讀：
+- 清晰的標題
+- 便於瀏覽的項目符號
+- 帶註釋的程式碼範例
+- 頂部摘要
 </human_consumption>
 
 </output_optimization>
@@ -183,35 +183,35 @@ For human consumption:
 <prompt_depth_guidelines>
 
 <minimal>
-Simple Do prompts:
-- 20-40 lines
-- Basic objective, requirements, output, verification
-- No extended thinking
-- No parallel tool hints
+簡單 Do 提示詞：
+- 20-40 行
+- 基本目標、需求、輸出、驗證
+- 無延伸思考
+- 無並行工具提示
 </minimal>
 
 <standard>
-Typical task prompts:
-- 40-80 lines
-- Full objective with context
-- Clear requirements and implementation notes
-- Standard verification
+典型任務提示詞：
+- 40-80 行
+- 帶上下文的完整目標
+- 清晰的需求和實作說明
+- 標準驗證
 </standard>
 
 <comprehensive>
-Complex task prompts:
-- 80-150 lines
-- Extended thinking triggers
-- Parallel tool calling hints
-- Multiple verification steps
-- Detailed success criteria
+複雜任務提示詞：
+- 80-150 行
+- 延伸思考觸發
+- 並行工具呼叫提示
+- 多個驗證步驟
+- 詳細的成功標準
 </comprehensive>
 
 </prompt_depth_guidelines>
 
 <why_explanations>
 
-Always explain why constraints matter:
+始終解釋為何限制很重要：
 
 <bad_example>
 ```xml
@@ -231,7 +231,7 @@ Use httpOnly cookies instead.
 ```
 </good_example>
 
-This helps the executing Claude make good decisions when facing edge cases.
+這幫助執行的 Claude 在面對邊界情況時做出好的決策。
 
 </why_explanations>
 
@@ -243,7 +243,7 @@ This helps the executing Claude make good decisions when facing edge cases.
 1. Run test suite: `npm test`
 2. Type check: `npx tsc --noEmit`
 3. Lint: `npm run lint`
-4. Manual test: [specific flow to test]
+4. Manual test: [要測試的具體流程]
 </verification>
 ```
 </for_code>
@@ -251,9 +251,9 @@ This helps the executing Claude make good decisions when facing edge cases.
 <for_documents>
 ```xml
 <verification>
-1. Validate structure: [check required sections]
-2. Verify links: [check internal references]
-3. Review completeness: [check against requirements]
+1. Validate structure: [檢查必要部分]
+2. Verify links: [檢查內部參考]
+3. Review completeness: [對照需求檢查]
 </verification>
 ```
 </for_documents>
@@ -285,27 +285,27 @@ This helps the executing Claude make good decisions when facing edge cases.
 <chain_optimization>
 
 <research_prompts>
-Research prompts should:
-- Structure findings for easy extraction
-- Include code examples for implementation
-- Clearly mark confidence levels
-- List explicit next actions
+研究提示詞應該：
+- 結構化發現以便於提取
+- 包含實作用的程式碼範例
+- 清楚標記信心程度
+- 列出明確的下一步行動
 </research_prompts>
 
 <plan_prompts>
-Plan prompts should:
-- Reference research explicitly
-- Break phases into prompt-sized chunks
-- Include execution hints per phase
-- Capture dependencies between phases
+計畫提示詞應該：
+- 明確參考研究
+- 將階段分解為提示詞大小的區塊
+- 每階段包含執行提示
+- 捕捉階段間的依賴
 </plan_prompts>
 
 <do_prompts>
-Do prompts should:
-- Reference both research and plan
-- Follow plan phases explicitly
-- Verify against research recommendations
-- Update plan status when done
+執行提示詞應該：
+- 同時參考研究和計畫
+- 明確遵循計畫階段
+- 對照研究建議進行驗證
+- 完成時更新計畫狀態
 </do_prompts>
 
 </chain_optimization>

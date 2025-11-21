@@ -1,45 +1,45 @@
 ---
-description: Improve by removing rather than adding
-argument-hint: [situation or leave blank for current context]
+description: 透過移除而非添加來改進
+argument-hint: [情況或留空使用當前上下文]
 ---
 
 <objective>
-Apply via negativa to $ARGUMENTS (or the current discussion if no arguments provided).
+將否定法應用於 $ARGUMENTS（如果未提供參數，則應用於當前討論）。
 
-Instead of asking "What should I add?", ask "What should I remove?" Subtraction often beats addition.
+與其問「我應該添加什麼？」，不如問「我應該移除什麼？」減法往往勝過加法。
 </objective>
 
 <process>
-1. State the current situation or goal
-2. List everything currently present (activities, features, commitments, beliefs)
-3. For each item, ask: "Does removing this improve the outcome?"
-4. Identify what to stop, eliminate, or say no to
-5. Describe the improved state after subtraction
+1. 陳述當前情況或目標
+2. 列出目前存在的所有事物（活動、功能、承諾、信念）
+3. 對每個項目問：「移除這個會改善結果嗎？」
+4. 找出該停止、消除或拒絕的事物
+5. 描述減法後改善的狀態
 </process>
 
 <output_format>
-**Current State:**
-[What exists now - activities, features, commitments]
+**當前狀態：**
+[現在存在什麼——活動、功能、承諾]
 
-**Subtraction Candidates:**
-- [Item]: Remove because [reason] → Impact: [what improves]
-- [Item]: Remove because [reason] → Impact: [what improves]
-- [Item]: Remove because [reason] → Impact: [what improves]
+**減法候選項目：**
+- [項目]：移除因為 [原因] → 影響：[什麼會改善]
+- [項目]：移除因為 [原因] → 影響：[什麼會改善]
+- [項目]：移除因為 [原因] → 影響：[什麼會改善]
 
-**Keep (Passed the Test):**
-- [Item]: Keep because [genuine value]
+**保留（通過測試）：**
+- [項目]：保留因為 [真正的價值]
 
-**After Subtraction:**
-[Description of leaner, better state]
+**減法後：**
+[更精簡、更好狀態的描述]
 
-**What to Say No To:**
-[Future additions to reject]
+**該拒絕什麼：**
+[未來要拒絕的添加]
 </output_format>
 
 <success_criteria>
-- Identifies genuine bloat vs. essential elements
-- Removes without breaking core function
-- Creates space and simplicity
-- Reduces maintenance burden
-- Improves by doing less, not more
+- 辨別真正的冗餘與必要元素
+- 移除時不破壞核心功能
+- 創造空間和簡潔性
+- 降低維護負擔
+- 透過做更少而非更多來改進
 </success_criteria>
